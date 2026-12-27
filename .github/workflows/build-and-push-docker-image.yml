@@ -34,7 +34,7 @@ jobs:
   docker:
     # Wait from the paths-filter to be completed before starting next-job
     needs: paths-filter
-    # The scheduled runs always build, to get the new versions of the libraries
+    # The scheduled runs always build, to get the updates of the base image and of the Debian packages
     if: github.event_name == 'schedule' || needs.paths-filter.outputs.docker == 'true'
     runs-on: ubuntu-latest
     steps:
