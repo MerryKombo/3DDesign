@@ -79,44 +79,43 @@ init_config() {
     fi
 }
 
-# Build Docker run command
+# Build the Docker run command in the DOCKER_CMD array.
+# An array keeps each argument intact, so paths may contain spaces.
 build_docker_cmd() {
-    local cmd="docker run -it --rm"
+    DOCKER_CMD=(docker run -it --rm)
 
     # X11/Wayland display (WSL2 compatible)
-    cmd+=" -v /tmp/.X11-unix:/tmp/.X11-unix"
+    DOCKER_CMD+=(-v "/tmp/.X11-unix:/tmp/.X11-unix")
 
     # WSLg support
     if [ -d "/mnt/wslg" ]; then
-        cmd+=" -v /mnt/wslg:/mnt/wslg"
+        DOCKER_CMD+=(-v "/mnt/wslg:/mnt/wslg")
     fi
 
     # Mount filesystems for file access
-    cmd+=" -v /mnt:/mnt"
+    DOCKER_CMD+=(-v "/mnt:/mnt")
 
     # Also mount home directory if not under /mnt
     if [ -d "${HOME}" ] && [[ "${HOME}" != /mnt/* ]]; then
-        cmd+=" -v ${HOME}:${HOME}"
+        DOCKER_CMD+=(-v "${HOME}:${HOME}")
     fi
 
     # Persistent configuration (only .config, not .local/share to preserve libraries)
-    cmd+=" -v ${CONFIG_DIR}/config:/home/openscad/.config/OpenSCAD"
+    DOCKER_CMD+=(-v "${CONFIG_DIR}/config:/home/openscad/.config/OpenSCAD")
 
     # Environment variables for display
-    [ -n "${DISPLAY}" ] && cmd+=" -e DISPLAY=${DISPLAY}"
-    [ -n "${WAYLAND_DISPLAY}" ] && cmd+=" -e WAYLAND_DISPLAY=${WAYLAND_DISPLAY}"
-    [ -n "${XDG_RUNTIME_DIR}" ] && cmd+=" -e XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}"
-    [ -n "${PULSE_SERVER}" ] && cmd+=" -e PULSE_SERVER=${PULSE_SERVER}"
+    [ -n "${DISPLAY}" ] && DOCKER_CMD+=(-e "DISPLAY=${DISPLAY}")
+    [ -n "${WAYLAND_DISPLAY}" ] && DOCKER_CMD+=(-e "WAYLAND_DISPLAY=${WAYLAND_DISPLAY}")
+    [ -n "${XDG_RUNTIME_DIR}" ] && DOCKER_CMD+=(-e "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}")
+    [ -n "${PULSE_SERVER}" ] && DOCKER_CMD+=(-e "PULSE_SERVER=${PULSE_SERVER}")
 
     # Set working directory to current directory (mapped path)
     local workdir
     workdir=$(pwd)
-    cmd+=" -w ${workdir}"
+    DOCKER_CMD+=(-w "${workdir}")
 
     # Docker image
-    cmd+=" ${DOCKER_IMAGE}"
-
-    echo "${cmd}"
+    DOCKER_CMD+=("${DOCKER_IMAGE}")
 }
 
 # Main function
@@ -125,17 +124,16 @@ main() {
     init_config
 
     # Build the Docker command
-    local docker_cmd
-    docker_cmd=$(build_docker_cmd)
+    build_docker_cmd
 
     # Always explicitly call openscad with arguments
     if [ $# -eq 0 ]; then
         log_info "Launching OpenSCAD GUI..."
-        eval "${docker_cmd} openscad"
+        "${DOCKER_CMD[@]}" openscad
     else
         # Pass all arguments to OpenSCAD
         log_info "Running: openscad $*"
-        eval "${docker_cmd} openscad $*"
+        "${DOCKER_CMD[@]}" openscad "$@"
     fi
 }
 
