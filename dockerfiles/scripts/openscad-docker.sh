@@ -82,7 +82,14 @@ init_config() {
 # Build the Docker run command in the DOCKER_CMD array.
 # An array keeps each argument intact, so paths may contain spaces.
 build_docker_cmd() {
-    DOCKER_CMD=(docker run -it --rm)
+    # The published image already has openscad as its entrypoint. Setting it here
+    # works with any image and avoids running "openscad openscad ...".
+    DOCKER_CMD=(docker run -i --rm --entrypoint openscad)
+
+    # Ask for a TTY only when there is one, so the script also runs without a terminal
+    if [ -t 0 ] && [ -t 1 ]; then
+        DOCKER_CMD+=(-t)
+    fi
 
     # X11/Wayland display (WSL2 compatible)
     DOCKER_CMD+=(-v "/tmp/.X11-unix:/tmp/.X11-unix")
@@ -126,14 +133,13 @@ main() {
     # Build the Docker command
     build_docker_cmd
 
-    # Always explicitly call openscad with arguments
     if [ $# -eq 0 ]; then
         log_info "Launching OpenSCAD GUI..."
-        "${DOCKER_CMD[@]}" openscad
+        "${DOCKER_CMD[@]}"
     else
         # Pass all arguments to OpenSCAD
         log_info "Running: openscad $*"
-        "${DOCKER_CMD[@]}" openscad "$@"
+        "${DOCKER_CMD[@]}" "$@"
     fi
 }
 
