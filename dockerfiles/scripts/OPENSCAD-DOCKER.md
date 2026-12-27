@@ -216,10 +216,10 @@ OPENSCAD_DOCKER_IMAGE=my-openscad:dev openscad-docker.sh
 For headless rendering without X11:
 
 ```bash
-docker run --rm \
-  -v $(pwd):/workspace \
+docker run --rm --entrypoint openscad \
+  -v "$(pwd)":/workspace \
   gounthar/openscad:test \
-  xvfb-run -a openscad -o /workspace/output.stl /workspace/input.scad
+  -o /workspace/output.stl /workspace/input.scad
 ```
 
 ### Multiple Configurations
