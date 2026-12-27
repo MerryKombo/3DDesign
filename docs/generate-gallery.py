@@ -3,24 +3,33 @@
 Generate HTML gallery for 3D models and images
 """
 import os
-import json
+import subprocess
+from html import escape
 from pathlib import Path
 from collections import defaultdict
+from urllib.parse import quote
+
+# GitHub Pages only publishes docs/, so a relative link to ../assets/ is a 404 there
+ASSETS_URL = 'https://raw.githubusercontent.com/MerryKombo/3DDesign/master/assets/'
+
+def asset_url(rel_path):
+    """URL of a file of assets/, spaces and other special characters encoded"""
+    return ASSETS_URL + quote(rel_path)
 
 def scan_assets(assets_dir):
     """Scan assets directory and categorize files"""
     categories = defaultdict(lambda: {'stl': [], 'images': []})
 
-    for root, dirs, files in os.walk(assets_dir):
-        for file in files:
-            if file.endswith(('.stl', '.STL')):
-                rel_path = os.path.relpath(os.path.join(root, file), assets_dir)
-                category = rel_path.split(os.sep)[0] if os.sep in rel_path else 'root'
-                categories[category]['stl'].append(rel_path)
-            elif file.endswith(('.png', '.jpg', '.jpeg', '.PNG', '.JPG', '.JPEG')):
-                rel_path = os.path.relpath(os.path.join(root, file), assets_dir)
-                category = rel_path.split(os.sep)[0] if os.sep in rel_path else 'root'
-                categories[category]['images'].append(rel_path)
+    # Only the files in git: the others (submodules, local renders) have no URL
+    tracked = subprocess.run(['git', 'ls-files', '-z'], cwd=assets_dir, check=True,
+                             capture_output=True, text=True).stdout
+    for rel_path in filter(None, tracked.split('\0')):
+        category = rel_path.split('/')[0] if '/' in rel_path else 'root'
+        extension = os.path.splitext(rel_path)[1].lower()
+        if extension == '.stl':
+            categories[category]['stl'].append(rel_path)
+        elif extension in ('.png', '.jpg', '.jpeg'):
+            categories[category]['images'].append(rel_path)
 
     return dict(categories)
 
@@ -253,12 +262,12 @@ def generate_html(categories):
             <div class="gallery">
 '''
             for stl in sorted(files['stl']):
-                filename = os.path.basename(stl)
+                filename = escape(os.path.basename(stl))
                 html += f'''
                 <div class="item">
                     <div class="stl-icon">📦</div>
                     <div class="item-name">{filename}</div>
-                    <a href="../assets/{stl}" class="download-btn" download>Download STL</a>
+                    <a href="{asset_url(stl)}" class="download-btn">Download STL</a>
                 </div>
 '''
             html += '''
@@ -272,12 +281,12 @@ def generate_html(categories):
             <div class="gallery">
 '''
             for img in sorted(files['images']):
-                filename = os.path.basename(img)
+                filename = escape(os.path.basename(img))
                 html += f'''
                 <div class="item">
-                    <img src="../assets/{img}" alt="{filename}" loading="lazy">
+                    <img src="{asset_url(img)}" alt="{filename}" loading="lazy">
                     <div class="item-name">{filename}</div>
-                    <a href="../assets/{img}" class="download-btn" download>Download Image</a>
+                    <a href="{asset_url(img)}" class="download-btn">View Image</a>
                 </div>
 '''
             html += '''
