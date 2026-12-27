@@ -6,6 +6,7 @@ use <../parts/generic drilling templates.scad>
 use <../parts/dimensions verifier.scad>
 use <../../../Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad>
 use <../utils/intersection.scad>
+include <PWM to V label.scad>
  
 PWM_to_V_feet();
 translate(size) PWM_to_V_bracket();
@@ -21,6 +22,12 @@ module PWM_to_V_feet() {
 
 module PWM_to_V_bracket() {
     bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
+    // Next to the first half of a link, between the foot and the centre
+    diagonal = norm(feet[3]);
+    labelHeight = 6;
+    labelLength = diagonal / 2 - baseSize / 2 - linkThickness / 2;
+    rotate([0, 0, atan2(feet[3].y, feet[3].x)]) translate([baseSize / 2, - linkThickness / 2 - labelHeight, baseHeight - plateHeight])
+        drawLabel(label, labelHeight, labelLength, plateHeight, linkHeight, feet);
 }
     
 module PWM_to_V_drilling_template() {
