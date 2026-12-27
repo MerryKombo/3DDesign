@@ -26,7 +26,7 @@ jobs:
       BRANCH_NAME: ${{ steps.extract_branch.outputs.BRANCH_NAME }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Extract branch name
         shell: bash
         run: |
@@ -50,7 +50,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Generate binaries
         run: |
