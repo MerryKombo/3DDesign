@@ -30,7 +30,7 @@ module khadas_vim3L_bracket() {
     echo("Angle is", oppositeAngle);
         diagonal = sqrt(feet[3].x^2+feet[3].y^2);
         labelLength = (diagonal / 2) - baseSize / 2 - linkThickness / 2;
-    rotate([0,0,oppositeAngle]) translate([0,0,baseHeight-plateHeight])
+    rotate([0,0,oppositeAngle]) translate([baseSize/2,-baseSize,baseHeight-plateHeight])
         drawLabel(label, baseSize, labelLength, plateHeight, linkHeight, feet); 
 
     }
