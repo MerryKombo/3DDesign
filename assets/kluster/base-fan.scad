@@ -1,4 +1,3 @@
-include <utils.scad>
 include <NopSCADlib/core.scad>
 include <NopSCADlib/vitamins/fans.scad>
 include <NopSCADlib/printed/fan_guard.scad>

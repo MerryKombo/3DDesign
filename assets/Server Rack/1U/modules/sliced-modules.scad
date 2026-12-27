@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 use <module.scad>
 include <module-dimensions.scad>
 include <slider/slider dimensions.scad>
