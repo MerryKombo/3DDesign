@@ -19,6 +19,9 @@ render() {
         command=(xvfb-run -a openscad "--imgsize=1920,1080")
     fi
     messages=$(timeout "$limit" "${command[@]}" -o "$output" "$file" 2>&1) || code=$?
+    if [ "$code" = 0 ] && [ ! -s "$output" ]; then
+        code=1 messages="ERROR: openscad wrote no file"
+    fi
 
     # One printf per model, so that the messages of two models do not mix
     case $code in

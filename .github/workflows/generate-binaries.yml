@@ -40,7 +40,8 @@ jobs:
     needs: generate-branch-name
     runs-on: ubuntu-latest
     container:
-      image: gounthar/openscad:${{ needs.generate-branch-name.outputs.BRANCH_NAME }}
+      # Not the image of the branch: one exists only for the branches that change the Dockerfile
+      image: gounthar/openscad:master
       options: --user root
     env:
       GH_CREDENTIALS_PSW: ${{ secrets.GH_CREDENTIALS_PSW }}
