@@ -9,12 +9,12 @@ Multi-architecture Docker image for OpenSCAD with comprehensive 3D modeling libr
 docker pull gounthar/openscad:master
 
 # Render an STL file from a SCAD file
-docker run -v $(pwd):/workspace gounthar/openscad:master \
-  openscad -o /workspace/output.stl /workspace/input.scad
+docker run --rm --entrypoint openscad -v "$(pwd)":/workspace gounthar/openscad:master \
+  -o /workspace/output.stl /workspace/input.scad
 
-# Render a PNG preview image
-docker run -v $(pwd):/workspace gounthar/openscad:master \
-  xvfb-run -a openscad --imgsize=1920,1080 \
+# Render a PNG preview image (xvfb-run hangs without --init)
+docker run --rm --init --entrypoint xvfb-run -v "$(pwd)":/workspace gounthar/openscad:master \
+  -a openscad --imgsize=1920,1080 \
   -o /workspace/output.png /workspace/input.scad
 ```
 
@@ -48,29 +48,29 @@ Images are automatically built for each branch:
 ### Basic STL Rendering
 
 ```bash
-docker run --rm \
-  -v $(pwd):/workspace \
+docker run --rm --entrypoint openscad \
+  -v "$(pwd)":/workspace \
   gounthar/openscad:master \
-  openscad -o /workspace/model.stl /workspace/model.scad
+  -o /workspace/model.stl /workspace/model.scad
 ```
 
 ### High-Quality PNG Preview
 
 ```bash
-docker run --rm \
-  -v $(pwd):/workspace \
+docker run --rm --init --entrypoint xvfb-run \
+  -v "$(pwd)":/workspace \
   gounthar/openscad:master \
-  xvfb-run -a openscad --imgsize=3840,2160 \
+  -a openscad --imgsize=3840,2160 \
   -o /workspace/preview.png /workspace/model.scad
 ```
 
 ### Batch Processing with Timeout
 
 ```bash
-docker run --rm \
-  -v $(pwd):/workspace \
+docker run --rm --entrypoint bash \
+  -v "$(pwd)":/workspace \
   gounthar/openscad:master \
-  bash -c 'for f in /workspace/*.scad; do \
+  -c 'for f in /workspace/*.scad; do \
     timeout 300 openscad -o "${f}.stl" "$f"; \
   done'
 ```
