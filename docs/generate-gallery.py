@@ -11,10 +11,13 @@ from urllib.parse import quote
 
 # GitHub Pages only publishes docs/, so a relative link to ../assets/ is a 404 there
 ASSETS_URL = 'https://raw.githubusercontent.com/MerryKombo/3DDesign/master/assets/'
+# For STL files: the GitHub page shows them in 3D and has a download button. The raw URL of a text STL
+# opens as code in the browser
+VIEWER_URL = 'https://github.com/MerryKombo/3DDesign/blob/master/assets/'
 
-def asset_url(rel_path):
+def asset_url(rel_path, base=ASSETS_URL):
     """URL of a file of assets/, spaces and other special characters encoded"""
-    return ASSETS_URL + quote(rel_path)
+    return base + quote(rel_path)
 
 def scan_assets(assets_dir):
     """Scan assets directory and categorize files"""
@@ -267,7 +270,7 @@ def generate_html(categories):
                 <div class="item">
                     <div class="stl-icon">📦</div>
                     <div class="item-name">{filename}</div>
-                    <a href="{asset_url(stl)}" class="download-btn">Download STL</a>
+                    <a href="{asset_url(stl, VIEWER_URL)}" class="download-btn">View in 3D / Download</a>
                 </div>
 '''
             html += '''
