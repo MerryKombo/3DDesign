@@ -47,8 +47,9 @@ def main():
     todo = [path for path in models if known.get(path) != models[path] or not picture[path].exists()]
     THUMBNAILS_DIR.mkdir(exist_ok=True)
 
-    for path in known.keys() - models.keys():
-        (THUMBNAILS_DIR / f'{path}.png').unlink(missing_ok=True)
+    # Pictures of models that are gone
+    for stale in set(THUMBNAILS_DIR.rglob('*.png')) - set(picture.values()):
+        stale.unlink()
     for path in todo:
         picture[path].unlink(missing_ok=True)
 
