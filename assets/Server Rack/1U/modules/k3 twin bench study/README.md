@@ -27,7 +27,7 @@ Two K3 boards, each on its own [DUTLink](https://github.com/jumpstarter-dev/dutl
 Probably. One K3 took 18.6 W at the wall at most, so two take about 3.1 A at 12 V ([how it was measured](../k3%20bench%20case/README.md)). AI cores, GPU, SSD writes and USB devices are not measured. The rated 7.7 A leaves about 3.8 A for each board. The vendor asks for a 5 A supply for each, 10 A together: that is more than the rated current, and the most that the datasheet allows.
 
 - **Voltage switch.** The RD-125A has a switch for 115 V or 230 V. Set it before the first use: 230 V on the 115 V position can destroy the supply.
-- **Small load on 5 V.** The datasheet asks for more than 15 % of the rated current on the 5 V output, about 1.2 A, to keep its tolerances. The Raspberry Pi alone may take less. Measure the 12 V with the K3 boards at full load.
+- **Small load on 5 V.** The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A, to keep its tolerances. The Raspberry Pi alone may take less. The case has the [measurements to make](../k3%20twin%20bench%20case/README.md#first-switch-on).
 
 ### Fuses
 
@@ -38,8 +38,9 @@ First estimates, to be confirmed by the person who checks the wiring:
 | Mains inlet | T3.15A, slow | The datasheet gives 2 A at 230 V with full load, and 50 A for a moment when it is switched on. The T2.5A of the case for one board leaves little room. Inlets are often sold with 10 A: replace it |
 | 12 V, one for each board | 4 A | The supply can give 7.7 A and more, too much for the wires and the DUTLink of one board (about 4.6 A at best) |
 | 5 V to the Raspberry Pi | 3 A | The supply can give up to 12 A on 5 V, too much for a thin cable. Its overload protection only looks at the total power |
+| Fixed load on 5 V, only if it is [needed](../k3%20twin%20bench%20case/README.md#first-switch-on) | 2 A | Its own wire from the terminal, for about 1.5 A |
 
-Order on each of the three lines: terminal of the supply, fuse, current sensor, then the board. The fuses belong beside the 5 V and 12 V terminals, in front of the mains cover, so that only a few centimetres of wire come before them. They are not drawn.
+Order on each of the three lines to the boards: terminal of the supply, fuse, current sensor, then the board. The fuses belong beside the 5 V and 12 V terminals, in front of the mains cover, so that only a few centimetres of wire come before them. They are not drawn.
 
 **Pull the mains cord before you change a fuse or open the cover.** The cover closes the mains side only, so it stays on for a 5 V or 12 V fuse.
 
@@ -50,7 +51,7 @@ Order on each of the three lines: terminal of the supply, fuse, current sensor, 
 | Each K3 | The current sensor of its DUTLink. Its [firmware](https://github.com/jumpstarter-dev/dutlink-firmware) lists "power consumption measurement and logging in watts" | USB |
 | The 12 V of each board, and the 5 V | Three [INA260 boards](https://www.adafruit.com/product/4226), one behind each fuse, 15 A and 36 V at most, with different addresses | I2C of the Raspberry Pi |
 
-The sum of the three sensors is everything that the supply gives. The Raspberry Pi can then send the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
+The sum of the three sensors is everything that the supply gives, except a fixed load on 5 V if there is one: it has its own wire, up to 10 W. The Raspberry Pi can then send the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
 
 What is lost, compared with a plug that measures and switches:
 
@@ -84,6 +85,7 @@ The rules of [the case for one board](../k3%20bench%20case/README.md#mains-volta
 | INA260 board | 3 |
 | Fuse holder with 4 A fuse, 12 V of each board | 2 |
 | Fuse holder with 3 A fuse, 5 V | 1 |
+| Insulated lever connector with a hole for a probe, for the [first switch-on](../k3%20twin%20bench%20case/README.md#first-switch-on) | 6 |
 | M2.5 spacers, 25 mm, K3 on DUTLink | 8 |
 | M4 spacers, 6 mm, DUTLink | 8 |
 | M2.5 spacers, 5 mm, Raspberry Pi | 4 |

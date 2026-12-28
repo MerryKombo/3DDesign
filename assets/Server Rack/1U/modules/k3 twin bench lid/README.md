@@ -4,7 +4,7 @@
 
 A lid for the [case with two K3 boards](../k3%20twin%20bench%20study/README.md), made of links: a ring around each fan, and mostly triangles between the rings and the walls. Model: [`k3 twin bench lid.scad`](../k3%20twin%20bench%20lid.scad). The links, rings, joints and checks come from a small library, [`link lid.scad`](../../parts/link%20lid.scad), which can make such a lid for another case.
 
-**A draft, not to print yet.** It belongs to [this case](../k3%20twin%20bench%20case/README.md), which is a draft too, and nothing is measured. The model takes the sizes of the case, the places of the fans and the cover of the mains from [the study](../k3%20twin%20bench%20study/README.md).
+**A draft, not to print yet.** It belongs to [this case](../k3%20twin%20bench%20case/README.md), which is a draft too, and nothing is measured. Its parts can only be exported after `measured` and `mainsAtRear` are set to `true` in the study. The model takes the sizes of the case, the places of the fans and the cover of the mains from [the study](../k3%20twin%20bench%20study/README.md).
 
 ![Seen from above](top.png)
 
@@ -13,7 +13,7 @@ A lid for the [case with two K3 boards](../k3%20twin%20bench%20study/README.md),
 ![The four parts, moved apart](apart.png)
 
 - The largest part is 239 x 269 mm, for a plate of 300 x 300 mm.
-- The parts meet where links cross a cut. Both are half as thick there and overlap by 18 mm, with one M3 x 8 countersunk screw and a nut in each joint, 17 in all. The heads and the nuts are sunk, so nothing sticks out.
+- The parts meet where links cross a cut. Both are half as thick there and overlap by 18 mm, with one M3 x 8 countersunk screw and a nut in each joint, 17 in all. The heads and the nuts are sunk, so nothing sticks out. Join the parts on the table and secure the nuts with a drop of glue: nothing else holds them, and one that falls out later lands on the boards.
 - Front left and rear right are printed as they lie, the other two upside down. None needs supports.
 - 20 more countersunk holes in the border are for M3 x 16 screws to the case, whose nuts slide into its walls. They keep away from the cover of the mains and from the seams of the case.
 - The lid lies on the side and rear walls, which are 8 mm lower than the front panel for this. Below it, 10 mm of the walls stay without openings, for the screws.

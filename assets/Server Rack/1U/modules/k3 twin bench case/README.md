@@ -4,7 +4,7 @@
 
 A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%20study/README.md): four printed parts on one metal sheet, closed by a [lid of links](../k3%20twin%20bench%20lid/README.md). Model: [`k3 twin bench case.scad`](../k3%20twin%20bench%20case.scad).
 
-**A draft, not to print yet.** Nothing is measured on real parts and nothing was printed. The model only exports the parts after `measured` and `mainsAtRear` are set to `true`.
+**A draft, not to print yet.** Nothing is measured on real parts and nothing was printed. The model only exports the parts after `measured` and `mainsAtRear` are set to `true` in the [study model](../k3%20twin%20bench%20study.scad).
 
 **This case carries mains voltage.** Read [Mains voltage](#mains-voltage) before you wire anything.
 
@@ -44,7 +44,8 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 6. Connect the mains and earth wires, with insulated spade terminals on the inlet and fork or ring terminals on the power supply, so that no loose strand sticks out. Lead the live and neutral wires through a nylon P-clip, on the M3 stud between the inlet and the terminals, and tie them together just before the terminals. The nut of the clip is nylon.
 7. Have the earth measured now, while everything can be reached.
 8. Lower the mains cover. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. **Do not force it, and do not file it.** Then fix its three screws.
-9. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, with their fuses, but not to the boards yet: first measure both voltages after the check.
+9. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, with their fuses, but not to the boards yet: see [First switch-on](#first-switch-on).
+10. Last, the [lid](../k3%20twin%20bench%20lid/README.md). Join its four parts on the table, not over the boards: the 17 nuts go in from below, each with a drop of glue. When the glue is dry, lay the lid on the case in one piece and screw it on.
 
 ## Mains voltage
 
@@ -60,10 +61,44 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 - **Wires, fuse and filament:** see [the case for one board](../k3%20bench%20case/README.md#mains-voltage), but with the T3.15A fuse of [the study](../k3%20twin%20bench%20study/README.md#is-the-rd-125a-strong-enough). PLA gets soft near a warm power supply.
 - **Somebody who knows mains wiring must check it before the first use:** earth resistance from the inlet to the sheet and to the power supply, then insulation.
 
+## First switch-on
+
+Only after the check of the mains wiring, and with the mains cover closed. Pull the mains cord before you connect or disconnect anything. Whenever the mains cover was off, have the mains wiring checked again before the cord goes in.
+
+**Where to measure.** Cut each 5 V and 12 V wire behind its fuse, and each return wire outside the mains cover, and join it with an insulated lever connector that has a hole for a probe, six in all. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
+
+### The supply alone
+
+The datasheet recommends more than 15 % of the rated current, about 1.2 A, on the 5 V output, to meet its tolerances. With less, a good supply can look faulty. It measures the change with the load from 20 % on, so the 12 V output gets that much here. The 5 V output gets a little more than the recommended minimum, because the boards of this case are a small load too. So put a resistor on each output for this test, with all boards disconnected:
+
+| Output | Resistor | Heat, up to | Rated for | Good |
+| --- | --- | --- | --- | --- |
+| 5 V, in the connector of the Raspberry Pi | 3.3 ohm | 10 W | 20 W or more | 4.75 to 5.25 V |
+| 12 V, in the connector of one DUTLink | 6.8 ohm | 25 W | 50 W or more | 11.2 to 12.8 V |
+
+**The resistors get hot enough to burn skin and melt the case.** Lay them outside the case, on something that does not burn, and only switch on for a minute or two.
+
+- **Only the 5 V is outside:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. It may change the 12 V too.
+- **The 12 V is outside:** do not use this supply for this case. It may still be good with a larger load on 5 V.
+
+### With the boards
+
+Pull the cord and take both resistors off. The Raspberry Pi alone may be too small a load on 5 V, and nobody has measured it here. With a board connected, the 5 V must be between 4.75 and 5.25 V, for the Raspberry Pi, and the 12 V between 11.2 and 14 V. The upper limit is wider here because little or no load on 12 V can raise it. The 14 V are a margin chosen here. With no board connected, only the upper limits count: a lower voltage is normal without load. The makers name 5 to 25 V for the [DUTLink](https://github.com/jumpstarter-dev/dutlink-board) and 12 V or 19 V for the [K3](https://docs.banana-pi.org/en/BPI-SM10/BananaPi_BPI-SM10).
+
+1. With all wires joined and no board connected: voltage and polarity **at the plug of every line**, for the Raspberry Pi and both DUTLinks. The test above did not check them all, and swapped wires destroy a board. Keep the plugs apart, and do not let the probe bridge two contacts.
+2. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. The current sensors can read it, or an ammeter in the 5 V wire.
+3. With the DUTLinks, one after the other, and no K3: switch on the output of the DUTLink, then voltage and polarity at the plug for its K3. Swapped wires here destroy the K3.
+4. With the first K3, idle and then at full load: 5 V and 12 V. **The second one stays off.**
+5. With both, idle and then at full load: 5 V and 12 V.
+
+**If a voltage is outside, pull the cord and connect nothing more.** Connect the 3.3 ohm resistor to the 5 V output for good, and start again at step 1 of this list. It gets its own pair of wires from the terminals and its own 2 A fuse beside them, not the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse. It needs a place with air, away from the plastic: that place is not drawn. If a voltage is still outside with it, stop. Two separate supplies would need another case.
+
 ## Check on the real parts before printing
 
 - The holes of the DUTLink, of the Raspberry Pi, of the current sensors (from [the board file](https://github.com/adafruit/Adafruit-INA260-PCB)) and of the power supply (four M3 threads).
 - **On which side of the power supply L and N are.** The model has them beside the rear wall, from a photo. On the other side, they would be outside the mains cover, and no other size corrects this: do not print the case then. The model exports no part before you confirm the side with `mainsAtRear = true`.
 - For the mains cover: length, width and height of the power supply (`psu`), the edge of its metal lid (`lidEdge`, 16 mm from the terminal end), the top and the length of its terminal block (`terminalsTop`, 22 mm, a guess, and `terminalsLength`, 18 mm) and the middle of the gap between the terminals 3 and 4 (`terminalsGap`, 41.3 mm from the side of terminal 1). The front wall of the cover goes down in this gap. Correct them in the [study model](../k3%20twin%20bench%20study.scad).
+- The mounting holes of the K3, 86 x 58 mm apart, with the flat `bananapi_bpi_sm10_dimensions_verifier()` plate.
+- For the lid, whose rings follow these three: the hole of the DUTLink where its first spacer stands (`dutlinkK3Hole`, in the study model), the first mounting hole of the K3, 4 mm from the edge beside the DC jack and 17 mm from the edge with the ports (`holesOffset`, in the [board file](../../boards/bananapi%20bpi-sm10%20dimensions.scad)), and the middle of its fan, 48.4 mm from the edge beside the DC jack and 58.7 mm from the edge with the ports (`fanOnK3`, in the [lid model](../k3%20twin%20bench%20lid.scad)).
 - The opening for the inlet, now upright, and its two screws.
 - The room for the plugs at the front, between the bars.
