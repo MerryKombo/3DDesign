@@ -39,6 +39,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 Triangular openings go through the sheet and the printed floor, below the two boards and the Raspberry Pi: about 370 cm2, a quarter of the bottom. **The bottom stays closed below the power supply, its terminals and the inlet**, with 15 mm more around them. The model stops with an error if an opening gets there.
 
 - **Leave air below the case:** feet, or a gap to what is below. On a flat shelf the openings do nothing. How much cooler the boards get is not known.
+- **An open bottom does not stop flames or hot plastic that drips from a burning board or wire.** On or above wood, as in a LACK table, put a metal plate below the case with an air gap between them, or set `openBottom = false`.
 - The openings of the sheet are 0.5 mm larger on each side than those of the floor, so a wire touches plastic first. Take the burrs off the metal all the same, and tie the cables so that none hangs through.
 - Let the shop that cuts the sheet make the openings too, from `part = "sheet drawing"`, exported as DXF. For a closed bottom, set `openBottom = false`.
 

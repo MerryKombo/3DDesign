@@ -65,7 +65,7 @@ What is lost, compared with a plug that measures and switches:
 The table is 550 x 550 mm ([IKEA](https://www.ikea.com/us/en/p/lack-side-table-black-brown-80104268/)), so 200 mm stay free behind the case for the mains plug and the cables. The legs are usually 50 mm wide with 450 mm between them: 5 mm on each side of the case. Measure them.
 
 - **The legs do not carry the case.** They are [hollow, only the top 5 cm is solid](https://wiki.eth0.nl/index.php/LackRack#Note), so wood screws hold badly. Best: a shelf that stands on the floor on its own feet. Strips from the front legs to the rear legs need cavity plugs or bolts right through the legs. Test them with more weight than the case before any mains wiring. The rack ears only keep the case in place.
-- **It burns.** The table is made of particleboard, fibreboard and paper. The metal sheet, the cover and a flame-retardant filament matter more here than in a steel rack. Leave the space above the case free.
+- **It burns.** The table is made of particleboard, fibreboard and paper. The metal sheet, the cover and a flame-retardant filament matter more here than in a steel rack. Leave the space above the case free. **The sheet has openings below the boards, so it does not stop flames or hot drips there:** see [the open bottom](../k3%20twin%20bench%20case/README.md#the-open-bottom).
 - The case keeps the 19 inch holes, so it can move to a real rack later.
 
 ## Mains voltage
