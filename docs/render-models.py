@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-Render the OpenSCAD models that changed since a commit, for the 3D viewer of the gallery page.
+Render the OpenSCAD models that changed since the last time, for the 3D viewer of the gallery page.
 
-Usage: render-models.py <output directory> (--since <commit> | --all) [--jobs <n>]
+Usage: render-models.py <output directory> [--all] [--jobs <n>]
+
+The file "commit" of the output directory says which commit it shows. Without it, all the models are rendered.
 
 A model also counts as changed when a file that it includes, uses or imports has changed. Each model gives
 <path>.scad.stl (binary, about five times smaller than text) and <path>.scad.png in the output directory, and
@@ -65,6 +67,15 @@ def changed_models(models, since):
                    for name in needed_files(model, known))]
 
 
+def last_commit(output):
+    """The commit that the output directory shows, or None when it is unknown here"""
+    try:
+        commit = (output / 'commit').read_text(encoding='utf-8').strip()
+        return git('rev-parse', '--verify', '--quiet', f'{commit}^{{commit}}').strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def run(command, limit):
     """(exit code, messages) of a command, stopped after the limit in seconds"""
     try:
@@ -115,9 +126,7 @@ def update_list(models, output):
 def main():
     parser = argparse.ArgumentParser(description='Render the models for the 3D viewer of the gallery page')
     parser.add_argument('output', type=Path)
-    which = parser.add_mutually_exclusive_group(required=True)
-    which.add_argument('--since', help='render only what changed since this commit')
-    which.add_argument('--all', action='store_true')
+    parser.add_argument('--all', action='store_true', help='render also what did not change')
     parser.add_argument('--jobs', type=int, default=os.cpu_count())
     options = parser.parse_args()
     output = options.output.resolve()
@@ -126,7 +135,8 @@ def main():
     # Not a directory: the submodule assets/LEGO.scad is one
     models = sorted(name for name in git('ls-files', '-z', 'assets').split('\0')
                     if name.lower().endswith('.scad') and (PROJECT_DIR / name).is_file())
-    todo = models if options.all else changed_models(models, options.since)
+    since = None if options.all else last_commit(output)
+    todo = changed_models(models, since) if since else models
     print(f'{len(todo)} of {len(models)} files to render', flush=True)
     failed = 0
     with ThreadPoolExecutor(options.jobs) as pool:
@@ -137,6 +147,8 @@ def main():
                 print('\n'.join(f'    {line}' for line in messages.splitlines()[-15:]), flush=True)
             else:
                 print(f'{result}: {model} {messages}', flush=True)
+    if todo:
+        (output / 'commit').write_text(git('rev-parse', 'HEAD'), encoding='utf-8')
     print(f'{update_list(models, output)} models published, {failed} failed')
 
 

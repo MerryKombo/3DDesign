@@ -1,21 +1,21 @@
 name: Render the changed models for the gallery page
 
 on:
-  # Renders what the push changed
+  # Renders what changed since the last run
   push:
     branches:
       - master
   workflow_dispatch:
     inputs:
       all:
-        description: 'Render all the models, not only those of the last commit'
+        description: 'Render all the models, not only the changed ones'
         type: boolean
         default: false
 
 permissions:
   contents: write
 
-# Two runs would push to the same branch
+# Two runs would push to the same branch. A run that is dropped is no problem: the next one catches up
 concurrency:
   group: rendered-models
 
@@ -32,8 +32,6 @@ jobs:
     env:
       # The page docs/index.html loads the models from this branch. It is not meant to be merged
       BRANCH: rendered-models
-      BEFORE: ${{ github.event.before }}
-      ALL: ${{ inputs.all }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -54,14 +52,7 @@ jobs:
           fi
 
       - name: Render
-        run: |
-          what=(--since "$BEFORE")
-          if [ "$ALL" = true ] || [ ! -e "$RUNNER_TEMP/models/models.json" ]; then
-            what=(--all)
-          elif ! git cat-file -e "$BEFORE^{commit}"; then
-            what=(--since HEAD^)
-          fi
-          python3 docs/render-models.py "$RUNNER_TEMP/models" "${what[@]}"
+        run: python3 docs/render-models.py "$RUNNER_TEMP/models" ${{ inputs.all && '--all' || '' }}
 
       - name: Publish
         run: |
