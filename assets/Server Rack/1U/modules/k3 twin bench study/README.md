@@ -39,16 +39,16 @@ First estimates, to be confirmed by the person who checks the wiring:
 | 12 V, one for each board | 4 A | The supply can give 7.7 A and more, too much for the wires and the DUTLink of one board (about 4.6 A at best) |
 | 5 V to the Raspberry Pi | 3 A | The supply can give up to 12 A on 5 V, too much for a thin cable. Its overload protection only looks at the total power |
 
-Put the 5 V and 12 V fuses close to the terminals of the supply.
+Order on each of the three lines: terminal of the supply, fuse, current sensor, then the board. The fuses belong in the 5 V and 12 V room of the cover, so that only a few centimetres of wire come before them. They are not drawn.
 
 ## Measuring the power without Wi-Fi
 
 | What | How | Read over |
 |---|---|---|
 | Each K3 | The current sensor of its DUTLink. Its [firmware](https://github.com/jumpstarter-dev/dutlink-firmware) lists "power consumption measurement and logging in watts" | USB |
-| Everything on 12 V, everything on 5 V | Two [INA260 boards](https://www.adafruit.com/product/4226), 15 A and 36 V at most, with different addresses | I2C of the Raspberry Pi |
+| The 12 V of each board, and the 5 V | Three [INA260 boards](https://www.adafruit.com/product/4226), one behind each fuse, 15 A and 36 V at most, with different addresses | I2C of the Raspberry Pi |
 
-The Raspberry Pi can then give the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
+The sum of the three sensors is everything that the supply gives. The Raspberry Pi can then send the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
 
 What is lost, compared with a plug that measures and switches:
 
@@ -79,7 +79,7 @@ The rules of [the case for one board](../k3%20bench%20case/README.md#mains-volta
 | Mean Well RD-125A | 1 |
 | IEC C14 inlet with switch and fuse holder | 1 |
 | T3.15A slow fuse for the inlet | 1 |
-| INA260 board | 2 |
+| INA260 board | 3 |
 | Fuse holder with 4 A fuse, 12 V of each board | 2 |
 | Fuse holder with 3 A fuse, 5 V | 1 |
 | M2.5 spacers, 25 mm, K3 on DUTLink | 8 |

@@ -8,7 +8,7 @@
 // - K3, DUTLink, Raspberry Pi, mains inlet: see "k3 bench study.scad"
 // - Power supply: Mean Well RD-125A, drawing "Case No. 902A" of the datasheet (2025-12-19), 199 x 98 x 38 mm,
 //   tolerance 1 mm. The photo shows AC/L on the left when you face the terminals
-// - Current sensors: two Adafruit INA260 boards, 22.9 x 22.8 mm from the product page, with a guess of the room for wires
+// - Current sensors: three Adafruit INA260 boards, 22.9 x 22.8 mm from the product page, with a guess of the room for wires
 // - LACK table: 550 x 550 mm (IKEA). The legs, 50 mm wide with 450 mm between them, are the usual figures, to be measured
 include <NopSCADlib/core.scad>
 include <NopSCADlib/vitamins/pcbs.scad>
@@ -53,6 +53,8 @@ mainsFrom = psuAt.y + psu.y - terminalsGap;
 // The terminal block is inside the outline of the power supply, open at the top. Length scaled from the drawing, the
 // heights are a guess
 terminalsLength = 18;
+// The metal lid starts here, above the end of the terminal block. Scaled from the side view of the drawing
+lidEdge = 16;
 terminalsFloor = 20;
 terminalsTop = 22;
 
@@ -75,7 +77,7 @@ inletAt = [coverAt.x + 32, depth, floorThickness + (panelHeight - floorThickness
 piSize = [56, 85, 17.5];
 piPlugs = 38;
 piAt = [wall + 5, depth - wall - 1 - piSize.y, floorThickness + 5];
-sensors = [30, 55, 15];
+sensors = [30, 84, 15];
 sensorsAt = [coverAt.x - 6 - sensors.x, psuAt.y, floorThickness + 5];
 
 // [name, corner, size] of each part, and of the room its cables need. The K3 fills its box from its lowest part
@@ -129,7 +131,7 @@ module bench() {
     if (showCover) cover();
     translate(piAt + [piSize.x / 2, piSize.y / 2, 0]) rotate(90) pcb(RPI3);
     color("gold") for (x = [3.5, piSize.x - 3.5], y = [3.5, 61.5]) translate([piAt.x + x, piAt.y + y, floorThickness]) cylinder(d = 5, h = 5, $fn = 6);
-    color("#7A3E9D") for (y = [0, 29]) translate(sensorsAt + [2, y, 0]) cube([25, 25, 1.6]);
+    color("#7A3E9D") for (y = [0, 29, 58]) translate(sensorsAt + [2, y, 0]) cube([25, 25, 1.6]);
     if (showRoom) color("orange", 0.3) for (p = parts) if (p[0][0] == "c" && p[0][1] == "a") translate(p[1]) cube(p[2]);
     if (showTable) color("#5B4636", 0.5) for (x = [bodyWidth / 2 - 275, bodyWidth / 2 + 225], y = [0, 500]) translate([x, y, - 60]) cube([50, 50, 220]);
 }
@@ -159,7 +161,7 @@ module enclosure() {
 module powerSupplyMockup() {
     color("#B8BCC2") difference() {
         cube(psu);
-        translate([- 1, - 1, terminalsFloor]) cube([terminalsLength + 1, psu.y + 2, 30]);
+        translate([- 1, - 1, terminalsFloor]) cube([lidEdge + 1, psu.y + 2, 30]);
     }
     color("#333333") for (i = [0:14], j = [0:6]) translate([26 + i * 11.5, 10 + j * 13, psu.z]) cylinder(d = 5, h = 0.3, $fn = 20);
     // Terminals from the rear: L, N, earth, then 5 V and 12 V
@@ -177,7 +179,7 @@ module cover() color("#D9822B", 0.6) difference() {
         // Between the mains and the 5 V and 12 V, also between the terminals 3 and 4
         translate([coverAt.x, mainsFrom - coverWall / 2, coverAt.z]) cube([coverEnd - coverAt.x, coverWall, coverHeight]);
     }
-    // The power supply: low at the terminals, full height behind them
+    // The power supply: low at the terminals, full height from its lid on
     translate(psuAt - [0.5, 0.5, 1]) cube([psu.x + 1, psu.y + 1, terminalsTop + 1.5]);
-    translate(psuAt + [terminalsLength, - 0.5, - 1]) cube([psu.x, psu.y + 1, psu.z + 1.5]);
+    translate(psuAt + [lidEdge - 1, - 0.5, - 1]) cube([psu.x, psu.y + 1, psu.z + 1.5]);
 }
