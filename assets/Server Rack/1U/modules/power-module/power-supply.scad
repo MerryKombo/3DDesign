@@ -148,6 +148,25 @@ module powerSupplyRearBlowerFeet() {
     for (currentPoint = screwHoles) {
         color("blue") translate([currentPoint.x, currentPoint.y, blower_lug(powerSupplyModuleBlower)])
             powerSupplyRearBlowerFoot();
+        color("blue") powerSupplyRearBlowerFootRibs(currentPoint);
+    }
+}
+
+// Two triangles that hold a foot on the base plate. They run along the edges of the blower: its air intake is
+// between the feet. Like the feet, they are drawn upside down: z = 0 is the top of the blower.
+// Not tested in print
+module powerSupplyRearBlowerFootRibs(foot) {
+    ribThickness = 2.4;
+    ribLength = 13;
+    // The body of the blower ends here
+    top = blower_depth(powerSupplyModuleBlower) + 1;
+    base = moduleHeight - 2 * surroundingDiameter;
+    middle = [blower_length(powerSupplyModuleBlower), blower_width(powerSupplyModuleBlower)] / 2;
+    difference() {
+        for (direction = [[sign(middle.x - foot.x), 0], [0, sign(middle.y - foot.y)]])
+            translate([foot.x, foot.y, 0]) rotate([90, 0, atan2(direction.y, direction.x)])
+                linear_extrude(ribThickness, center = true) polygon([[0, top], [0, base], [ribLength, base]]);
+        translate([foot.x, foot.y, 0]) cylinder(d = blower_screw_hole(powerSupplyModuleBlower), h = moduleHeight);
     }
 }
 
