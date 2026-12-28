@@ -40,5 +40,5 @@ DUTLink is large (170 x 170 mm, a Mini-ITX board), but it has the 86 x 58 mm hol
 
 - **Mains voltage.** The terminals of these supplies are live. The case, or the shelf, must be metal or have a metal plate connected to the earth pin of the inlet, and the terminals need a cover. A printed part alone is not enough protection.
 - **Current.** The RD-65A gives 3 A at 12 V (4 A at most) and 6 A at 5 V, from its datasheet. The K3 documentation says 18 to 35 W, so up to 2.9 A at 12 V: enough, with little margin.
-- **DUTLink.** Its two power switches carry about 2.3 A each, says the schematic. The heights of its parts are not in the KiCad file: the 25 mm spacers keep 16 mm free, to be checked.
+- **DUTLink.** It switches the 12 V of the K3 with two FDC6330L in parallel, 2.3 A each, says a note in its [schematic](https://github.com/jumpstarter-dev/dutlink-board/blob/5f9997c74248e49a60cf5b4b36040dcab5c40262/power.kicad_sch): about 4.6 A together, if they share the load evenly, for the 2.9 A of the K3. Not measured: check that they stay cool at full load. The heights of its parts are not in the KiCad file: the 25 mm spacers keep 16 mm free, to be checked.
 - **Air.** The fan of the K3 needs air from above. In 1U it has 5.5 mm under the unit above, so 1U needs a free slot there or holes in the lid.
