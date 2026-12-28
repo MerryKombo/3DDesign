@@ -15,7 +15,7 @@ A lid for the [case with two K3 boards](../k3%20twin%20bench%20study/README.md),
 - The largest part is 239 x 269 mm, for a plate of 300 x 300 mm.
 - The parts meet where links cross a cut. Both are half as thick there and overlap by 18 mm, with one M3 x 8 countersunk screw and a nut in each joint, 17 in all. The heads and the nuts are sunk, so nothing sticks out.
 - Front left and rear right are printed as they lie, the other two upside down. None needs supports.
-- 20 more countersunk holes in the border are for the screws to the case. They keep away from the planned seams of the case and from the cover of the mains.
+- 20 more countersunk holes in the border are for the screws to the case. They keep away from the cover of the mains and from the planned seams of the case. Only the front seam is settled: the rear one and the one between front and rear can still move, and then these holes have to be checked again.
 - The lid lies on the side and rear walls, which are 8 mm lower than the front panel for this. Below it, 10 mm of the walls stay without openings, for the screws.
 
 ## What it does

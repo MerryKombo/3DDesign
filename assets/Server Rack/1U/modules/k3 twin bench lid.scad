@@ -25,8 +25,10 @@ fanOnK3 = [48.4, 58.7];
 fans = [for (k = k3sAt) [k.x, k.y] + fanOnK3];
 fanHole = 88;
 rounding = 12;
-// Seams planned for the case: at the front, at the rear, and across it on both sides. Each needs this much on both
-// sides for its ribs and gussets, like "k3 twin bench seam test.scad", and 5 mm for the boss of a screw
+// Seams planned for the case: at the front, at the rear, and across it on both sides. The room on both sides is the one
+// of "k3 twin bench seam test.scad" for ribs and gussets, and 5 mm for the boss of a screw. Only the front seam has this
+// shape. The other two are PROVISIONAL: the cover of the mains, the DUTLinks and an opening leave them less room, so
+// their shape and place are still open. Once the case is drawn, take the seams from it and check the screws again
 caseSeams = [198, 145, 222];
 seamRoom = 19 + 5;
 cut = [230, 260];
