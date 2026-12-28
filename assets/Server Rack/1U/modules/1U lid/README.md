@@ -27,17 +27,9 @@ The rack has no screw holes on top, and it stays as it is. The walls of the slot
 
 The outer walls have no bars, although their windows are open too: these bars would stick out 11 mm beside the ears, where the rack is, and their outer screw would be beside the lid. The lid only lies on these two walls. A shorter bar with one screw is not drawn.
 
-## Load, estimated
+## Load
 
-The `right` part alone was loaded in a simulation with 20 N, about 2 kg: PETG, three walls, 40 % and 100 % infill, held rigidly at its screws. **These are rough estimates, not a proof that the lid holds.** The walls below, the other part, heat and the screws themselves are left out.
-
-| Load on | Bends by, 40 % infill | Bends by, 100 % infill |
-| --- | --- | --- |
-| Front edge, between the bars | 1.1 mm | 0.7 mm |
-| Rear edge, between the bars | 0.4 mm | 0.2 mm |
-| Rear right corner | 1.6 mm | 0.9 mm |
-
-The short link at the last screws makes the rear right corner about 7 % stiffer, and changes nothing at the edges. **The table is for a short push. Do not leave anything lying on the lid.** Plastic keeps bending under a load that stays. With 2 kg for a year, on a lid with 40 % infill, the estimated safety factor falls to 1.7 at the rear right corner and to about 2 in the middle of the front edge, where 2 was the target. More infill does not solve it: at 100 %, the corner stays at 1.8 or less. The front edge was only simulated for a year without the short link. The other three corners were not simulated at all, and the front ones are farther from their bars: 41 mm instead of 15.
+**Do not leave anything lying on the lid.** How much it bends in the rack is not known. The only simulation, a rough one, pressed on the `right` part with about 2 kg, held at its screws and without the walls below. It bent by 1.6 mm at most, at the rear right corner. In the rack, a wall carries the lid at or beside each place that was tried, so it should bend less there. The links between two walls, where nothing is below them, were not tried.
 
 ## Mounting
 
