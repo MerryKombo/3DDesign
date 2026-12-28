@@ -15,12 +15,15 @@ on:
 permissions:
   contents: write
 
-# Two runs would push to the same branch. A run that is dropped is no problem: the next one catches up
+# Two runs would push to the same branch. GitHub cancels a waiting run when a newer one arrives: the newer one
+# renders its changes too, but a cancelled run with "all" has to be started again
 concurrency:
   group: rendered-models
 
 jobs:
   render-models:
+    # The page shows master: a run started by hand on another branch must not replace its models
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     container:
@@ -32,6 +35,8 @@ jobs:
     env:
       # The page docs/index.html loads the models from this branch. It is not meant to be merged
       BRANCH: rendered-models
+      # GitHub gives the container another home directory, where OpenSCAD does not find the libraries
+      OPENSCADPATH: /home/openscad/.local/share/OpenSCAD/libraries
     steps:
       - name: Checkout
         uses: actions/checkout@v7

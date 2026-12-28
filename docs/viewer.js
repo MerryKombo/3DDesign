@@ -82,7 +82,7 @@ async function download(url, signal) {
         bytes += value.length;
         status.textContent = `Loading… ${(bytes / 1e6).toFixed(1)} MB`;
     }
-    return new Blob(chunks);
+    return new Blob(chunks, { type: 'application/octet-stream' });
 }
 
 async function open(branch, path) {
@@ -95,9 +95,7 @@ async function open(branch, path) {
     if (!dialog.open) dialog.showModal();
     history.replaceState(null, '', `#${branch}/${encode(path)}`);
     try {
-        scene3d ??= makeScene();
-        const scene = await scene3d;
-        scene.clear();
+        scene3d?.then(scene => scene.clear(), () => {});
         const data = await download(url, signal);
         if (signal.aborted) return;
         // The file itself, not its URL: browsers open a text STL from GitHub as code
@@ -105,7 +103,14 @@ async function open(branch, path) {
         save.href = URL.createObjectURL(data);
         save.download = path.split('/').pop();
         save.hidden = false;
-        status.textContent = `${scene.show(await data.arrayBuffer()).join(' × ')} mm`;
+        scene3d ??= makeScene().catch(error => {
+            scene3d = undefined; // the next model tries again
+            throw error;
+        });
+        const scene = await scene3d;
+        const bytes = await data.arrayBuffer();
+        if (signal.aborted) return;
+        status.textContent = `${scene.show(bytes).join(' × ')} mm`;
     } catch (error) {
         if (signal.aborted) return;
         console.error(error);
@@ -147,19 +152,29 @@ document.addEventListener('click', event => {
     if (button) open(button.dataset.branch, button.dataset.model);
 });
 dialog.querySelector('.viewer-close').addEventListener('click', () => dialog.close());
-dialog.querySelector('.viewer-wires').addEventListener('change', async event => {
-    const scene = await scene3d;
-    if (!scene) return;
-    scene.material.wireframe = event.target.checked;
-    scene.draw();
+dialog.querySelector('.viewer-wires').addEventListener('change', event => {
+    scene3d?.then(scene => {
+        scene.material.wireframe = event.target.checked;
+        scene.draw();
+    }, () => {});
 });
-dialog.addEventListener('close', async () => {
+dialog.addEventListener('close', () => {
     loading?.abort();
     history.replaceState(null, '', location.pathname + location.search);
-    (await scene3d)?.clear();
+    scene3d?.then(scene => scene.clear(), () => {});
 });
 
 listRendered().catch(console.error);
-// A link to one model: #<branch>/<path>
-const link = /^#(master|rendered-models)\/(assets\/.+\.stl)$/i.exec(location.hash);
-if (link) open(link[1], decodeURIComponent(link[2]));
+// A link to one model: #<branch>/<path>. Anybody can write one, so it must stay inside assets/ of this repository
+function linkedModel() {
+    try {
+        const [, branch, path] = /^#(master|rendered-models)\/(.+)$/.exec(location.hash) ?? [];
+        const name = decodeURIComponent(path ?? '');
+        const inside = new URL(fileUrl(branch, name)).pathname.startsWith(`/${REPOSITORY}/${branch}/assets/`);
+        return inside && /\.stl$/i.test(name) ? [branch, name] : null;
+    } catch {
+        return null; // not a valid address
+    }
+}
+const linked = linkedModel();
+if (linked) open(...linked);
