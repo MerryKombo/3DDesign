@@ -16,7 +16,7 @@ A lid for the [case with one K3 board](../k3%20bench%20case/README.md), made of 
 | M3 x 8 countersunk screws and nuts, between the two parts | 5 |
 | M3 x 16 countersunk screws and nuts, lid on the case | 7 |
 
-`left` is printed as it lies, `right` upside down. Neither needs supports.
+`left` is printed as it lies, `right` upside down. Neither needs supports. The bed has to be at least 283 x 231 mm, more than for the case.
 
 ## Assembly
 

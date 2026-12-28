@@ -91,6 +91,6 @@ Do the whole list before you set `measured = true`.
 - DUTLink: its four holes, and the height of its parts (the 25 mm spacers keep 16 mm free).
 - Raspberry Pi: 38 mm on its left for the plugs of its power and HDMI (the model leaves more).
 - K3: holes 86 x 58 mm, with the flat `bananapi_bpi_sm10_dimensions_verifier()` plate.
-- Printer: a half needs a bed of 241 x 255 mm.
+- Printer: a half of the case needs a bed of 241 x 255 mm, and the larger part of the lid one of 283 x 231 mm.
 
 ![Inside, without the cover](inside.png)
