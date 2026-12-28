@@ -2,6 +2,8 @@
 
 One mains inlet, one power supply, the K3, a [DUTLink](https://github.com/jumpstarter-dev/dutlink-board) board that switches the power of the K3 and reads its console, and a Raspberry Pi 3B+ that drives it. Model: [`k3 bench study.scad`](../k3%20bench%20study.scad), set `variant` at the top.
 
+For two K3 boards in one 2U case, see [the bench for two](../k3%20twin%20bench%20study/README.md).
+
 **Nothing here is measured on real parts.** The model says where each dimension comes from. It stops with an error if two parts, or the room for their cables, overlap.
 
 DUTLink is large (170 x 170 mm, a Mini-ITX board), but it has the 86 x 58 mm holes of the K3 carrier. In 2U the K3 can stand on it.
