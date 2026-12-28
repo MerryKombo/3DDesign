@@ -1,11 +1,7 @@
 include <round tft display 1 dimensions.scad>
-use <../parts/feet.scad>
-use <../parts/generic bracket.scad>
-use <../parts/generic drilling templates.scad>
-use <../parts/dimensions verifier.scad>
-use <../../../Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad>
-use <../utils/intersection.scad>
 include <round tft display 1 label.scad>
+include <../parts/board from variables.scad>
+use <../parts/board variants.scad>
 
 /*
 round_tft_display_1_feet();
@@ -20,89 +16,22 @@ translate([- size.x, size.y, size.z]) translate(size) translate(size) translate(
 // round_tft_display_1_bracket();
 // round_tft_display_1_dimensions_verifier();
 
-module round_tft_display_1_feet() {
-    feet_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
-}
+// This label starts below the link: its place is given in the direction of the board, and turned into that of the link
+round_tft_display_1_linkAngle = atan2(feet[3].y - feet[0].y, feet[3].x - feet[0].x);
+round_tft_display_1_labelShift = linkThickness + baseSize / 3 * 0.8;
+function round_tft_display_1_board() = boardFromVariables([["labelHeight", baseSize / 3], ["labelTextHeight", linkHeight / 2],
+    ["labelPlace", round_tft_display_1_labelShift * [cos(round_tft_display_1_linkAngle), - sin(round_tft_display_1_linkAngle)]],
+    ["labelLength", norm(feet[3]) / 2 - baseSize / 2 - linkThickness * 1.5]]);
 
-module round_tft_display_1_bracket() {
-    union() {
-        bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
-        tanOppositeAngle = (feet[1].x - feet[0].x) / (feet[3].y - feet[1].y);
-        echo("Tan is", tanOppositeAngle);
-        oppositeAngle = 90 - atan(tanOppositeAngle);
-        echo("Angle is", oppositeAngle);
-
-        diagonal = sqrt(feet[3].x^2 + feet[3].y^2);
-        labelLength = (diagonal / 2) - baseSize / 2 - linkThickness *1.5;
-        labelHeight = baseSize / 3;
-
-        translate([feet[0].x + linkThickness + labelHeight*.8, feet[0].y, 0])
-            rotate([0, 0, oppositeAngle]) translate([0, 0, baseHeight - plateHeight])
-                //drawLabel(label, baseSize, plateHeight, linkHeight, feet);
-
-                drawLabel(label, labelHeight, labelLength, plateHeight, linkHeight / 2, feet);
-    }
-}
-
-module round_tft_display_1_drilling_template() {
-    drillTemplate(feet, holeSize, drillTemplateThickness, drillTemplateGuideHeight);
-}
-
-module round_tft_display_1_dimensions_verifier() {
-    verifier_checkDimensions(feet, holeSize, verifierPlateThickness);
-}
-
-module round_tft_display_1_hotShoe_adapters() {
-    round_tft_display_1_hotShoe_adapter_main();
-    translate([- size.x * 2, 0, 0]) round_tft_display_1_hotShoe_adapter_reverted();
-    translate([- size.x * 3, 0, 0]) round_tft_display_1_hotShoe_adapter_vertical();
-    translate([- size.x * 4, 0, 0]) round_tft_display_1_hotShoe_adapter_vertical_90_degrees();
-}
-
-module round_tft_display_1_hotShoe_adapter_reverted() {
-    round_tft_display_1_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    rotate(a = [0, 0, 180]) translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)
-        round_tft_display_1_bracket();
-}
-
-module round_tft_display_1_hotShoe_adapter_main() {
-    round_tft_display_1_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint) round_tft_display_1_bracket();
-}
-
-module round_tft_display_1_hotShoe_adapter_vertical() {
-    round_tft_display_1_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, hotShoeHeightClearance - 0.5])
-        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
-}
-
-module round_tft_display_1_hotShoe_adapter_vertical_90_degrees() {
-    round_tft_display_1_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, hotShoeHeightClearance - 0.5]) rotate([0, 0, 90])
-        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
-}
-
-module round_tft_display_1_vertical_bracket() {
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    //    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    //baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
-    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true, size, footSize);
-}
-
-module round_tft_display_1_hotShoe_adapter_base() {
-    hotshoe_adapter(1);
-    color("silver") hotshoe_adapter(hotShoeHeightClearance, true);
-}
-
-module round_tft_display_1_screw_on_plank() {
-    union() {
-        round_tft_display_1_bracket();
-        earsForScrewingIntoAPlank(feet, linkThickness, linkHeight, baseSize, baseHeight, totalHeight, holeSize,
-        lengthFromBoardHarnessToEars, earsHoleDiameter, footSize);
-    }
-}
+module round_tft_display_1_feet() board_feet(round_tft_display_1_board());
+module round_tft_display_1_bracket() board_bracket(round_tft_display_1_board());
+module round_tft_display_1_drilling_template() board_drilling_template(round_tft_display_1_board());
+module round_tft_display_1_dimensions_verifier() board_dimensions_verifier(round_tft_display_1_board());
+module round_tft_display_1_vertical_bracket() board_vertical_bracket(round_tft_display_1_board());
+module round_tft_display_1_hotShoe_adapters() board_hotShoe_adapters(round_tft_display_1_board());
+module round_tft_display_1_hotShoe_adapter_base() board_hotShoe_adapter_base(round_tft_display_1_board());
+module round_tft_display_1_hotShoe_adapter_main() board_hotShoe_adapter_main(round_tft_display_1_board());
+module round_tft_display_1_hotShoe_adapter_reverted() board_hotShoe_adapter_reverted(round_tft_display_1_board());
+module round_tft_display_1_hotShoe_adapter_vertical() board_hotShoe_adapter_vertical(round_tft_display_1_board());
+module round_tft_display_1_hotShoe_adapter_vertical_90_degrees() board_hotShoe_adapter_vertical_90_degrees(round_tft_display_1_board());
+module round_tft_display_1_screw_on_plank() board_screw_on_plank(round_tft_display_1_board());

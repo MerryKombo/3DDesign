@@ -2,12 +2,7 @@
 include <BOSL2/std.scad>
 include <fake top board dimensions.scad>
 include <../Server Rack/1U/boards/round tft display 1.scad>
-use <../Server Rack/1U/parts/feet.scad>
-use <../Server Rack/1U/parts/generic bracket.scad>
-use <../Server Rack/1U/parts/generic drilling templates.scad>
-use <../Server Rack/1U/parts/dimensions verifier.scad>
-use <../Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad>
-use <../Server Rack/1U/utils/intersection.scad>
+use <../Server Rack/1U/parts/board variants.scad>
 include <fake top board label.scad>
 use <legs.scad>
 
@@ -61,94 +56,22 @@ union() {
 
 //fake_top_board_dimensions_verifier();
 
-module fake_top_board_feet() {
-    feet_feet(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight,
-    fakeTopBoard_totalHeight, fakeTopBoard_footSize);
-}
+function fake_top_board_board() = [
+    ["feet", fakeTopBoard_feet], ["size", fakeTopBoard_size], ["holeSize", fakeTopBoard_holeSize],
+    ["baseSize", fakeTopBoard_baseSize], ["footSize", fakeTopBoard_footSize], ["baseHeight", fakeTopBoard_baseHeight],
+    ["totalHeight", fakeTopBoard_totalHeight], ["linkThickness", fakeTopBoard_linkThickness], ["linkHeight", fakeTopBoard_linkHeight],
+    ["verifierPlateThickness", fakeTopBoard_verifierPlateThickness], ["drillTemplateThickness", fakeTopBoard_drillTemplateThickness], ["drillTemplateGuideHeight", fakeTopBoard_drillTemplateGuideHeight],
+    ["hotShoeHeightClearance", fakeTopBoard_hotShoeHeightClearance], ["lengthFromBoardHarnessToEars", fakeTopBoard_lengthFromBoardHarnessToEars], ["earsHoleDiameter", fakeTopBoard_earsHoleDiameter]];
 
-module fake_top_board_bracket() {
-    union() {
-        bracket_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight,
-        fakeTopBoard_totalHeight, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight, fakeTopBoard_footSize);
-        tanOppositeAngle = (fakeTopBoard_feet[1].x - fakeTopBoard_feet[0].x) / (fakeTopBoard_feet[3].y -
-            fakeTopBoard_feet[1].y);
-        echo("Tan is", tanOppositeAngle);
-        oppositeAngle = 90 - atan(tanOppositeAngle);
-        echo("Angle is", oppositeAngle);
-        //rotate([0,0,oppositeAngle]) translate([0,0,baseHeight-plateHeight])
-        //    drawLabel(label, baseSize, plateHeight, linkHeight, feet);
-
-    }
-}
-
-module fake_top_board_drilling_template() {
-    drillTemplate(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_drillTemplateThickness,
-    fakeTopBoard_drillTemplateGuideHeight);
-}
-
-module fake_top_board_dimensions_verifier() {
-    verifier_checkDimensions(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_verifierPlateThickness);
-}
-
-module fake_top_board_hotShoe_adapters() {
-    fake_top_board_hotShoe_adapter_main();
-    translate([- fakeTopBoard_size.x * 2, 0, 0]) fake_top_board_hotShoe_adapter_reverted();
-    translate([- fakeTopBoard_size.x * 3, 0, 0]) fake_top_board_hotShoe_adapter_vertical();
-    translate([- fakeTopBoard_size.x * 4, 0, 0]) fake_top_board_hotShoe_adapter_vertical_90_degrees();
-}
-
-module fake_top_board_hotShoe_adapter_reverted() {
-    fake_top_board_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(fakeTopBoard_feet[0], fakeTopBoard_feet[3], fakeTopBoard_feet[2],
-    fakeTopBoard_feet[1]);
-    rotate(a = [0, 0, 180]) translate([0, 0, fakeTopBoard_hotShoeHeightClearance - fakeTopBoard_baseHeight]) translate(-
-    middlePoint)
-        fake_top_board_bracket();
-}
-
-module fake_top_board_hotShoe_adapter_main() {
-    fake_top_board_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(fakeTopBoard_feet[0], fakeTopBoard_feet[3], fakeTopBoard_feet[2],
-    fakeTopBoard_feet[1]);
-    translate([0, 0, fakeTopBoard_hotShoeHeightClearance - fakeTopBoard_baseHeight]) translate(- middlePoint)
-        fake_top_board_bracket();
-}
-
-module fake_top_board_hotShoe_adapter_vertical() {
-    fake_top_board_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, fakeTopBoard_hotShoeHeightClearance - 0.5])
-        standing_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight, fakeTopBoard_size, fakeTopBoard_footSize);
-}
-
-module fake_top_board_hotShoe_adapter_vertical_90_degrees() {
-    fake_top_board_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, fakeTopBoard_hotShoeHeightClearance - 0.5]) rotate([0, 0, 90])
-        standing_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight, fakeTopBoard_size, fakeTopBoard_footSize);
-}
-
-module fake_top_board_vertical_bracket() {
-    middlePoint = IntersectionOfLines(fakeTopBoard_feet[0], fakeTopBoard_feet[3], fakeTopBoard_feet[2],
-    fakeTopBoard_feet[1]);
-    //    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    //baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
-    translate([0, 0, fakeTopBoard_hotShoeHeightClearance - fakeTopBoard_baseHeight]) translate(- middlePoint)
-        vertical_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize,
-        fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_linkThickness,
-        fakeTopBoard_linkHeight, true, fakeTopBoard_size, fakeTopBoard_footSize);
-}
-
-module fake_top_board_hotShoe_adapter_base() {
-    hotshoe_adapter(1);
-    color("silver") hotshoe_adapter(fakeTopBoard_hotShoeHeightClearance, true);
-}
-
-module fake_top_board_screw_on_plank() {
-    union() {
-        fake_top_board_bracket();
-        earsForScrewingIntoAPlank(fakeTopBoard_feet, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight,
-        fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_holeSize,
-        fakeTopBoard_lengthFromBoardHarnessToEars, fakeTopBoard_earsHoleDiameter, fakeTopBoard_footSize);
-    }
-}
+module fake_top_board_feet() board_feet(fake_top_board_board());
+module fake_top_board_bracket() board_bracket(fake_top_board_board());
+module fake_top_board_drilling_template() board_drilling_template(fake_top_board_board());
+module fake_top_board_dimensions_verifier() board_dimensions_verifier(fake_top_board_board());
+module fake_top_board_hotShoe_adapters() board_hotShoe_adapters(fake_top_board_board());
+module fake_top_board_hotShoe_adapter_reverted() board_hotShoe_adapter_reverted(fake_top_board_board());
+module fake_top_board_hotShoe_adapter_main() board_hotShoe_adapter_main(fake_top_board_board());
+module fake_top_board_hotShoe_adapter_vertical() board_hotShoe_adapter_vertical(fake_top_board_board());
+module fake_top_board_hotShoe_adapter_vertical_90_degrees() board_hotShoe_adapter_vertical_90_degrees(fake_top_board_board());
+module fake_top_board_vertical_bracket() board_vertical_bracket(fake_top_board_board());
+module fake_top_board_hotShoe_adapter_base() board_hotShoe_adapter_base(fake_top_board_board());
+module fake_top_board_screw_on_plank() board_screw_on_plank(fake_top_board_board());
