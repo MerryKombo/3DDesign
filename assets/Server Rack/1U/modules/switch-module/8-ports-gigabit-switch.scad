@@ -2,6 +2,7 @@ include <../module-dimensions.scad>
 include <BOSL2/std.scad>
 // "use": module.scad draws a slot of its own when it is included
 use <../module.scad>
+use <switch-plate.scad>
 include <../switch-module/8-ports-gigabit-switch-dimensions.scad>
 include <../../boards/8-ports-gigabit-switch.scad>
 
@@ -67,6 +68,7 @@ module eightPortsGigabitSwitchPCBFeet() {
 
 
                 threeByThree();
+                switchPlate(feet, invisibleFeet);
             }
             empty_bracket_feet(new_feet, holeSize, baseSize, baseHeight, totalHeight);
         }

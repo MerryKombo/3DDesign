@@ -26,11 +26,6 @@
 - Get the holes right
 - Find a way to reroute the air flow for modules facing the PSU wall
 
-##### Network Switch Module
-
-- Use the eight_ports_gigabit_switch_feet_vertical_bracket as a model to build a stiffer plate to screw the PCB on
-- Add "virtual feet" that would lay in the walls so that we can get a stronger platform to screw the PCB on
-
 ## Done
 
 ### Server
@@ -73,3 +68,8 @@
 
 - Make cheeks so that the threaded rod doesn't hang on nothing (side walls in `ears.scad`)
 - Make elongated holes
+
+##### Network Switch Module
+
+- Put "virtual feet" in the walls, to get a stronger platform to screw the PCB on (`new_feet`)
+- Build a stiffer plate to screw the PCB on (`switch-module/switch-plate.scad`, not tested in print)
