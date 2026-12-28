@@ -1523,15 +1523,6 @@ module microUSBCableMalePlug(thickness = 6.16, width = 9.95, length = 26) {
     rounded_cube_xy(size, r = size.x / 6, xy_center = true, z_center = true);
 }
 
-include <raspberry-pi-3-b-plus.scad>;
-sbc_model = ["rpi3b+"];
-s = search(sbc_model, sbc_data);
-holes = [
-        [sbc_data[s[0]][7], sbc_data[s[0]][8], sbc_data[s[0]][9]],
-        [sbc_data[s[0]][10], sbc_data[s[0]][11], sbc_data[s[0]][12]],
-        [sbc_data[s[0]][13], sbc_data[s[0]][14], sbc_data[s[0]][15]],
-        [sbc_data[s[0]][16], sbc_data[s[0]][17], sbc_data[s[0]][18]]
-    ];
 
 // drawAllFeet(feet = createFeet(holes), baseSize = 9, baseHeight = 6, topHeight = 3, totalHeight = 9, holeSize = 3);
 // bracket_bracket(feet = createFeet(holes), holeSize = 3, baseSize = 9, baseHeight = 6, totalHeight = 9, linkThickness = 3, linkHeight = 6, insertBoss = true) ;

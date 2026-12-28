@@ -1,18 +1,7 @@
 use <generic-bracket.scad>;
-include <base-fan.scad>;
+include <utils.scad>;
 use <center-support.scad>;
-include <raspberry-pi-3-b-plus.scad>;
 use <generic-bracket.scad>;
-
-module ensureBoardsFit(fan_diameter, board_width) {
-    two_boards_width = 2 * board_width;
-
-    if (two_boards_width <= fan_diameter) {
-        echo("Two boards can fit face to face on top of the fan.");
-    } else {
-        echo("Two boards cannot fit face to face on top of the fan.");
-    }
-}
 
 /**
  * This module arranges a given number of boards in a radial pattern on top of a fan.

@@ -1,9 +1,10 @@
+include <BOSL2/std.scad>
 use <../Server Rack/1U/boards/mangopi mq-pro dimensions.scad>
 use <../Server Rack/1U/boards/friendlyelec nanopi duo2 dimensions.scad>
 use <../Server Rack/1U/boards/friendlyelec R5s dimensions.scad>
 use <../Server Rack/1U/parts/board.scad>
 use <../Server Rack/1U/boards/friendlyelec R5s.scad>
-use <openscad-extra/torus.scad>
+use <extra-torus.scad>
 use <inserts.scad>
 include <NopSCADlib/utils/core/core.scad>
 use <NopSCADlib/utils/layout.scad>
@@ -12,7 +13,6 @@ include <NopSCADlib/vitamins/nuts.scad>
 include <NopSCADlib/vitamins/screw.scad>
 include <NopSCADlib/vitamins/screws.scad>
 use <../LEGO.scad/LEGO.scad>
-//include <BOSL2/std.scad>
 include <../Round-Anything/polyround.scad>
 
 /*radiiPoints = [
@@ -147,7 +147,7 @@ module elbow(startingHeight, torusRadius = 5) {
         translate([0, - startingHeight, startingHeight + torusRadius])
             rotate([0, - 90, 0])
                 rotate([0, 0, 45])
-                    torus(r1 = torusRadius, r2 = startingHeight, angle = 90, endstops = 0, $fn = 100);
+                    extra_torus(r1 = torusRadius, r2 = startingHeight, angle = 90, endstops = 0, $fn = 100);
         // Let's put a sphere at the end of the torus
         translate([0, - startingHeight, torusRadius])
             sphere(r = torusRadius);

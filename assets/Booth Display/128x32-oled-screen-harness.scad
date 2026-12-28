@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 use <legs.scad>
 
 topWidth = 48.55;

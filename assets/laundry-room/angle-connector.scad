@@ -1,6 +1,6 @@
 include <BOSL2/std.scad>
 include <BOSL2/metric_screws.scad>
-use <smooth_prim.scad>
+use <../smooth_prim.scad>
 
 bedSize = [300, 300];
 bracketLength = bedSize.x * .9;

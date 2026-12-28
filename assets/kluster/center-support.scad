@@ -1,5 +1,5 @@
 include <utils.scad>;
-include <torus.scad>;
+use <torus.scad>;
 include <NopSCADlib/vitamins/inserts.scad>
 include <NopSCADlib/vitamins/screw.scad>
 include <NopSCADlib/vitamins/screws.scad>

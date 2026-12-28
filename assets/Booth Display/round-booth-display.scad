@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 use <../Server Rack/1U/boards/friendlyelec nanopi duo2 dimensions.scad>
 use <../Server Rack/1U/boards/friendlyelec R5s.scad>
 use <../Server Rack/1U/boards/friendlyelec R5s dimensions.scad>
@@ -5,7 +6,7 @@ use <../Server Rack/1U/boards/mangopi mq-pro dimensions.scad>
 use <../Server Rack/1U/parts/board.scad>
 use <inserts.scad>
 use <legs.scad>
-use <openscad-extra/src/torus.scad>
+use <extra-torus.scad>
 use <../LEGO.scad/LEGO.scad>
 include <NopSCADlib/utils/core/core.scad>
 use <NopSCADlib/utils/layout.scad>
@@ -233,7 +234,7 @@ module buildToruses() {
                 translate(([torusRadius + torusInsideRadius, torusRadius + torusInsideRadius, torusInsideRadius]))
                     difference() {
                         union() {
-                            torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
+                            extra_torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
                             buildLegs();
                             checkLegsHolesDistance();
                         }
@@ -302,7 +303,7 @@ module buildToruses() {
          translate(([torusRadius + torusInsideRadius, torusRadius + torusInsideRadius, firstCircleHeight +
                  torusInsideRadius / 2 +
              secondCircleHeight]))
-             torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
+             extra_torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
      }*/
     // Third torus
     // The height must be the one of the other board highest hole
@@ -311,7 +312,7 @@ module buildToruses() {
      translate(([torusRadius + torusInsideRadius, torusRadius + torusInsideRadius, firstCircleHeight + torusInsideRadius
          / 2 +
          thirdCircleHeight]))
-         torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
+         extra_torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
 
     // Fourth torus
     // The height must be the one of the other board highest hole
@@ -321,7 +322,7 @@ module buildToruses() {
      translate(([torusRadius + torusInsideRadius, torusRadius + torusInsideRadius, firstCircleHeight + torusInsideRadius
          / 2 +
          fourthCircleHeight]))
-         torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
+         extra_torus(r1 = torusInsideRadius, r2 = torusRadius, angle = 360, endstops = 0, $fn = 100);
 }
 
 module buildLegos(torusRadius, torusInsideRadius) {
