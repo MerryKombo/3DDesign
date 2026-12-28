@@ -63,8 +63,8 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 | M5 threaded rod, 438 mm, and 2 nuts (inside the walls: a rack leaves 5 mm per side) | 1 |
 | [Lid](../k3%20bench%20lid/README.md), printed in two parts, with 7 M3 x 16 and 5 M3 x 8 countersunk screws and nuts | 1 |
 | Fuse T2.5A, 250 V, for the inlet (estimate, see above) | 1 |
-| Fuses with insulated holders, 3 A for the 5 V and 4 A for the 12 V (estimates, see above) | 1 each |
-| Insulated lever connectors with a hole for a probe, see [First switch-on](#first-switch-on) | 4 |
+| Fuses with insulated holders, 3 A for the 5 V, 1 A for the spare 5 V pair, 4 A for the 12 V (estimates, see above) | 1 each |
+| Insulated lever connectors with a hole for a probe, see [First switch-on](#first-switch-on) | 6 |
 | Cable ties, 2.5 mm, for the 5 V and 12 V cables | 2 |
 
 The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch its live parts.
@@ -79,7 +79,7 @@ Without mains, of course: the cord stays out until the check above is done.
 4. Mount the inlet with the fuse of the parts list, not the one it came with. Lead its live and neutral wires to the right wall, through the P-clip, then forward to the terminals 1 and 2.
 5. Earth: one wire from the earth pin of the inlet to the bolt, a second one from the bolt to terminal 3. Fit the second washer and nut, and tighten them while you hold the first nut.
 6. Tie the mains wires together just before the terminals, and measure the earth resistance (see "Check" above), now that everything can be reached.
-7. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, not to the boards. Put two cable ties in the slots of the cover, still open, and pass the free ends of the wires through its hole. Their fuses come just outside the cover.
+7. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, not to the boards. Put two cable ties in the slots of the cover, still open, and pass the free ends of the wires through its hole. Their fuses come just outside the cover. Add a spare pair of 5 V wires with a fuse of 1 A, for a load that may be needed later: the cover then stays closed. Its ends go into lever connectors.
 8. Slide the three nuts into the cover and lower it. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. Do not force it, and do not file it. Fix its three screws.
 9. Tighten the two cable ties around the wires.
 10. Bolt the two halves together and mount the boards. Connect them one after the other, see [First switch-on](#first-switch-on).
@@ -91,15 +91,20 @@ Only after the check of the mains wiring, and with the mains cover closed. Pull 
 
 **Why in steps.** The datasheet recommends more than 10 % load on the 5 V output, about 0.6 A if that means the rated 6 A. Only then does it promise 4.9 to 5.1 V and 11.3 to 12.7 V. The Raspberry Pi alone may take less, and nobody has measured it here. The 12 V can then be outside, although the supply is good.
 
-**Where to measure.** Cut each 5 V and 12 V wire behind its fuse, and each return wire outside the mains cover, and join it with an insulated lever connector that has a hole for a probe, four in all. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
+**Where to measure.** Cut each 5 V and 12 V wire behind its fuse, and each return wire outside the mains cover, and join it with an insulated lever connector that has a hole for a probe, four in all, and two more for the spare pair. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
 
-1. With the wires to the boards out of the connectors: 5 V and 12 V, roughly right and with the right polarity. The limits above do not count yet.
-2. Is the 5 V within its limits? If not, do not connect the Raspberry Pi: go to the fixed load below.
+1. With the wires to the boards out of the connectors: 5 V and 12 V, roughly right and with the right polarity. The limits of the datasheet do not count without load.
+2. Is the 5 V between 4.75 and 5.25 V? The Raspberry Pi needs that, whatever the datasheet promises. If not, do not connect it: see below.
 3. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. An ammeter goes into the 5 V wire, in place of the connector.
 4. Is the 12 V within its limits now? If not, do not connect a K3.
 5. With the K3, idle and then at full load: 12 V and 5 V.
 
-**If a voltage is outside its limits, pull the cord and connect nothing more.** A fixed load on the 5 V output can help. One that brings it to the recommended load turns up to 3 W into heat, so it must not touch the plastic. It gets its own wire from the 5 V terminal, through the hole of the cover, and its own 1 A fuse just outside, not the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse. Then start again at step 1.
+**If a voltage is outside its limits, pull the cord and connect nothing more.** Then, in this order:
+
+- **Only the 5 V is wrong:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. It may change the 12 V too.
+- **The 12 V is wrong with a small load on 5 V:** a fixed load on the 5 V output can help. One that brings it to 0.6 A turns up to 3 W into heat, so it must not touch the plastic. Connect it to the spare pair of wires, not to the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
+
+Then start again at step 1. **Whenever the mains cover was off, have the mains wiring checked again before the cord goes in.**
 
 ## To measure before printing
 

@@ -51,7 +51,7 @@ Order on each of the three lines to the boards: terminal of the supply, fuse, cu
 | Each K3 | The current sensor of its DUTLink. Its [firmware](https://github.com/jumpstarter-dev/dutlink-firmware) lists "power consumption measurement and logging in watts" | USB |
 | The 12 V of each board, and the 5 V | Three [INA260 boards](https://www.adafruit.com/product/4226), one behind each fuse, 15 A and 36 V at most, with different addresses | I2C of the Raspberry Pi |
 
-The sum of the three sensors is everything that the supply gives. The Raspberry Pi can then send the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
+The sum of the three sensors is everything that the supply gives, except a fixed load on 5 V if there is one: it has its own wire, up to 6 W. The Raspberry Pi can then send the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
 
 What is lost, compared with a plug that measures and switches:
 
