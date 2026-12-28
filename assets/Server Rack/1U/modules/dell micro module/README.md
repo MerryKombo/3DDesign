@@ -8,12 +8,12 @@ Three machines lying flat and their three power bricks, in two levels of the pri
 
 ## How it works
 
-- Four compartments of the same size, each three slots wide: 215.7 x 188 x 43.66 mm. Two side by side are 1 mm narrower than the six slots of the rack, so that they still go in when the walls come out a little thick.
+- Four compartments of the same size, each half of the rack wide: 215.3 x 188 x 43.66 mm.
 - A machine slides in from the front, between two guides, up to a flat stop behind each rear corner. Two latches on M3 screws keep it in. Turn them up to take it out.
 - There is no threaded rod at the front, because a machine of 36 mm cannot pass over it. Bolts hold the walls together there.
 - Two M5 rods per level cross behind the machine. The upper one is bare: a printed tube around it would hang in the air.
 - Each ear is one piece for both levels. The holes are 465.1 mm apart from left to right, and repeat every 44.45 mm upwards, as in a 19 inch rack. The ears of the older rack (`ears.scad`) are not used: their holes are 458.3 mm apart.
-- There are only 9.7 mm on each side between the compartments and the posts, for the ear and a thin nut. So the rods are not longer than 449 mm, and at the ears the heads of the bolts are outside.
+- With ears and nuts, everything between the posts is 449 mm wide, the most that the standard allows. So the rods are 448 mm long, the nuts are thin, and at the ears the heads of the bolts are outside.
 
 ![A machine slides out](slide%20out.png)
 
@@ -26,6 +26,8 @@ Three machines lying flat and their three power bricks, in two levels of the pri
 | Brick | 66 x 150 x 30 | a guess, about the largest that fits three times side by side |
 
 Dell's guide names a brick of 90 W or 130 W for this model, but not its size.
+
+The rack sizes are from the free previews of [IEC 60297-3-100](https://standards.iteh.ai/catalog/standards/iec/f329c3df-a975-4331-bc72-105e377e9d8a/iec-60297-3-100-2008) and [IEC 60297-3-105](https://cdn.standards.iteh.ai/samples/15292/a0bed031bab841ad8382d40d7dc88908/IEC-60297-3-105-2008.pdf): panel 482.6 mm wide and 88.1 mm high for 2U, holes 465.1 mm apart, lowest hole 5.95 mm from the lower edge, at least 450 mm between the posts.
 
 ## Still open
 
@@ -45,7 +47,7 @@ Dell's guide names a brick of 90 W or 130 W for this model, but not its size.
 | `brick compartment`, printed | 1 |
 | `left ear` and `right ear`, printed | 1 each |
 | `latch`, printed | 6 |
-| M5 threaded rod, 449 mm, with 2 thin nuts (4 mm) | 4 |
+| M5 threaded rod, 448 mm, with 2 thin nuts (4 mm) | 4 |
 | M5 x 16 button head screw and nut | 6 |
 | M3 x 12 screw and nut | 6 |
 

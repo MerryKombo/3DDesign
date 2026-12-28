@@ -37,9 +37,12 @@ rackUnit = 44.45;       // from the holes of one unit to those of the next: a pa
 // Not the ears of ears.scad: their holes are 458.3 mm apart
 rackHolesDistance = 465.1;
 panelWidth = 482.6;
-rackSlot = [10, 6.8];   // for M6 screws
-sideGap = 0.5;          // free at each side between the posts, for walls that come out thicker
-width = moduleWidth * numberOfUnits / 2 - sideGap;
+rackSlot = [10.3, 6.8];   // for M6 screws
+// IEC 60297-3-100 and -105: at least 450 mm between the posts, and at most 449 mm for what goes there, with its screws
+chassisWidth = 449;
+thinNut = m5FinishedJamNut * m5NutScalingRatio;
+rodLength = 448;
+width = (chassisWidth - 2 * wallThickness - 2 * thinNut) / 2;     // half of the rack, for one compartment
 earWidth = (panelWidth - 2 * width) / 2;            // beside the compartments
 earHole = (rackHolesDistance - 2 * width) / 2;
 inside = width - 2 * wallThickness;
@@ -59,18 +62,15 @@ m3NutSlot = 2.8;
 latchBlock = [side - play, 10, 15];
 latchThickness = 3;
 latchWidth = 9;
-latchReach = 14;                        // from its screw
 latchScrew = [wallThickness + 4.6, 9];  // x, z
-
-// Between the posts of the rack: compartments, ears, then thin nuts
-thinNut = m5FinishedJamNut * m5NutScalingRatio;
-rodLength = 449;
+latchOverlap = 6;                       // in front of the machine
+latchReach = wallThickness + side + latchOverlap - latchScrew[0];     // from its screw
 
 $fn = 48;
 e = 0.01;
 
 assert(side - play - guideThickness >= 7, "Not enough room beside the machine for the nuts of the front bolts");
-assert(2 * width + 2 * wallThickness + 2 * thinNut <= totalWidth - 2 * sideGap + e && rodLength <= totalWidth - 2 * sideGap, "Too wide for the rack");
+assert(rodLength <= chassisWidth && rodLength >= 2 * (width + wallThickness) + 6, "The rods do not fit");
 assert(machineBottom + dell.z + 1 <= unit, "The machine with its feet is too high for one unit");
 assert(bricks * brick.x <= inside, "The bricks are too wide to lie side by side");
 brickFront = length - rodTube - brick.y;  // against the rear beam
@@ -81,8 +81,8 @@ assert(measured || part == "assembly", "Measure the machines and the bricks firs
 if (part == "compartment") compartment();
 else if (part == "brick compartment") compartment(machine = false);
 else if (part == "left ear") rotate([0, 90, 0]) leftEar();
-else if (part == "right ear") rotate([0, - 90, 0]) rightEar();
-else if (part == "latch") rotate([90, 0, 0]) latch();
+else if (part == "right ear") rotate([0, - 90, 0]) translate([- 2 * width, 0, 0]) rightEar();
+else if (part == "latch") rotate([- 90, 0, 0]) latch();
 else assembly();
 
 module assembly() {
