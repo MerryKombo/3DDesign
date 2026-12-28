@@ -10,6 +10,7 @@ include <module-dimensions.scad>
 part = "assembly";
 // Set to true when the sizes marked "not measured" are the ones of your machines and bricks
 measured = false;
+partsToPrint = ["compartment", "brick compartment", "left ear", "right ear", "latch"];
 
 /* [Machine, lying flat] */
 // Dell: height 182, depth 178, width 36 mm, standing. Not measured
@@ -76,14 +77,15 @@ assert(bricks * brick.x <= inside, "The bricks are too wide to lie side by side"
 brickFront = length - rodTube - brick.y;  // against the rear beam
 assert(brickFront >= bolt[0] + 6, "The bricks are too long, they touch the front bolts");
 assert(floorThickness + brick.z + 1 <= unit, "The bricks are too high");
-assert(measured || part == "assembly", "Measure the machines and the bricks first, put the sizes in this file and set measured = true");
+assert(measured || len([for (p = partsToPrint) if (p == part) p]) == 0, "Measure the machines and the bricks first, put the sizes in this file and set measured = true");
 
 if (part == "compartment") compartment();
 else if (part == "brick compartment") compartment(machine = false);
 else if (part == "left ear") rotate([0, 90, 0]) leftEar();
 else if (part == "right ear") rotate([0, - 90, 0]) translate([- 2 * width, 0, 0]) rightEar();
 else if (part == "latch") rotate([- 90, 0, 0]) latch();
-else assembly();
+else if (part == "assembly") assembly();
+else assert(part == "none", str("There is no part called ", part));
 
 module assembly() {
     for (p = places()) translate(p) {
@@ -242,8 +244,14 @@ module allBricks() {
 
 module rods() {
     for (z = [0, unit]) translate([0, 0, z]) rodHoles(width - rodLength / 2, width + rodLength / 2, threadedRodDiameter);
-    for (x = [- wallThickness - thinNut, 2 * width + wallThickness], z = [0, unit], h = rodHeights())
-        translate([x, length - rodTube / 2, z + h]) rotate([0, 90, 0]) rotate(30) cylinder(d = m5NutWidthAcrossSpikes, h = thinNut, $fn = 6);
+    for (x = [- wallThickness - thinNut, 2 * width + wallThickness], z = [0, unit], h = rodHeights()) rodNut(x, z + h);
+    // Nothing keeps the walls apart at the upper rod, so there are nuts on their inner sides too
+    for (x = [wallThickness, width - wallThickness - thinNut, width + wallThickness, 2 * width - wallThickness - thinNut], z = [0, unit])
+        rodNut(x, z + rodHeights()[1]);
+}
+
+module rodNut(x, z) {
+    translate([x, length - rodTube / 2, z]) rotate([0, 90, 0]) rotate(30) cylinder(d = m5NutWidthAcrossSpikes, h = thinNut, $fn = 6);
 }
 
 // M5 x 16, button head and nut. At the ears the head is outside, there is no room for the other end

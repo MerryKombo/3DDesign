@@ -11,7 +11,7 @@ Three machines lying flat and their three power bricks, in two levels of the pri
 - Four compartments of the same size, each half of the rack wide: 215.3 x 188 x 43.66 mm.
 - A machine slides in from the front, between two guides, up to a flat stop behind each rear corner. Two latches on M3 screws keep it in. Turn them up to take it out.
 - There is no threaded rod at the front, because a machine of 36 mm cannot pass over it. Bolts hold the walls together there.
-- Two M5 rods per level cross behind the machine. The upper one is bare: a printed tube around it would hang in the air.
+- Two M5 rods per level cross behind the machine. The upper one is bare: a printed tube around it would hang in the air. It has nuts on both sides of the walls. Set the inner ones first, otherwise the outer nuts pull the walls inwards.
 - Each ear is one piece for both levels. The holes are 465.1 mm apart from left to right, and repeat every 44.45 mm upwards, as in a 19 inch rack. The ears of the older rack (`ears.scad`) are not used: their holes are 458.3 mm apart.
 - With ears and nuts, everything between the posts is 449 mm wide, the most that the standard allows. So the rods are 448 mm long, the nuts are thin, and at the ears the heads of the bolts are outside.
 
@@ -48,6 +48,7 @@ The rack sizes are from the free previews of [IEC 60297-3-100](https://standards
 | `left ear` and `right ear`, printed | 1 each |
 | `latch`, printed | 6 |
 | M5 threaded rod, 448 mm, with 2 thin nuts (4 mm) | 4 |
+| M5 thin nut (4 mm), inner sides of the walls, 4 on each upper rod | 8 |
 | M5 x 16 button head screw and nut | 6 |
 | M3 x 12 screw and nut | 6 |
 
