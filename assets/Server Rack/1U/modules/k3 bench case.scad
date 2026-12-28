@@ -191,8 +191,8 @@ module caseBody() {
         for (b = seamBolts, z = [b[1], b[2]]) translate([halfWidth, b[0], z]) rotate([0, 90, 0]) cylinder(d = m4, h = 40, center = true, $fn = 30);
         translate([- 1, rod[0], rod[1]]) rotate([0, 90, 0]) cylinder(d = m5, h = bodyWidth + 2, $fn = 40);
         for (x = [- 1, bodyWidth - rodNut[1]]) translate([x, rod[0], rod[1]]) rotate([0, 90, 0]) cylinder(d = rodNut[0], h = rodNut[1] + 1, $fn = 60);
-        // Screws from the top, nuts under the floor
-        at([for (h = dutlinkHoles) dutlinkAt + h]) screwAndNut(m3, m3Nut, 2.6);
+        // Screws from the top, nuts under the floor. Deep enough for the whole nut on an M3 x 10 and on an M2.5 x 8
+        at([for (h = dutlinkHoles) dutlinkAt + h]) screwAndNut(m3, m3Nut, 3.6);
         at(piHoles) screwAndNut(m25, m25Nut, 3.6);
         // Air under the boards
         for (x = [229 : 14 : 301], y = [58, 128]) translate([x, y, - 1]) cube([7, 55, floorThickness + 2]);
