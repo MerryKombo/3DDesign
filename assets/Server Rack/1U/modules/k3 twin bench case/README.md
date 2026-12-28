@@ -4,7 +4,7 @@
 
 A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%20study/README.md): four printed parts on one metal sheet, closed by a [lid of links](../k3%20twin%20bench%20lid/README.md). Model: [`k3 twin bench case.scad`](../k3%20twin%20bench%20case.scad).
 
-**A draft, not to print yet.** Nothing is measured on real parts and nothing was printed. The model only exports the parts after `measured` and `mainsAtRear` are set to `true`.
+**A draft, not to print yet.** Nothing is measured on real parts and nothing was printed. The model only exports the parts after `measured` and `mainsAtRear` are set to `true` in the [study model](../k3%20twin%20bench%20study.scad).
 
 **This case carries mains voltage.** Read [Mains voltage](#mains-voltage) before you wire anything.
 
@@ -44,7 +44,8 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 6. Connect the mains and earth wires, with insulated spade terminals on the inlet and fork or ring terminals on the power supply, so that no loose strand sticks out. Lead the live and neutral wires through a nylon P-clip, on the M3 stud between the inlet and the terminals, and tie them together just before the terminals. The nut of the clip is nylon.
 7. Have the earth measured now, while everything can be reached.
 8. Lower the mains cover. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. **Do not force it, and do not file it.** Then fix its three screws.
-9. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, with their fuses, but not to the boards yet: first measure both voltages after the check.
+9. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, with their fuses, but not to the boards yet: see [First switch-on](#first-switch-on).
+10. Last, the [lid](../k3%20twin%20bench%20lid/README.md). Join its four parts on the table, not over the boards: the 17 nuts go in from below, each with a drop of glue. When the glue is dry, lay the lid on the case in one piece and screw it on.
 
 ## Mains voltage
 
@@ -59,6 +60,18 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 - **Voltage switch.** The RD-125A has one for 115 V and 230 V. Look at it once more before the cover goes on.
 - **Wires, fuse and filament:** see [the case for one board](../k3%20bench%20case/README.md#mains-voltage), but with the T3.15A fuse of [the study](../k3%20twin%20bench%20study/README.md#is-the-rd-125a-strong-enough). PLA gets soft near a warm power supply.
 - **Somebody who knows mains wiring must check it before the first use:** earth resistance from the inlet to the sheet and to the power supply, then insulation.
+
+## First switch-on
+
+Only after the check of the mains wiring, and with the mains cover closed. Measure at the ends of the 5 V and 12 V wires, never inside the cover. Pull the mains cord before you connect or disconnect anything.
+
+The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A, to keep both voltages within their limits. The Raspberry Pi alone may take less, and nobody has measured it here. So measure in this order:
+
+1. With nothing connected: 5 V and 12 V.
+2. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side.
+3. With both K3 boards, idle and then at full load: 12 V, and 5 V.
+
+The datasheet allows 4.75 to 5.25 V and 11.2 to 12.8 V. **If a voltage is outside, do not connect the next board, and pull the cord.** A fixed load on the 5 V output can help. One that brings it to 1.2 A turns up to 6 W into heat, so it must not touch the plastic. Two separate supplies would need another case.
 
 ## Check on the real parts before printing
 

@@ -67,6 +67,8 @@ twinLid = [
         ["on the seam between front and rear", [0, caseSeams[2] - seamRoom], [lidSize.x, caseSeams[2] + seamRoom]],
         ["above the cover of the mains", [cover[0].x - 5, cover[0].y - 5], [cover[0].x + cover[1].x + 5, lidSize.y]]]]];
 
+// The rings, the screws and the size come from the study
+assert(benchConfirmed() || part == "assembly" || part == "apart" || part == "none", "DO NOT PRINT THE LID YET: check the real parts first, see measured and mainsAtRear in k3 twin bench study.scad");
 echo("Free below the lid, above the cover and the fans", wallTop - coverTop, wallTop - benchK3Top());
 assert(wallTop - coverTop >= 2, "The lid is too thick for the cover of the mains");
 echo(SCREWS = caseScrews);

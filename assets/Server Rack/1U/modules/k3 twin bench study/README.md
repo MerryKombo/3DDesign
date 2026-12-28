@@ -27,7 +27,7 @@ Two K3 boards, each on its own [DUTLink](https://github.com/jumpstarter-dev/dutl
 Probably. One K3 took 18.6 W at the wall at most, so two take about 3.1 A at 12 V ([how it was measured](../k3%20bench%20case/README.md)). AI cores, GPU, SSD writes and USB devices are not measured. The rated 7.7 A leaves about 3.8 A for each board. The vendor asks for a 5 A supply for each, 10 A together: that is more than the rated current, and the most that the datasheet allows.
 
 - **Voltage switch.** The RD-125A has a switch for 115 V or 230 V. Set it before the first use: 230 V on the 115 V position can destroy the supply.
-- **Small load on 5 V.** The datasheet asks for more than 15 % of the rated current on the 5 V output, about 1.2 A, to keep its tolerances. The Raspberry Pi alone may take less. Measure the 12 V with the K3 boards at full load.
+- **Small load on 5 V.** The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A, to keep its tolerances. The Raspberry Pi alone may take less. The case has the [measurements to make](../k3%20twin%20bench%20case/README.md#first-switch-on).
 
 ### Fuses
 

@@ -23,6 +23,15 @@ showTable = false; // shows the legs of the LACK table
 drawBench = true; // false for a file that includes this one
 showCover = true; // the cover of the terminals and of the inlet
 
+// BEFORE PRINTING THE CASE OR ITS LID: check the list at the end of "k3 twin bench case/README.md" on the real parts. For the mains cover these are the size of
+// the power supply (psu), its terminals (terminalsTop, terminalsGap, terminalsLength), the edge of its metal lid (lidEdge).
+// Correct them here, then set this to true. It also makes the gaps of the cover smaller
+measured = false;
+// Look at the label of the real supply: are L and N beside the rear wall? Set this to true only after you saw it. If they
+// are not, no size corrects it: the cover would leave L and N open, so the supply has to be placed in another way and the
+// cover drawn again
+mainsAtRear = undef;
+
 bodyWidth = 440;
 panelWidth = 482.6;
 panelHeight = 2 * 44.45 - 0.79;
@@ -139,6 +148,8 @@ echo("Top of the inlet cutout and of the inlet", inletAt.z + inletCutout.y / 2, 
 assert(inletAt.z + inletCutout.y / 2 <= openingsTop && inletAt.z + inletSize.y / 2 <= wallTop, "The inlet is too high");
 
 // For the lid, which takes these measures from here
+// For the lid: false until both are confirmed on the real parts
+function benchConfirmed() = measured && mainsAtRear == true;
 function benchBody() = [bodyWidth, depth];
 function benchPanelHeight() = panelHeight;
 function benchWall() = wall;

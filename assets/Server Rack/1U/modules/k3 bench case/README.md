@@ -79,8 +79,20 @@ Without mains, of course: the cord stays out until the check above is done.
 7. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, not to the boards. Put two cable ties in the slots of the cover, still open, and pass the free ends of the wires through its hole.
 8. Slide the three nuts into the cover and lower it. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. Do not force it, and do not file it. Fix its three screws.
 9. Tighten the two cable ties around the wires.
-10. Bolt the two halves together, mount the boards and connect them.
+10. Bolt the two halves together and mount the boards. Connect them one after the other, see [First switch-on](#first-switch-on).
 11. Join the two parts of the lid on the table, not over the boards: the five nuts go in from below, each with a drop of glue. When the glue is dry, lay the lid into the case in one piece and screw it on.
+
+## First switch-on
+
+Only after the check of the mains wiring, and with the cover closed. Measure at the ends of the 5 V and 12 V wires, never inside the cover. Pull the mains cord before you connect or disconnect anything.
+
+The datasheet recommends more than 10 % load on the 5 V output to keep both voltages within their limits: about 0.6 A, if that means the rated 6 A. The Raspberry Pi alone may take less, and nobody has measured it here. So measure in this order:
+
+1. With nothing connected: 5 V and 12 V.
+2. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side.
+3. With the K3, idle and then at full load: 12 V, and 5 V.
+
+The datasheet allows 4.9 to 5.1 V and 11.3 to 12.7 V. **If a voltage is outside, do not connect the next board, and pull the cord.** A fixed load on the 5 V output can help. One that brings it to 0.6 A turns up to 3 W into heat, so it must not touch the plastic.
 
 ## To measure before printing
 

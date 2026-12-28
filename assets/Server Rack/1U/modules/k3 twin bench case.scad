@@ -12,14 +12,7 @@ drawBench = false;
 
 // "sheet drawing" is 2D, for a DXF file
 part = "assembly"; // ["assembly", "inside", "apart", "front left", "front right", "rear left", "rear right", "mains cover", "sheet", "sheet drawing", "none"]
-// BEFORE PRINTING: check the list at the end of the README on the real parts. For the mains cover these are the size of
-// the power supply (psu), its terminals (terminalsTop, terminalsGap, terminalsLength), the edge of its metal lid (lidEdge).
-// Correct them in the study, then set this to true. It also makes the gaps of the cover smaller
-measured = false;
-// Look at the label of the real supply: are L and N beside the rear wall? Set this to true only after you saw it. If they
-// are not, no size corrects it: the cover would leave L and N open, so the supply has to be placed in another way and the
-// cover drawn again
-mainsAtRear = undef;
+// No part can be printed or cut before "measured" and "mainsAtRear" are set to true in the study
 
 printerMaxSize = 300;
 panelThickness = 5;
@@ -135,8 +128,8 @@ for (b = concat(frontBolts, frontKeys), g = frontGussets) assert(b < g ? g - b >
 for (s = lidScrews, w = frontWindows) assert(s.y > 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
 for (s = lidScrews, w = rearWindows) assert(s.y < depth - 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
 onlyPicture = part == "assembly" || part == "inside" || part == "apart" || part == "none";
-assert(onlyPicture || mainsAtRear == true, "DO NOT PRINT OR CUT ANY PART YET: look on which side of the real power supply L and N are, see mainsAtRear. On the wrong side, the mains cover leaves them open");
-assert(onlyPicture || measured, "DO NOT PRINT OR CUT ANY PART YET: check the holes, the size of the power supply and its terminals on the real parts first, see measured");
+assert(onlyPicture || mainsAtRear == true, "DO NOT PRINT OR CUT ANY PART YET: look on which side of the real power supply L and N are, see mainsAtRear in k3 twin bench study.scad. On the wrong side, the mains cover leaves them open");
+assert(onlyPicture || measured, "DO NOT PRINT OR CUT ANY PART YET: check the holes, the size of the power supply and its terminals on the real parts first, see measured in k3 twin bench study.scad");
 
 if (part == "assembly" || part == "inside") {
     fourParts();
