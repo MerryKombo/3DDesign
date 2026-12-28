@@ -6,6 +6,8 @@
 //
 // NOTHING IS MEASURED on the real parts, and nothing was printed.
 include <k3 twin bench study.scad>
+include <../parts/insert dimensions.scad>
+use <NopSCADlib/vitamins/insert.scad>
 use <k3 twin bench lid.scad>
 use <k3 twin bench seam test.scad>
 drawBench = false;
@@ -91,6 +93,8 @@ lidScrews = benchLidScrews();
 lidScrewAt = lidBorder(); // from the outside of a wall
 bossWidth = 12;
 bossDepth = 12.5;
+lidScrewDepth = 9.5; // of the hole, from the top of a block
+insertDepth = insert_length(ruthexM3x5_7) + ruthexExtraDepth;
 window = [[coverAt.x - 1, coverAt.y - 1], [bodyWidth - wall - 4, depth - wall]];
 
 // For the ports of the K3 and the cables of the DUTLinks, between the screws of the lid
@@ -125,6 +129,8 @@ assert(coverRearScrew[0] - coverBoss.x / 2 > inletAt.x + inletCutout.x / 2 + 3 &
 for (s = stripScrews) assert(s.y - 2.9 > psuAt.y + psu.y + 1 && s.y + 3.2 < depth - wall && s.x - 4 > stripFrom.x && s.x + 4 < bodyWidth - wall, str("No room for the nut of a screw behind the power supply: ", s));
 assert(min(rearBolts) >= rearRibFrom + 7 && max(rearBolts) <= depth - postDepth - 5, "A bolt is at the end of the rear rib");
 for (b = concat(frontBolts, frontKeys), g = frontGussets) assert(b < g ? g - b >= 9 : b - g - gusset[1] >= 8, str("A gusset is too close to a nut or a key: ", b, " ", g));
+assert(min(bossDepth - lidScrewAt, bossWidth / 2) - corrected_radius(insert_hole_radius(ruthexM3x5_7)) >= ruthexM3Wall, "Too little plastic around an insert of the lid");
+assert(16 - lidThickness >= insert_length(ruthexM3x5_7) && 16 - lidThickness <= lidScrewDepth - 1, "An M3 x 16 screw does not fit the inserts of the lid");
 for (s = lidScrews, w = frontWindows) assert(s.y > 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
 for (s = lidScrews, w = rearWindows) assert(s.y < depth - 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
 onlyPicture = part == "assembly" || part == "inside" || part == "apart" || part == "none";
@@ -267,13 +273,11 @@ module boss(s) intersection() {
         translate([- bossWidth / 2, 0, wallTop - 9 - bossDepth]) cube([bossWidth, 0.1, 9]);
     }
 }
-// M3 x 16 from above, the nut slides in from the inside
-module bossHoles(s) bossPlace(s) {
-    translate([0, lidScrewAt, wallTop - 9.5]) cylinder(d = m3, h = 20, $fn = 30);
-    translate([0, lidScrewAt, wallTop - 6]) {
-        rotate(30) cylinder(d = m3Nut / cos(30), h = 2.8, $fn = 6); // a corner first, as the nut slides in
-        translate([- m3Nut / 2, 0, 0]) cube([m3Nut, 20, 2.8]);
-    }
+// M3 x 16 from above, into a heat-set insert that is level with the top of the block. The hole goes on below it, for the
+// end of the screw
+module bossHoles(s) bossPlace(s) translate([0, lidScrewAt, wallTop]) {
+    translate([0, 0, - insertDepth]) poly_cylinder(r = insert_hole_radius(ruthexM3x5_7), h = insertDepth + 10);
+    translate([0, 0, - lidScrewDepth]) cylinder(d = m3, h = lidScrewDepth, $fn = 30);
 }
 
 module mainsCover() difference() {

@@ -16,6 +16,8 @@ include <NopSCADlib/vitamins/pcbs.scad>
 include <NopSCADlib/vitamins/iecs.scad>
 include <../boards/bananapi bpi-sm10 dimensions.scad>
 use <../boards/bananapi bpi-sm10 mockup.scad>
+include <../parts/insert dimensions.scad>
+use <NopSCADlib/vitamins/insert.scad>
 
 // To print: "left", "right", "cover". To cut: "plate" (3D) or "plate drawing" (2D, for a DXF file). "none" draws nothing, for a file that includes this one
 part = "assembly"; // ["assembly", "inside", "left", "right", "cover", "plate", "plate drawing"]
@@ -138,6 +140,8 @@ lidFrom = [wall + lidGap, 16.4];
 lidScrewAt = 8.3; // from the inside of a wall
 bossWidth = 11;
 bossDepth = 12.5;
+lidScrewDepth = 9.5; // of the hole, from the top of a block
+insertDepth = insert_length(ruthexM3x5_7) + ruthexExtraDepth;
 // The rear right block stands beside the cover of the mains and follows it: the size of the supply is not measured yet
 blockToCover = 1;
 rearBlock = bodyWidth - coverAt.x - cover.x - blockToCover - bossWidth / 2;
@@ -154,6 +158,8 @@ assert(partitionRear + coverWall + 8 < depth - iec_spade_depth(inlet) - 5, "The 
 assert(coverAt.x + cover.x < bodyWidth - dutlinkAt.x - dutlink.x - 2, "The cover touches the DUTLink");
 assert(coverTop + 3 < lidBottom, "The cover touches the lid");
 assert(lidScrews[4].y + bossWidth / 2 + blockToCover <= coverAt.y, "A block for the lid is in the way of the cover");
+assert(min(bossDepth - lidScrewAt, bossWidth / 2) - corrected_radius(insert_hole_radius(ruthexM3x5_7)) >= ruthexM3Wall, "Too little plastic around an insert of the lid");
+assert(16 - lidThickness >= insert_length(ruthexM3x5_7) && 16 - lidThickness <= lidScrewDepth - 1, "An M3 x 16 screw does not fit the inserts of the lid");
 assert(piAt.x >= wall + piPlugs, "No room for the plugs of the Raspberry Pi");
 assert(measured || part == "assembly" || part == "inside" || part == "none", "DO NOT PRINT OR CUT ANY PART YET: measure the real parts first, see measured");
 if (!measured) echo("Not measured: only pictures, no parts to print or cut");
@@ -227,13 +233,11 @@ module lidBoss(s) lidBossPlace(s) hull() {
     translate([- bossWidth / 2, - 0.1, lidBottom - 9]) cube([bossWidth, bossDepth + 0.1, 9]);
     translate([- bossWidth / 2, - 0.1, lidBottom - 9 - bossDepth]) cube([bossWidth, 0.1, 9]);
 }
-// M3 x 16 from above, the nut slides in from the inside
-module lidBossHoles(s) lidBossPlace(s) {
-    translate([0, lidScrewAt, lidBottom - 9.5]) cylinder(d = m3, h = 20, $fn = 30);
-    translate([0, lidScrewAt, lidBottom - 6]) {
-        rotate(30) cylinder(d = m3Nut / cos(30), h = 2.8, $fn = 6); // a corner first, as the nut slides in
-        translate([- m3Nut / 2, 0, 0]) cube([m3Nut, 20, 2.8]);
-    }
+// M3 x 16 from above, into a heat-set insert that is level with the top of the block. The hole goes on below it, for the
+// end of the screw
+module lidBossHoles(s) lidBossPlace(s) translate([0, lidScrewAt, lidBottom]) {
+    translate([0, 0, - insertDepth]) poly_cylinder(r = insert_hole_radius(ruthexM3x5_7), h = insertDepth + 10);
+    translate([0, 0, - lidScrewDepth]) cylinder(d = m3, h = lidScrewDepth, $fn = 30);
 }
 
 // For the lid

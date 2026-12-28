@@ -36,7 +36,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 
 **The mains cord stays out until somebody who knows mains wiring has checked the case, with the cover closed.**
 
-1. Slide the 20 nuts for the lid into the walls.
+1. Melt the 20 M3 heat-set inserts for the lid into the blocks at the walls, from above, with a soldering iron: ruthex RX-M3x5.7, sizes in [`insert dimensions.scad`](../../parts/insert%20dimensions.scad). They must be level with the top of the block or a little lower, or the lid does not lie flat. Let them cool, put an M3 screw into each one and pull: an insert that comes out would let go of the lid.
 2. Bolt the four parts together. Once the boards and the cover are in place, a tool no longer reaches the bolts of the front and rear ribs.
 3. Screw the sheet on from below.
 4. Set the voltage switch of the power supply to 230 V, it may not be reachable later. **On 115 V, the mains here can destroy it.** Then fix the boards, and the power supply with its metal M3 x 5 screws, no longer ones. Fix the inlet with nylon screws and nylon nuts, a drop of glue on each nut. Replace the fuse that came with it: often it is 10 A. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
