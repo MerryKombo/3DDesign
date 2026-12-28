@@ -30,11 +30,12 @@ module orangepi_zero_bracket() {
     echo("Tan is", tanOppositeAngle);
     oppositeAngle=90 - atan(tanOppositeAngle);
     echo("Angle is", oppositeAngle);
-    // Next to the first half of a link, between the foot and the centre
+    // Next to the first half of a link, between the foot and the centre. It reaches the middle of the link:
+    // the link is round, and at this height a label beside it would not touch it
     labelHeight = 6;
     diagonal = norm(feet[3]);
     labelLength = diagonal / 2 - baseSize / 2 - linkThickness / 2;
-    rotate([0, 0, oppositeAngle]) translate([baseSize / 2, - linkThickness / 2 - labelHeight, baseHeight - plateHeight])
+    rotate([0, 0, oppositeAngle]) translate([baseSize / 2, - labelHeight, baseHeight - plateHeight])
         drawLabel(label, labelHeight, labelLength, plateHeight, linkHeight, feet);
 
     }
