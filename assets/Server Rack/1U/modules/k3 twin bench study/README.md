@@ -12,13 +12,13 @@ Two K3 boards, each on its own [DUTLink](https://github.com/jumpstarter-dev/dutl
 | Depth | 250 mm | 350 mm |
 | Power supply | Mean Well RD-65A, 3 A at 12 V | Mean Well RD-125A, 7.7 A at 12 V |
 | Free height above the K3 fans | 22.6 mm | 22.6 mm |
-| Printed case | 2 parts | 4 parts, about 241 x 180 mm each |
+| Printed case | 2 parts | 4 parts, cut between the components, not drawn yet; the largest would be about 265 x 225 mm with its rack ear |
 
 ![From above, without the cover](top.png)
 
 ## Layout
 
-- The two DUTLinks are side by side at the front, 20 mm apart. On their right, 69 mm stay free for the cables that go from the front to the rear.
+- The two DUTLinks are side by side at the front, 40 mm apart: room for the seam between two printed parts ([test piece](../k3%20twin%20bench%20seam%20test/README.md)). On their right, 49 mm stay free for the cables that go from the front to the rear.
 - The power supply lies across the rear right. Its terminals look to the left, so L and N are beside the rear wall and the inlet, and the 5 V and 12 V terminals beside the boards. This comes from the photo of the datasheet: **check the label of the real supply.**
 - The Raspberry Pi is at the rear left, with USB and Ethernet to the rear.
 

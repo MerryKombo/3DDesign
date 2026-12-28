@@ -38,7 +38,7 @@ stackSpacer = 25;
 frontCables = 30;
 rearCables = 35;
 // Between the two boards, and on the right of the second one: ways for cables from the front to the rear
-middleWay = 20;
+middleWay = 40;
 dutlinksAt = [for (i = [0, 1]) [wall + 5 + i * (dutlink.x + middleWay), frontCables + 5, floorThickness + dutlinkStandoff]];
 k3sAt = [for (d = dutlinksAt) [d.x + dutlinkK3Hole.x - holesOffset.x, d.y + dutlinkK3Hole.y - holesOffset.y, d.z + dutlink.z + stackSpacer]];
 
