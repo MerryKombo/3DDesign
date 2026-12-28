@@ -124,7 +124,7 @@ Should show a recent version (likely 2024.11 or newer).
 - [x] Verify BOSL2 libraries are accessible
 - [x] Test threading module (plot-cadre-velo-1990.scad)
 - [x] Check OpenSCAD version is recent
-- [ ] Test binary generation workflow: `bash dockerfiles/scripts/generate-binaries.sh`
+- [ ] Test the rendering of the models: `docs/render-models.py`
 - [x] Verify CI/CD pipeline compatibility (Dockerfile.new renamed to Dockerfile)
 - [x] Update GitHub Actions workflow to use new image tag (automatic - uses Dockerfile in context)
 
