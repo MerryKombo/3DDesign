@@ -1,62 +1,75 @@
-name: Generate PNG images and STL files from 3D models
+name: Render the changed models for the gallery page
 
 on:
-  # Run automatically when code is merged to master
+  # Renders what the push changed
   push:
     branches:
       - master
-      - main
-  # Allow manual trigger on any branch for testing
   workflow_dispatch:
     inputs:
-      branch:
-        description: 'Branch to generate binaries for'
-        required: false
-        default: ''
-  # Run on schedule for regular updates
-  schedule:
-    # * is a special character in YAML so you have to quote this string
-    # Will build everyday at 4:30 and 16:30
-    - cron:  '30 4,16 * * *'
+      all:
+        description: 'Render all the models, not only those of the last commit'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Two runs would push to the same branch
+concurrency:
+  group: rendered-models
 
 jobs:
-  generate-branch-name:
+  render-models:
     runs-on: ubuntu-latest
-    outputs:
-      BRANCH_NAME: ${{ steps.extract_branch.outputs.BRANCH_NAME }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Extract branch name
-        shell: bash
-        run: |
-          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-          echo "BRANCH_NAME=${BRANCH_NAME}" >> "$GITHUB_ENV"
-          echo "BRANCH_NAME=${BRANCH_NAME}" >> "$GITHUB_OUTPUT"
-        id: extract_branch
-
-  generate-binaries:
-    needs: generate-branch-name
-    runs-on: ubuntu-latest
+    timeout-minutes: 120
     container:
-      # Not the image of the branch: one exists only for the branches that change the Dockerfile
       image: gounthar/openscad:master
       options: --user root
+    defaults:
+      run:
+        shell: bash
     env:
-      GH_CREDENTIALS_PSW: ${{ secrets.GH_CREDENTIALS_PSW }}
-      GIT_URL: ${{ github.server_url }}/${{ github.repository }}.git
-      BRANCH_NAME: ${{ needs.generate-branch-name.outputs.BRANCH_NAME }}
-      GITHUB_REPOSITORY: ${{ github.repository }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The page docs/index.html loads the models from this branch. It is not meant to be merged
+      BRANCH: rendered-models
+      BEFORE: ${{ github.event.before }}
+      ALL: ${{ inputs.all }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: true
+          fetch-depth: 0
 
-      - name: Generate binaries
+      - name: Check out the published models
         run: |
-          pwd
-          ls -la
-          mkdir -p /home/openscad/binaries
-          bash dockerfiles/scripts/generate-binaries.sh
+          # The checkout belongs to another user than the one of the container
+          git config --global --add safe.directory '*'
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin "$BRANCH"; then
+            git worktree add -B "$BRANCH" "$RUNNER_TEMP/models" "origin/$BRANCH"
+          else
+            git worktree add --orphan -b "$BRANCH" "$RUNNER_TEMP/models"
+          fi
+
+      - name: Render
+        run: |
+          what=(--since "$BEFORE")
+          if [ "$ALL" = true ] || [ ! -e "$RUNNER_TEMP/models/models.json" ]; then
+            what=(--all)
+          elif ! git cat-file -e "$BEFORE^{commit}"; then
+            what=(--since HEAD^)
+          fi
+          python3 docs/render-models.py "$RUNNER_TEMP/models" "${what[@]}"
+
+      - name: Publish
+        run: |
+          cd "$RUNNER_TEMP/models"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "No model has changed"
+          else
+            git commit --quiet -m "chore(models): render $GITHUB_SHA"
+            git push origin "$BRANCH"
+          fi

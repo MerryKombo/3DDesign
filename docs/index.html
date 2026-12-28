@@ -172,6 +172,72 @@
             display: inline-block;
             font-size: 0.85em;
             transition: background 0.3s ease;
+            border: 0;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .source-link {
+            margin-left: 10px;
+            font-size: 0.85em;
+            color: #667eea;
+            text-decoration: underline;
+        }
+
+        .viewer {
+            width: min(1100px, 94vw);
+            height: 86vh;
+            margin: auto;
+            padding: 0;
+            border: 0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .viewer[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viewer::backdrop {
+            background: rgba(20, 20, 50, 0.7);
+        }
+
+        .viewer-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 14px;
+            padding: 10px 16px;
+        }
+
+        .viewer-bar .download-btn {
+            margin-top: 0;
+        }
+
+        .viewer-bar [hidden] {
+            display: none;
+        }
+
+        .viewer-name {
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .viewer-status {
+            flex: 1;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .viewer-stage {
+            flex: 1;
+            min-height: 0;
+            touch-action: none;
+        }
+
+        .viewer-stage canvas {
+            display: block;
         }
 
         .download-btn:hover {
@@ -198,6 +264,12 @@
                 <div class="stat-value">8</div>
                 <div class="stat-label">Categories</div>
             </div>
+        </div>
+
+        <div class="category" id="rendered" hidden>
+            <h2 class="category-title">Rendered from the OpenSCAD files</h2>
+            <h3 class="section-title">3D Models <span class="badge"></span></h3>
+            <div class="gallery"></div>
         </div>
 
         <div class="category">
@@ -237,13 +309,15 @@
                 <div class="item">
                     <img src="thumbnails/assets/FOSDEM/2025/star64-bottom.stl.png" alt="star64-bottom.stl" loading="lazy">
                     <div class="item-name">star64-bottom.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/FOSDEM/2025/star64-bottom.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/FOSDEM/2025/star64-bottom.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/FOSDEM/2025/star64-bottom.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/FOSDEM/2025/star64_top.stl.png" alt="star64_top.stl" loading="lazy">
                     <div class="item-name">star64_top.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/FOSDEM/2025/star64_top.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/FOSDEM/2025/star64_top.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/FOSDEM/2025/star64_top.stl" class="source-link">GitHub</a>
                 </div>
 
             </div>
@@ -276,7 +350,8 @@
                 <div class="item">
                     <img src="thumbnails/assets/Mobile%20Studio/hot%20shoe/files/hotshoe_adapter.stl.png" alt="hotshoe_adapter.stl" loading="lazy">
                     <div class="item-name">hotshoe_adapter.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Mobile%20Studio/hot%20shoe/files/hotshoe_adapter.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Mobile Studio/hot shoe/files/hotshoe_adapter.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Mobile%20Studio/hot%20shoe/files/hotshoe_adapter.stl" class="source-link">GitHub</a>
                 </div>
 
             </div>
@@ -321,157 +396,183 @@
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Battery%20Charger%20Bottom.stl.png" alt="Battery Charger Bottom.stl" loading="lazy">
                     <div class="item-name">Battery Charger Bottom.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20Bottom.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Battery Charger Bottom.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20Bottom.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Battery%20Charger%20Drilling%20Template.stl.png" alt="Battery Charger Drilling Template.stl" loading="lazy">
                     <div class="item-name">Battery Charger Drilling Template.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20Drilling%20Template.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Battery Charger Drilling Template.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20Drilling%20Template.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Battery%20Charger%20Top.stl.png" alt="Battery Charger Top.stl" loading="lazy">
                     <div class="item-name">Battery Charger Top.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20Top.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Battery Charger Top.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20Top.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Battery%20Charger%20to%20PWM%20adapter.stl.png" alt="Battery Charger to PWM adapter.stl" loading="lazy">
                     <div class="item-name">Battery Charger to PWM adapter.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20to%20PWM%20adapter.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Battery Charger to PWM adapter.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Battery%20Charger%20to%20PWM%20adapter.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Bracket.stl.png" alt="Bracket.stl" loading="lazy">
                     <div class="item-name">Bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/BuckDown%20Converter%20Drilling%20Template.stl.png" alt="BuckDown Converter Drilling Template.stl" loading="lazy">
                     <div class="item-name">BuckDown Converter Drilling Template.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20Drilling%20Template.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/BuckDown Converter Drilling Template.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20Drilling%20Template.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/BuckDown%20Converter%20Top%20-%20Part%201.stl.png" alt="BuckDown Converter Top - Part 1.stl" loading="lazy">
                     <div class="item-name">BuckDown Converter Top - Part 1.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20Top%20-%20Part%201.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/BuckDown Converter Top - Part 1.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20Top%20-%20Part%201.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/BuckDown%20Converter%20Top%20-%20Part%202.stl.png" alt="BuckDown Converter Top - Part 2.stl" loading="lazy">
                     <div class="item-name">BuckDown Converter Top - Part 2.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20Top%20-%20Part%202.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/BuckDown Converter Top - Part 2.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20Top%20-%20Part%202.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/BuckDown%20Converter%20bottom.stl.png" alt="BuckDown Converter bottom.stl" loading="lazy">
                     <div class="item-name">BuckDown Converter bottom.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20bottom.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/BuckDown Converter bottom.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/BuckDown%20Converter%20bottom.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Drilling%20guide.stl.png" alt="Drilling guide.stl" loading="lazy">
                     <div class="item-name">Drilling guide.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Drilling%20guide.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Drilling guide.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Drilling%20guide.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/JST%20Support%20-%20Bottom%20Lug.stl.png" alt="JST Support - Bottom Lug.stl" loading="lazy">
                     <div class="item-name">JST Support - Bottom Lug.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/JST%20Support%20-%20Bottom%20Lug.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/JST Support - Bottom Lug.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/JST%20Support%20-%20Bottom%20Lug.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/JST%20Support%20-%20Side%20Lug.stl.png" alt="JST Support - Side Lug.stl" loading="lazy">
                     <div class="item-name">JST Support - Side Lug.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/JST%20Support%20-%20Side%20Lug.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/JST Support - Side Lug.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/JST%20Support%20-%20Side%20Lug.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/OLED%20Screen%20-%20Back.stl.png" alt="OLED Screen - Back.stl" loading="lazy">
                     <div class="item-name">OLED Screen - Back.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/OLED%20Screen%20-%20Back.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/OLED Screen - Back.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/OLED%20Screen%20-%20Back.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/OLED%20Screen%20-%20Front.stl.png" alt="OLED Screen - Front.stl" loading="lazy">
                     <div class="item-name">OLED Screen - Front.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/OLED%20Screen%20-%20Front.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/OLED Screen - Front.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/OLED%20Screen%20-%20Front.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/PWM%20to%20V%20Bracket%20Drilling%20Template.stl.png" alt="PWM to V Bracket Drilling Template.stl" loading="lazy">
                     <div class="item-name">PWM to V Bracket Drilling Template.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/PWM%20to%20V%20Bracket%20Drilling%20Template.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/PWM to V Bracket Drilling Template.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/PWM%20to%20V%20Bracket%20Drilling%20Template.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/PWM%20to%20V%20Bracket.stl.png" alt="PWM to V Bracket.stl" loading="lazy">
                     <div class="item-name">PWM to V Bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/PWM%20to%20V%20Bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/PWM to V Bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/PWM%20to%20V%20Bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Plate%20Assembly.stl.png" alt="Plate Assembly.stl" loading="lazy">
                     <div class="item-name">Plate Assembly.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Plate%20Assembly.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Plate Assembly.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Plate%20Assembly.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Variable%20Buckdown%20Converter%20Drilling%20Template.stl.png" alt="Variable Buckdown Converter Drilling Template.stl" loading="lazy">
                     <div class="item-name">Variable Buckdown Converter Drilling Template.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Variable%20Buckdown%20Converter%20Drilling%20Template.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Variable Buckdown Converter Drilling Template.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Variable%20Buckdown%20Converter%20Drilling%20Template.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Variable%20Buckdown%20Converter.stl.png" alt="Variable Buckdown Converter.stl" loading="lazy">
                     <div class="item-name">Variable Buckdown Converter.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Variable%20Buckdown%20Converter.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Variable Buckdown Converter.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Variable%20Buckdown%20Converter.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/Washers.stl.png" alt="Washers.stl" loading="lazy">
                     <div class="item-name">Washers.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Washers.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/Washers.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/Washers.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20-%20Board%20Frame.stl.png" alt="HDMI Capture Card - Board Frame.stl" loading="lazy">
                     <div class="item-name">HDMI Capture Card - Board Frame.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20-%20Board%20Frame.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/blade/HDMI Capture Card - Board Frame.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20-%20Board%20Frame.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20Base%20Board.stl.png" alt="HDMI Capture Card Vertical - Base Board.stl" loading="lazy">
                     <div class="item-name">HDMI Capture Card Vertical - Base Board.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20Base%20Board.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/blade/HDMI Capture Card Vertical - Base Board.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20Base%20Board.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20Frame.stl.png" alt="HDMI Capture Card Vertical - Frame.stl" loading="lazy">
                     <div class="item-name">HDMI Capture Card Vertical - Frame.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20Frame.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/blade/HDMI Capture Card Vertical - Frame.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20Frame.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20HDMI%20Faceplate.stl.png" alt="HDMI Capture Card Vertical - HDMI Faceplate.stl" loading="lazy">
                     <div class="item-name">HDMI Capture Card Vertical - HDMI Faceplate.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20HDMI%20Faceplate.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/blade/HDMI Capture Card Vertical - HDMI Faceplate.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20HDMI%20Faceplate.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20USB%20Faceplate.stl.png" alt="HDMI Capture Card Vertical - USB Faceplate.stl" loading="lazy">
                     <div class="item-name">HDMI Capture Card Vertical - USB Faceplate.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20USB%20Faceplate.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/blade/HDMI Capture Card Vertical - USB Faceplate.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/blade/HDMI%20Capture%20Card%20Vertical%20-%20USB%20Faceplate.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/OrangePiZeroUps/heatsink.stl.png" alt="heatsink.stl" loading="lazy">
                     <div class="item-name">heatsink.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/heatsink.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/OrangePiZeroUps/heatsink.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/OrangePiZeroUps/heatsink.stl" class="source-link">GitHub</a>
                 </div>
 
             </div>
@@ -528,109 +629,127 @@
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/boards/bananapi%20bpi-sm10%20dimensions%20verifier.stl.png" alt="bananapi bpi-sm10 dimensions verifier.stl" loading="lazy">
                     <div class="item-name">bananapi bpi-sm10 dimensions verifier.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/boards/bananapi%20bpi-sm10%20dimensions%20verifier.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/boards/bananapi bpi-sm10 dimensions verifier.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/boards/bananapi%20bpi-sm10%20dimensions%20verifier.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/boards/bananapi%20bpi-sm10.stl.png" alt="bananapi bpi-sm10.stl" loading="lazy">
                     <div class="item-name">bananapi bpi-sm10.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/boards/bananapi%20bpi-sm10.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/boards/bananapi bpi-sm10.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/boards/bananapi%20bpi-sm10.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/boards/mangopi%20mq-pro.stl.png" alt="mangopi mq-pro.stl" loading="lazy">
                     <div class="item-name">mangopi mq-pro.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/boards/mangopi%20mq-pro.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/boards/mangopi mq-pro.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/boards/mangopi%20mq-pro.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/1U.stl.png" alt="1U.stl" loading="lazy">
                     <div class="item-name">1U.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/1U.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/1U.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/1U.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/1URack.stl.png" alt="1URack.stl" loading="lazy">
                     <div class="item-name">1URack.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/1URack.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/1URack.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/1URack.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/bananapi%20bpi-sm10%20frame%20left.stl.png" alt="bananapi bpi-sm10 frame left.stl" loading="lazy">
                     <div class="item-name">bananapi bpi-sm10 frame left.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/bananapi%20bpi-sm10%20frame%20left.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/bananapi bpi-sm10 frame left.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/bananapi%20bpi-sm10%20frame%20left.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/bananapi%20bpi-sm10%20frame%20right.stl.png" alt="bananapi bpi-sm10 frame right.stl" loading="lazy">
                     <div class="item-name">bananapi bpi-sm10 frame right.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/bananapi%20bpi-sm10%20frame%20right.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/bananapi bpi-sm10 frame right.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/bananapi%20bpi-sm10%20frame%20right.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/female_ear.stl.png" alt="female_ear.stl" loading="lazy">
                     <div class="item-name">female_ear.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/female_ear.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/female_ear.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/female_ear.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/left_nut_housing_1.05_scale.stl.png" alt="left_nut_housing_1.05_scale.stl" loading="lazy">
                     <div class="item-name">left_nut_housing_1.05_scale.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/left_nut_housing_1.05_scale.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/left_nut_housing_1.05_scale.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/left_nut_housing_1.05_scale.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/left_path.stl.png" alt="left_path.stl" loading="lazy">
                     <div class="item-name">left_path.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/left_path.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/left_path.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/left_path.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/male_ear.stl.png" alt="male_ear.stl" loading="lazy">
                     <div class="item-name">male_ear.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/male_ear.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/male_ear.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/male_ear.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/module.stl.png" alt="module.stl" loading="lazy">
                     <div class="item-name">module.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/module.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/module.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/module.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/nut_housing_1.1_scale.stl.png" alt="nut_housing_1.1_scale.stl" loading="lazy">
                     <div class="item-name">nut_housing_1.1_scale.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/nut_housing_1.1_scale.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/nut_housing_1.1_scale.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/nut_housing_1.1_scale.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/power-module/power-supply-with-PD_150_12-and-PE4020.stl.png" alt="power-supply-with-PD_150_12-and-PE4020.stl" loading="lazy">
                     <div class="item-name">power-supply-with-PD_150_12-and-PE4020.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/power-module/power-supply-with-PD_150_12-and-PE4020.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/power-module/power-supply-with-PD_150_12-and-PE4020.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/power-module/power-supply-with-PD_150_12-and-PE4020.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/right_nut_housing_1.05_scale.stl.png" alt="right_nut_housing_1.05_scale.stl" loading="lazy">
                     <div class="item-name">right_nut_housing_1.05_scale.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/right_nut_housing_1.05_scale.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/right_nut_housing_1.05_scale.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/right_nut_housing_1.05_scale.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/right_path.stl.png" alt="right_path.stl" loading="lazy">
                     <div class="item-name">right_path.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/right_path.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/right_path.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/right_path.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/rod_section.stl.png" alt="rod_section.stl" loading="lazy">
                     <div class="item-name">rod_section.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/rod_section.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/rod_section.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/rod_section.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/Server%20Rack/1U/modules/slider.stl.png" alt="slider.stl" loading="lazy">
                     <div class="item-name">slider.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/slider.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Server Rack/1U/modules/slider.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Server%20Rack/1U/modules/slider.stl" class="source-link">GitHub</a>
                 </div>
 
             </div>
@@ -735,103 +854,120 @@
                 <div class="item">
                     <img src="thumbnails/assets/bike/Alves/plot-cadre-velo-1990.stl.png" alt="plot-cadre-velo-1990.stl" loading="lazy">
                     <div class="item-name">plot-cadre-velo-1990.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/Alves/plot-cadre-velo-1990.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/Alves/plot-cadre-velo-1990.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/Alves/plot-cadre-velo-1990.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/SL-7200-6810800-boss-cover-internal-square.stl.png" alt="SL-7200-6810800-boss-cover-internal-square.stl" loading="lazy">
                     <div class="item-name">SL-7200-6810800-boss-cover-internal-square.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-boss-cover-internal-square.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/SL-7200-6810800-boss-cover-internal-square.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-boss-cover-internal-square.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/SL-7200-6810800-clamp-hole-surround.stl.png" alt="SL-7200-6810800-clamp-hole-surround.stl" loading="lazy">
                     <div class="item-name">SL-7200-6810800-clamp-hole-surround.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-clamp-hole-surround.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/SL-7200-6810800-clamp-hole-surround.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-clamp-hole-surround.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/SL-7200-6810800-lever-axle-3-with-insert.stl.png" alt="SL-7200-6810800-lever-axle-3-with-insert.stl" loading="lazy">
                     <div class="item-name">SL-7200-6810800-lever-axle-3-with-insert.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-lever-axle-3-with-insert.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/SL-7200-6810800-lever-axle-3-with-insert.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-lever-axle-3-with-insert.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/SL-7200-6810800-lever-axle-5-no-insert.stl.png" alt="SL-7200-6810800-lever-axle-5-no-insert.stl" loading="lazy">
                     <div class="item-name">SL-7200-6810800-lever-axle-5-no-insert.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-lever-axle-5-no-insert.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/SL-7200-6810800-lever-axle-5-no-insert.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-lever-axle-5-no-insert.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/SL-7200-6810800-lever-axle.stl.png" alt="SL-7200-6810800-lever-axle.stl" loading="lazy">
                     <div class="item-name">SL-7200-6810800-lever-axle.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-lever-axle.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/SL-7200-6810800-lever-axle.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-lever-axle.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/SL-7200-6810800-shim.stl.png" alt="SL-7200-6810800-shim.stl" loading="lazy">
                     <div class="item-name">SL-7200-6810800-shim.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-shim.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/SL-7200-6810800-shim.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/SL-7200-6810800-shim.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/Shifter_Boss_Cover_PRINT.STL.png" alt="Shifter_Boss_Cover_PRINT.STL" loading="lazy">
                     <div class="item-name">Shifter_Boss_Cover_PRINT.STL</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/Shifter_Boss_Cover_PRINT.STL" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/Shifter_Boss_Cover_PRINT.STL">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/Shifter_Boss_Cover_PRINT.STL" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/shimano/Shifter_Cable_Downtube_Stop.STL.png" alt="Shifter_Cable_Downtube_Stop.STL" loading="lazy">
                     <div class="item-name">Shifter_Cable_Downtube_Stop.STL</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/Shifter_Cable_Downtube_Stop.STL" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/shimano/Shifter_Cable_Downtube_Stop.STL">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/shimano/Shifter_Cable_Downtube_Stop.STL" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/cubic-spline.stl.png" alt="cubic-spline.stl" loading="lazy">
                     <div class="item-name">cubic-spline.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/cubic-spline.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/cubic-spline.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/cubic-spline.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/fender-adapter.stl.png" alt="fender-adapter.stl" loading="lazy">
                     <div class="item-name">fender-adapter.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-adapter.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/fender-adapter.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-adapter.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/fender-press-female.stl.png" alt="fender-press-female.stl" loading="lazy">
                     <div class="item-name">fender-press-female.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-press-female.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/fender-press-female.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-press-female.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/fender-press-male.stl.png" alt="fender-press-male.stl" loading="lazy">
                     <div class="item-name">fender-press-male.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-press-male.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/fender-press-male.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-press-male.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/fender-press.stl.png" alt="fender-press.stl" loading="lazy">
                     <div class="item-name">fender-press.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-press.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/fender-press.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender-press.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/fender.stl.png" alt="fender.stl" loading="lazy">
                     <div class="item-name">fender.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/fender.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fender.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/fork-boss.stl.png" alt="fork-boss.stl" loading="lazy">
                     <div class="item-name">fork-boss.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fork-boss.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/fork-boss.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/fork-boss.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/bike/velo-orange/inside-fender-block.stl.png" alt="inside-fender-block.stl" loading="lazy">
                     <div class="item-name">inside-fender-block.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/inside-fender-block.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/bike/velo-orange/inside-fender-block.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/bike/velo-orange/inside-fender-block.stl" class="source-link">GitHub</a>
                 </div>
 
             </div>
@@ -906,265 +1042,309 @@
                 <div class="item">
                     <img src="thumbnails/assets/kluster/10-small-interior-bracket.stl.png" alt="10-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">10-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/10-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/10-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/10-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/2-small-exterior-half-bracket.stl.png" alt="2-small-exterior-half-bracket.stl" loading="lazy">
                     <div class="item-name">2-small-exterior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/2-small-exterior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/2-small-exterior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/2-small-exterior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/3-small-exterior-half-bracket.stl.png" alt="3-small-exterior-half-bracket.stl" loading="lazy">
                     <div class="item-name">3-small-exterior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/3-small-exterior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/3-small-exterior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/3-small-exterior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/3-small-interior-bracket.stl.png" alt="3-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">3-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/3-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/3-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/3-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/4-small-exterior-half-bracket.stl.png" alt="4-small-exterior-half-bracket.stl" loading="lazy">
                     <div class="item-name">4-small-exterior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/4-small-exterior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/4-small-exterior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/4-small-exterior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/4-small-interior-bracket.stl.png" alt="4-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">4-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/4-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/4-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/4-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/5-small-exterior-half-bracket.stl.png" alt="5-small-exterior-half-bracket.stl" loading="lazy">
                     <div class="item-name">5-small-exterior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/5-small-exterior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/5-small-exterior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/5-small-exterior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/5-small-interior-bracket.stl.png" alt="5-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">5-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/5-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/5-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/5-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/5-small-interior-half-bracket.stl.png" alt="5-small-interior-half-bracket.stl" loading="lazy">
                     <div class="item-name">5-small-interior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/5-small-interior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/5-small-interior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/5-small-interior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/6-small-exterior-half-bracket.stl.png" alt="6-small-exterior-half-bracket.stl" loading="lazy">
                     <div class="item-name">6-small-exterior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/6-small-exterior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/6-small-exterior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/6-small-exterior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/6-small-interior-bracket.stl.png" alt="6-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">6-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/6-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/6-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/6-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/6.stl.png" alt="6.stl" loading="lazy">
                     <div class="item-name">6.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/6.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/6.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/6.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/7-small-exterior-half-bracket.stl.png" alt="7-small-exterior-half-bracket.stl" loading="lazy">
                     <div class="item-name">7-small-exterior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/7-small-exterior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/7-small-exterior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/7-small-exterior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/7-small-interior-bracket.stl.png" alt="7-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">7-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/7-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/7-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/7-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/7.stl.png" alt="7.stl" loading="lazy">
                     <div class="item-name">7.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/7.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/7.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/7.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/8-small-interior-bracket.stl.png" alt="8-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">8-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/8-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/8.2.stl.png" alt="8.2.stl" loading="lazy">
                     <div class="item-name">8.2.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.2.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/8.2.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.2.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/8.4.stl.png" alt="8.4.stl" loading="lazy">
                     <div class="item-name">8.4.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.4.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/8.4.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.4.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/8.6.stl.png" alt="8.6.stl" loading="lazy">
                     <div class="item-name">8.6.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.6.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/8.6.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.6.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/8.8.stl.png" alt="8.8.stl" loading="lazy">
                     <div class="item-name">8.8.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.8.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/8.8.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.8.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/8.stl.png" alt="8.stl" loading="lazy">
                     <div class="item-name">8.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/8.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/8.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/9-small-interior-bracket.stl.png" alt="9-small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">9-small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/9-small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/9-small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/9-small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/center-support.stl.png" alt="center-support.stl" loading="lazy">
                     <div class="item-name">center-support.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/center-support.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/center-support.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/center-support.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/dami3b1.stl.png" alt="dami3b1.stl" loading="lazy">
                     <div class="item-name">dami3b1.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/dami3b1.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/dami3b1.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/dami3b1.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/exterior-support-with-usb-hole.stl.png" alt="exterior-support-with-usb-hole.stl" loading="lazy">
                     <div class="item-name">exterior-support-with-usb-hole.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/exterior-support-with-usb-hole.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/exterior-support-with-usb-hole.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/exterior-support-with-usb-hole.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/exterior-support.stl.png" alt="exterior-support.stl" loading="lazy">
                     <div class="item-name">exterior-support.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/exterior-support.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/exterior-support.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/exterior-support.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/fan-ear-shim.stl.png" alt="fan-ear-shim.stl" loading="lazy">
                     <div class="item-name">fan-ear-shim.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/fan-ear-shim.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/fan-ear-shim.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/fan-ear-shim.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/fan-foot.sttl.stl.png" alt="fan-foot.sttl.stl" loading="lazy">
                     <div class="item-name">fan-foot.sttl.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/fan-foot.sttl.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/fan-foot.sttl.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/fan-foot.sttl.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/fosdem-labels.stl.png" alt="fosdem-labels.stl" loading="lazy">
                     <div class="item-name">fosdem-labels.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/fosdem-labels.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/fosdem-labels.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/fosdem-labels.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/generic-bracket.stl.png" alt="generic-bracket.stl" loading="lazy">
                     <div class="item-name">generic-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/generic-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/generic-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/generic-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/interior-support-adapter.stl.png" alt="interior-support-adapter.stl" loading="lazy">
                     <div class="item-name">interior-support-adapter.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/interior-support-adapter.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/interior-support-adapter.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/interior-support-adapter.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/kubernetes.stl.png" alt="kubernetes.stl" loading="lazy">
                     <div class="item-name">kubernetes.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/kubernetes.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/kubernetes.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/kubernetes.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/no-base-ear-exterior-support.stl.png" alt="no-base-ear-exterior-support.stl" loading="lazy">
                     <div class="item-name">no-base-ear-exterior-support.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/no-base-ear-exterior-support.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/no-base-ear-exterior-support.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/no-base-ear-exterior-support.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/psu-stand.stl.png" alt="psu-stand.stl" loading="lazy">
                     <div class="item-name">psu-stand.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/psu-stand.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/psu-stand.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/psu-stand.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/small-exterior-bracket.stl.png" alt="small-exterior-bracket.stl" loading="lazy">
                     <div class="item-name">small-exterior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-exterior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/small-exterior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-exterior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/small-exterior-half-bracket.stl.png" alt="small-exterior-half-bracket.stl" loading="lazy">
                     <div class="item-name">small-exterior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-exterior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/small-exterior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-exterior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/small-interior-bracket.stl.png" alt="small-interior-bracket.stl" loading="lazy">
                     <div class="item-name">small-interior-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-interior-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/small-interior-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-interior-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/small-interior-half-bracket.stl.png" alt="small-interior-half-bracket.stl" loading="lazy">
                     <div class="item-name">small-interior-half-bracket.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-interior-half-bracket.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/small-interior-half-bracket.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/small-interior-half-bracket.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/theas-pillar.stl.png" alt="theas-pillar.stl" loading="lazy">
                     <div class="item-name">theas-pillar.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/theas-pillar.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/theas-pillar.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/theas-pillar.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/top-round-lcd-try.stl.png" alt="top-round-lcd-try.stl" loading="lazy">
                     <div class="item-name">top-round-lcd-try.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/top-round-lcd-try.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/top-round-lcd-try.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/top-round-lcd-try.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/top-torus-fragment.stl.png" alt="top-torus-fragment.stl" loading="lazy">
                     <div class="item-name">top-torus-fragment.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/top-torus-fragment.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/top-torus-fragment.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/top-torus-fragment.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/top-torus.stl.png" alt="top-torus.stl" loading="lazy">
                     <div class="item-name">top-torus.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/top-torus.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/top-torus.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/top-torus.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/torus-cover.stl.png" alt="torus-cover.stl" loading="lazy">
                     <div class="item-name">torus-cover.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/torus-cover.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/torus-cover.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/torus-cover.stl" class="source-link">GitHub</a>
                 </div>
 
                 <div class="item">
                     <img src="thumbnails/assets/kluster/torus.stl.png" alt="torus.stl" loading="lazy">
                     <div class="item-name">torus.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/torus.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/kluster/torus.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/kluster/torus.stl" class="source-link">GitHub</a>
                 </div>
 
             </div>
@@ -1215,7 +1395,8 @@
                 <div class="item">
                     <img src="thumbnails/assets/Plot_spacer.stl.png" alt="Plot_spacer.stl" loading="lazy">
                     <div class="item-name">Plot_spacer.stl</div>
-                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Plot_spacer.stl" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="assets/Plot_spacer.stl">Open in 3D</button>
+                    <a href="https://github.com/MerryKombo/3DDesign/blob/master/assets/Plot_spacer.stl" class="source-link">GitHub</a>
                 </div>
 
             </div>
@@ -1223,5 +1404,17 @@
         </div>
 
     </div>
+
+    <dialog class="viewer" id="viewer" aria-label="3D viewer">
+        <div class="viewer-bar">
+            <span class="viewer-name"></span>
+            <span class="viewer-status" role="status"></span>
+            <label><input type="checkbox" class="viewer-wires"> Wires</label>
+            <a class="download-btn viewer-download">Download</a>
+            <button class="download-btn viewer-close">Close</button>
+        </div>
+        <div class="viewer-stage"></div>
+    </dialog>
+    <script type="module" src="viewer.js"></script>
 </body>
 </html>
