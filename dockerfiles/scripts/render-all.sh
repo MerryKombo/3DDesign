@@ -23,14 +23,14 @@ render() {
         code=1 messages="ERROR: openscad wrote no file"
     fi
     # Only a complete file gets the final name
-    if [ "$code" = 0 ]; then mv "$partial" "$output"; else rm -f "$partial"; fi
+    if [ "$code" = 0 ]; then mv "$partial" "$output" || code=1; else rm -f "$partial"; fi
 
     # One printf per model, so that the messages of two models do not mix
     case $code in
         0) log "✓ $type completed in $((SECONDS - start))s: $file ($(stat -c%s "$output") bytes)" ;;
         124) log "⏱ $type TIMEOUT after ${limit}s: $file" ;;
         *) printf '%s\n%s\n' "$(log "✗ $type failed after $((SECONDS - start))s: $file")" \
-            "$( (grep -E "ERROR|WARNING: Can't|top level object" <<< "$messages" || tail -n 5 <<< "$messages") | head -n 5 | sed 's/^/    /')" ;;
+            "$(sed 's/^/    /' <<< "$messages")" ;;
     esac
 }
 export -f log render
