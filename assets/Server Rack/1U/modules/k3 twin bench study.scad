@@ -50,6 +50,11 @@ psuAt = [bodyWidth - wall - 5 - psu.x, dutlinksAt[0].y + dutlink.y + rearCables 
 // Middle of the gap between the terminals 3 and 4, from the side of terminal 1. Scaled from the drawing
 terminalsGap = 41.3;
 mainsFrom = psuAt.y + psu.y - terminalsGap;
+// The terminal block is inside the outline of the power supply, open at the top. Length scaled from the drawing, the
+// heights are a guess
+terminalsLength = 18;
+terminalsFloor = 20;
+terminalsTop = 22;
 
 inlet = IEC_320_C14_switched_fused_inlet;
 inletSize = [iec_flange_h(inlet), iec_width(inlet)];
@@ -57,8 +62,13 @@ inletCutout = [iec_body_h(inlet), iec_body_w(inlet)];
 inletDepth = iec_spade_depth(inlet) + 5;
 // Room on the left of the terminals, closed by a cover: mains at the rear, 5 V and 12 V in front
 coverWidth = 85;
-coverAt = [psuAt.x - coverWidth, psuAt.y, psuAt.z];
+coverAt = [psuAt.x - coverWidth, psuAt.y - 3, psuAt.z];
 coverHeight = 71;
+coverWall = 2.4;
+// The cover goes on over the terminal block, up to here
+coverEnd = psuAt.x + terminalsLength + 1 + coverWall;
+// First air slot behind the power supply, away from the terminals
+rearSlotsFrom = psuAt.x + 30;
 inletAt = [coverAt.x + 32, depth, floorThickness + (panelHeight - floorThickness) / 2];
 
 // USB and Ethernet to the rear. Its power, HDMI and audio sockets look to the right
@@ -97,6 +107,8 @@ for (i = [0:len(parts) - 1]) {
 }
 assert(depth - inletDepth > mainsFrom + 3, "The contacts of the inlet are not in the room of the mains");
 assert(inletAt.x - inletSize.x / 2 > coverAt.x + 3 && inletAt.x + inletSize.x / 2 < psuAt.x - 20, "The inlet is not in front of the free room beside the terminals");
+assert(coverEnd - coverWall >= psuAt.x + terminalsLength, "The cover does not reach over the terminals");
+assert(rearSlotsFrom >= coverEnd + 5, "An air slot opens into the room of the mains");
 echo("Free behind the inlet contacts", depth - inletDepth - mainsFrom, "way on the right of DUTLink 2", bodyWidth - wall - dutlinksAt[1].x - dutlink.x);
 
 bench();
@@ -137,7 +149,7 @@ module enclosure() {
         // Air: front right, along the right wall beside the power supply, and behind it
         for (i = [0:4]) translate([dutlinksAt[1].x + dutlink.x + 8 + i * 10, - 10, floorThickness + 5]) cube([5, 20, panelHeight - 13]);
         for (i = [0:8]) translate([bodyWidth - 10, psuAt.y + 6 + i * 10, floorThickness + 8]) cube([20, 5, panelHeight - 20]);
-        for (i = [0:17]) translate([psuAt.x + 10 + i * 10, depth - 10, floorThickness + 8]) cube([5, 20, panelHeight - 20]);
+        for (i = [0:15]) translate([rearSlotsFrom + i * 10, depth - 10, floorThickness + 8]) cube([5, 20, panelHeight - 20]);
         translate([inletAt.x - inletCutout.x / 2, depth - 10, inletAt.z - inletCutout.y / 2]) cube([inletCutout.x, 20, inletCutout.y]);
         translate([piAt.x - 1, depth - 10, floorThickness + 4]) cube([piSize.x + 2, 20, 24]);
         translate([piAt.x + piSize.x + 8, depth - 10, floorThickness + 8]) cube([coverAt.x - piAt.x - piSize.x - 16, 20, panelHeight - 20]);
@@ -147,18 +159,25 @@ module enclosure() {
 module powerSupplyMockup() {
     color("#B8BCC2") difference() {
         cube(psu);
-        translate([- 1, - 1, 20]) cube([18, psu.y + 2, 30]);
+        translate([- 1, - 1, terminalsFloor]) cube([terminalsLength + 1, psu.y + 2, 30]);
     }
     color("#333333") for (i = [0:14], j = [0:6]) translate([26 + i * 11.5, 10 + j * 13, psu.z]) cylinder(d = 5, h = 0.3, $fn = 20);
     // Terminals from the rear: L, N, earth, then 5 V and 12 V
-    for (i = [0:6]) color(i < 2 ? "#D93025" : i == 2 ? "#3DA35D" : "#222222") translate([1, psu.y - 17.5 - i * 9.5 - 4, 16]) cube([14, 8, 6]);
+    for (i = [0:6]) color(i < 2 ? "#D93025" : i == 2 ? "#3DA35D" : "#222222") translate([1, psu.y - 17.5 - i * 9.5 - 4, terminalsTop - 6]) cube([14, 8, 6]);
 }
 
-// Only its shape: the one of the case for one board shows the details that it needs
-module cover() color("#D9822B", 0.6) {
-    difference() {
-        translate(coverAt) cube([coverWidth, depth - wall - coverAt.y, coverHeight]);
-        translate(coverAt + [2.4, 2.4, - 1]) cube([coverWidth, depth, coverHeight - 1.4]);
+// Only its shape, without the openings for the wires: the one of the case for one board shows the details that it needs.
+// Closed by the plate below, by the rear wall, and by the power supply on the right
+module cover() color("#D9822B", 0.6) difference() {
+    union() {
+        difference() {
+            translate(coverAt) cube([coverEnd - coverAt.x, depth - wall - coverAt.y, coverHeight]);
+            translate(coverAt + [coverWall, coverWall, - 1]) cube([coverEnd - coverAt.x - 2 * coverWall, depth, coverHeight - coverWall + 1]);
+        }
+        // Between the mains and the 5 V and 12 V, also between the terminals 3 and 4
+        translate([coverAt.x, mainsFrom - coverWall / 2, coverAt.z]) cube([coverEnd - coverAt.x, coverWall, coverHeight]);
     }
-    translate([coverAt.x, mainsFrom - 1.2, coverAt.z]) cube([coverWidth, 2.4, coverHeight]);
+    // The power supply: low at the terminals, full height behind them
+    translate(psuAt - [0.5, 0.5, 1]) cube([psu.x + 1, psu.y + 1, terminalsTop + 1.5]);
+    translate(psuAt + [terminalsLength, - 0.5, - 1]) cube([psu.x, psu.y + 1, psu.z + 1.5]);
 }
