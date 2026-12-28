@@ -28,7 +28,7 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 - **Metal plate.** It lies under the power supply and the inlet, and is connected to the earth pin of the inlet. Do not use the printed parts without it.
 - **Earth.** The M4 bolt clamps the ring terminals on bare metal: its head is against the plate, in a pocket that is closed to the outside. A first nut with a toothed washer fixes the bolt on the plate before the plate goes into the case. The ring terminals come on top of it, then a second toothed washer and a second nut. One wire goes to the earth pin of the inlet, one to terminal 3 of the power supply.
 - **Cover.** It closes the room of the live terminals, and has a wall between them and the 5 V and 12 V terminals, down to the terminal block. Three screws hold it, so it opens only with a tool. A drop of glue keeps the nuts in their slots.
-- **Foam.** The size of the power supply varies by 1 mm, so the cover leaves gaps of 1 to 3 mm around it. Soft, flame-retardant foam (UL 94 V-0), 3 mm thick, closes them: on the two edges of the wall between the terminals that face the supply, and pushed in from outside around the supply once the cover is on. The case has no top: a piece of wire must find no way to the live terminals.
+- **Gaps.** The size of the power supply varies by 1 mm, so the cover in the model leaves 2 mm around it: too much beside live terminals. Measure the supply, put the sizes in the model and set `measured = true`: the gaps become 0.6 mm. Do not print the cover before that. Use ferrules, fork or ring terminals on every wire, so that no loose strand can go through.
 - **Nylon screws.** The screws of the cover, of the inlet and the two rear ones of the plate can be touched from outside and end in the room of the live terminals. They are nylon because nothing earths them.
 - **Wires.** Insulated spade terminals on the inlet, fork or ring terminals on the power supply, 0.75 mm² or more.
 - **Fuse.** Not the one that comes with the inlet, often 10 A. The datasheet names no fuse: it gives 1.2 A at 230 V, and 50 A for a moment at switch-on. A time-delay fuse of 2.5 A (T2.5A, 250 V) is an estimate from these figures, to be confirmed in the check below.
@@ -58,7 +58,7 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 | M2.5 spacers, 25 mm, with screws, K3 on the DUTLink | 4 |
 | M4 x 16 screws and nuts, seam of the two halves | 6 |
 | M5 threaded rod, 438 mm, and 2 nuts (inside the walls: a rack leaves 5 mm per side) | 1 |
-| Soft foam strip, flame-retardant, 3 mm thick, 10 mm wide, about 300 mm | 1 |
+| Fuse T2.5A, 250 V, for the inlet (estimate, see above) | 1 |
 | Cable ties, 2.5 mm, for the 5 V and 12 V cables | 2 |
 
 The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch its live parts.
@@ -67,19 +67,19 @@ The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch it
 
 Without mains, of course: the cord stays out until the check above is done.
 
-1. Fix the power supply and the earth bolt on the plate, then the plate in the left half.
-2. Mount the inlet. Lead its live and neutral wires to the left wall, through the P-clip, then forward to the terminals 1 and 2.
-3. Earth: one wire from the earth pin of the inlet to the bolt, a second one from the bolt to terminal 3. Fit the second washer and nut, and tighten them while you hold the first nut.
-4. **All these wires stay on the left of the line between the terminals 3 and 4, from the inlet to the terminals.** On this line a wall of the cover comes down to the metal plate, and would crush a wire. Tie them together just before the terminals.
-5. Measure the earth resistance (see "Check" above), now that everything can be reached.
-6. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, not to the boards. Pass their free ends through the hole of the cover.
-7. Lower the cover, without foam. It must go down by its own weight: if it stops, a wire is in the way.
-8. Take it off, slide its three nuts in, stick the foam on the two edges of the wall, and lower it again. Now it needs a light push at the end. Fix its three screws, and push foam into the gaps around the supply. Look for gaps with a lamp.
-9. Tie the 5 V and 12 V wires to the cover, bolt the two halves together, mount the boards and connect them.
+1. Draw two lines on the plate, where the inner walls of the cover come down: one 43 mm from the left edge, from the power supply to 45 mm before the rear edge, and one from there to the right edge, 45 mm from the rear edge. **No wire may lie across these lines.** The mains wires stay on the left and behind them, the 5 V and 12 V wires on the other side.
+2. Fix the power supply and the earth bolt on the plate, then the plate in the left half.
+3. Mount the inlet with the fuse of the parts list, not the one it came with. Lead its live and neutral wires to the left wall, through the P-clip, then forward to the terminals 1 and 2.
+4. Earth: one wire from the earth pin of the inlet to the bolt, a second one from the bolt to terminal 3. Fit the second washer and nut, and tighten them while you hold the first nut.
+5. Tie the mains wires together just before the terminals, and measure the earth resistance (see "Check" above), now that everything can be reached.
+6. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, not to the boards. Put two cable ties in the slots of the cover, still open, and pass the free ends of the wires through its hole.
+7. Slide the three nuts into the cover and lower it. It must go down by its own weight: if it stops, a wire is in the way. Fix its three screws.
+8. Tighten the two cable ties around the wires.
+9. Bolt the two halves together, mount the boards and connect them.
 
 ## To measure before printing
 
-- Power supply: the two M3 threads in the bottom (33 mm apart, 78 mm from the terminal end). The datasheet allows 1 mm. Also the edge of the metal lid (14.5 mm from the terminal end, scaled from the drawing), the height of the terminal block (20 mm is a guess) and the gap between the terminals 3 and 4: the wall of the cover goes down there.
+- Power supply, for `measured = true`: length, width and height, and the two M3 threads in the bottom (33 mm apart, 78 mm from the terminal end). The datasheet allows 1 mm. Also the edge of the metal lid (14.5 mm from the terminal end, scaled from the drawing), the height of the terminal block (20 mm is a guess) and the gap between the terminals 3 and 4: the wall of the cover goes down there.
 - Inlet: cut-out 47 x 27 mm, screws 40 mm apart, depth behind the panel.
 - DUTLink: its four holes, and the height of its parts (the 25 mm spacers keep 16 mm free).
 - Raspberry Pi: 38 mm beside it for the plugs of its power and HDMI.

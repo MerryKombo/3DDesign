@@ -49,10 +49,11 @@ terminalsLength = 17;
 // The metal lid of the supply ends here, from the same edge. Scaled from the side view of the drawing, no number there:
 // to be measured. The wall between the terminals must pass beside it
 lidEdge = 14.5;
-// Around the supply, in the front of the cover. Its size varies by 1 mm, so the gap over the lid is 1 to 3 mm, and so
-// are those between the supply and the wall of the terminals. Soft foam closes them
-psuPlay = 1.5;
-foamGap = 2;
+// The size of the supply varies by 1 mm, so the cover leaves 2 mm around it. That is too much beside live terminals.
+// BEFORE PRINTING: measure the supply, correct psu, psuScrews, lidEdge and terminalBlockHeight, and set this to true
+measured = false;
+psuGap = measured ? 0.6 : 2;
+psuSideGap = min(psuGap, 1.5);
 // Top of the terminal block, from the bottom of the supply. NOT IN THE DATASHEET, to be measured: the wall between
 // the terminals 3 and 4 goes down to it
 terminalBlockHeight = 20;
@@ -122,6 +123,7 @@ assert(coverTop + 2 < caseHeight, "The cover is too high");
 assert(inletAt.z + iec_width(inlet) / 2 < coverTop - coverWall, "The cover does not clear the inlet");
 assert(partitionRear + coverWall + 8 < depth - iec_spade_depth(inlet) - 5, "The partition is too close to the inlet");
 assert(coverAt.x + cover.x < dutlinkAt.x - 2, "The cover touches the DUTLink");
+if (!measured) echo("DO NOT PRINT THE COVER YET: the power supply is not measured");
 echo("Printed half", halfWidth + earWidth, depth + panelThickness, caseHeight);
 echo("Metal plate", plate, "cover", cover);
 
@@ -252,7 +254,7 @@ module coverHoles() {
 module terminalCover() {
     coverShell();
     // The wall goes on between the terminals 3 and 4, over the terminal block
-    translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + foamGap, psuAt.z + terminalBlockHeight + 1.5])
+    translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + psuGap, psuAt.z + terminalBlockHeight + psuGap])
         cube([coverWall, lidEdge + 1, psu.z - terminalBlockHeight + 5]);
 }
 
@@ -278,7 +280,7 @@ module coverShell() {
             }
         }
         // The power supply goes under the front
-        translate(psuAt - [psuPlay, 20, 1]) cube(psu + [2 * psuPlay, 20 + foamGap, 1 + foamGap]);
+        translate(psuAt - [psuSideGap, 20, 1]) cube(psu + [2 * psuSideGap, 20 + psuGap, 1 + psuGap]);
         coverHoles();
         for (s = coverRearScrews) translate([s[0], depth - wall - 0.2 - coverClamp, s[1]]) rotate([90, 0, 0])
             rotate(s[0] < inletAt.x ? 0 : 180) nutFromTheSide();
