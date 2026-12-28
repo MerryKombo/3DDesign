@@ -37,7 +37,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 1. Slide the 20 nuts for the lid into the walls.
 2. Bolt the four parts together. Once the boards and the cover are in place, a tool no longer reaches the bolts of the front and rear ribs.
 3. Screw the sheet on from below.
-4. Then the boards, the power supply and the inlet. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
+4. Then the boards, the power supply and the inlet, with nylon screws and nylon nuts, a drop of glue on each nut. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
 5. Draw two lines on the sheet, where the walls of the mains cover come down: the front one 53 to 55 mm from the rear edge of the sheet, the left one 159 to 161 mm from its left edge, seen from the front. The model prints both (`Lines on the sheet`): use those if you changed a size. **No wire may lie across these lines.**
 6. Connect the mains and earth wires. Lead the live and neutral wires through a nylon P-clip, on the M3 stud between the inlet and the terminals, and tie them together just before the terminals.
 7. Have the earth measured now, while everything can be reached.
@@ -50,7 +50,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 
 - **The cover closes the mains side only:** the contacts of the inlet and the terminals L, N and earth. Its front goes down between the terminals 3 and 4 of the power supply. The 5 V and 12 V side stays open, so the fuses there can be changed without opening the mains side. Pull the mains cord anyway.
 - **It opens only with a tool.** Two countersunk M3 x 10 screws come from below through the sheet, their nuts sit on the feet in front of the cover. One M3 x 12 screw goes through the rear wall into a nut in the cover. Slide this nut in first, a drop of glue keeps it there.
-- **Nylon screws** for the rear wall and for the inlet: they can be touched from outside, end in the room of the live terminals, and nothing earths them.
+- **Nylon screws** for the rear wall and for the inlet: they can be touched from outside, end in the room of the live terminals, and nothing earths them. The two nuts of the inlet are nylon too, and glued: a metal nut that comes loose there would lie between the live terminals.
 - **Gaps.** In the model, the widest way in is about 2.3 mm once the power supply is measured, at the terminals, and 3.3 mm before. The height of the terminal block is a guess: compare it with the real one, the cover has to end just above it.
 - **Earth.** One wire from the inlet and one from terminal 3 of the power supply, with ring terminals on the stud of the sheet, a toothed washer and a nut.
 - **The clip of the mains wires** sits on a second pressed stud, M3, flush below, with a nut and a toothed washer. A normal screw could be undone from below, and its nut would fall between the live terminals. The model has both stud holes as a guess: take them from the data sheet of the studs.
