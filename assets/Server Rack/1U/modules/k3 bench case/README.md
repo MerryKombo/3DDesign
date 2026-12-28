@@ -87,27 +87,33 @@ Without mains, of course: the cord stays out until the check above is done.
 
 ## First switch-on
 
-Only after the check of the mains wiring, and with the mains cover closed. Pull the mains cord before you connect or disconnect anything.
-
-**Why in steps.** The datasheet recommends more than 10 % load on the 5 V output, about 0.6 A if that means the rated 6 A. Only then does it promise its tolerances. The Raspberry Pi alone may take less, and nobody has measured it here. The voltages can then be off, although the supply is good.
+Only after the check of the mains wiring, and with the mains cover closed. Pull the mains cord before you connect or disconnect anything. Whenever the mains cover was off, have the mains wiring checked again before the cord goes in.
 
 **Where to measure.** Cut each 5 V and 12 V wire behind its fuse, and each return wire outside the mains cover, and join it with an insulated lever connector that has a hole for a probe, four in all, and two more for the spare pair. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
 
-**The limits for every step below: 5 V between 4.75 and 5.25 V, for the Raspberry Pi, and 12 V between 11.3 and 12.7 V,** the tolerance in the datasheet. Which range the K3 accepts was not checked.
+### The supply alone
 
-1. With the wires to the boards out of the connectors: 5 V and 12 V. The polarity must be right. The 12 V may still be outside its limits.
-2. Is the 5 V within its limits? If not, do not connect the Raspberry Pi yet: see below.
-3. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. An ammeter goes into the 5 V wire, in place of the connector.
-4. Are both within their limits now? If not, do not connect a K3: see below.
-5. With the K3, idle and then at full load: 12 V and 5 V.
+The datasheet recommends more than 10 % load, about 0.6 A if that means the rated 6 A, on the 5 V output, and only says how much the voltages change with the load from 20 % load on. With less, a good supply can look faulty. So put a resistor on each output for this test, with all boards disconnected:
 
-**If a voltage is outside these limits, except the 12 V in step 1, pull the cord and connect nothing more.** Then, in this order:
+| Output | Resistor | Heat, up to | Rated for | Good |
+| --- | --- | --- | --- | --- |
+| 5 V, on the spare pair | 6.8 ohm | 5 W | 10 W or more | 4.75 to 5.25 V |
+| 12 V, in the connector of the DUTLink | 15 ohm | 12 W | 25 W or more | 11.3 to 12.7 V |
 
-- **First a fixed load on the 5 V output,** whichever voltage is outside, also when nothing else is connected yet. Without enough load, that can happen to a good supply. The load has to be enough by itself, without counting the Raspberry Pi: a resistor of 8.2 ohm takes about 0.6 A. It turns up to 4 W into heat, so take one for 10 W or more, and keep it away from the plastic. Connect it to the spare pair of wires, not to the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
-- **Only if the 5 V is still outside its limits with this load:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. Leave the load connected. It may change the 12 V too.
-- **If the 12 V is still outside its limits with this load,** do not connect a K3. This supply is then not the right one.
+**The resistors get hot enough to burn skin and melt the case.** Lay them outside the case, on something that does not burn, and only switch on for a minute or two. Check the polarity of both outputs too.
 
-Then start again at step 1, with the load connected. **Whenever the mains cover was off, have the mains wiring checked again before the cord goes in.**
+- **Only the 5 V is outside:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. It may change the 12 V too.
+- **The 12 V is outside:** do not use this supply.
+
+### With the boards
+
+Pull the cord and take both resistors off. The Raspberry Pi alone may be too small a load on 5 V, and nobody has measured it here. In every step, the 5 V must be between 4.75 and 5.25 V, for the Raspberry Pi, and the 12 V between 11.3 and 14 V. The upper limit is wider here because little or no load on 12 V can raise it. The 14 V are a margin chosen here. The makers name 5 to 25 V for the [DUTLink](https://github.com/jumpstarter-dev/dutlink-board) and 12 V or 19 V for the [K3](https://docs.banana-pi.org/en/BPI-SM10/BananaPi_BPI-SM10).
+
+1. With nothing connected: 5 V and 12 V.
+2. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. An ammeter goes into the 5 V wire, in place of the connector.
+3. With the K3, idle and then at full load: 5 V and 12 V.
+
+**If a voltage is outside, pull the cord and connect nothing more.** Connect the 6.8 ohm resistor to the 5 V output for good, and start again at step 1 of this list. It stays on the spare pair, not on the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse. It needs a place with air, away from the plastic: that place is not drawn. If a voltage is still outside with it, stop. This supply is then not the right one.
 
 ## To measure before printing
 
