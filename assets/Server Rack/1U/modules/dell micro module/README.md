@@ -12,7 +12,8 @@ Three machines lying flat and their three power bricks, in two levels of the pri
 - A machine slides in from the front, between two guides, up to the rear beam. Two latches on M3 screws keep it in. Turn them up to take it out.
 - There is no threaded rod at the front, because a machine of 36 mm cannot pass over it. Bolts hold the walls together there.
 - Two M5 rods per level cross behind the machine. The upper one is bare: a printed tube around it would hang in the air.
-- Each ear is one piece for both levels.
+- Each ear is one piece for both levels. Its upper holes are 44.45 mm above the lower ones, as in the rack.
+- There are only 9.2 mm on each side between the compartments and the posts, for the ear and a thin nut. So the rods are not longer than 450 mm, and at the ears the heads of the bolts are outside.
 
 ![A machine slides out](slide%20out.png)
 
@@ -44,7 +45,7 @@ Dell's guide names a brick of 90 W or 130 W for this model, but not its size.
 | `brick compartment`, printed | 1 |
 | `left ear` and `right ear`, printed | 1 each |
 | `latch`, printed | 6 |
-| M5 threaded rod, about 455 mm, with 2 nuts | 4 |
+| M5 threaded rod, 450 mm, with 2 thin nuts (4 mm) | 4 |
 | M5 x 16 button head screw and nut | 6 |
 | M3 x 12 screw and nut | 6 |
 

@@ -33,6 +33,7 @@ floorMargin = 30;       // closed floor along the edges of the machine, for its 
 floorBar = 12;          // between the openings of the floor, also for straps around the bricks
 
 unit = moduleHeight;    // 43.66 mm
+rackUnit = 44.45;       // from the holes of one unit to those of the next: a panel is a little lower than that
 width = moduleWidth * numberOfUnits / 2;
 inside = width - 2 * wallThickness;
 rodTube = threadedRodDiameter + 2 * surroundingDiameter;
@@ -54,10 +55,15 @@ latchWidth = 9;
 latchReach = 14;                        // from its screw
 latchScrew = [wallThickness + 4.6, 9];  // x, z
 
+// Between the posts of the rack: compartments, ears, then thin nuts
+thinNut = m5FinishedJamNut * m5NutScalingRatio;
+rodLength = 450;
+
 $fn = 48;
 e = 0.01;
 
 assert(side - play - guideThickness >= 7, "Not enough room beside the machine for the nuts of the front bolts");
+assert(2 * width + 2 * wallThickness + 2 * thinNut <= totalWidth + e && rodLength <= totalWidth, "Too wide for the rack");
 assert(machineBottom + dell.z + 1 <= unit, "The machine with its feet is too high for one unit");
 assert(bricks * brick.x <= inside, "The bricks are too wide to lie side by side");
 brickFront = length - rodTube - brick.y;  // against the rear beam
@@ -189,7 +195,8 @@ module leftEar() {
     difference() {
         union() {
             for (z = [0, unit]) translate([- wallThickness, 0, z]) sideWall();
-            for (z = [0, unit]) translate([- moduleWidth, 0, z]) earFacePlate();
+            for (z = [0, rackUnit]) translate([- moduleWidth, 0, z]) earFacePlate();
+            translate([- earsWidth - wallThickness, - wallThickness, unit - 1]) cube([earsWidth + wallThickness, wallThickness, rackUnit - unit + 2]);
             translate([- wallThickness, - e, 0]) cube([wallThickness, 1, 2 * unit]);
         }
         for (z = [0, unit]) translate([0, 0, z]) {
@@ -214,15 +221,23 @@ module allBricks() {
 }
 
 module rods() {
-    for (z = [0, unit]) translate([0, 0, z]) rodHoles(- wallThickness - 6, 2 * width + wallThickness + 6, threadedRodDiameter);
+    for (z = [0, unit]) translate([0, 0, z]) rodHoles(width - rodLength / 2, width + rodLength / 2, threadedRodDiameter);
+    for (x = [- wallThickness - thinNut, 2 * width + wallThickness], z = [0, unit], h = rodHeights())
+        translate([x, length - rodTube / 2, z + h]) rotate([0, 90, 0]) rotate(30) cylinder(d = m5NutWidthAcrossSpikes, h = thinNut, $fn = 6);
 }
 
-// M5 x 16, button head and nut
+// M5 x 16, button head and nut. At the ears the head is outside, there is no room for the other end
 module frontBolts() {
-    for (x = [- wallThickness, width - wallThickness, 2 * width - wallThickness], z = [0, unit])
-        translate([x, bolt[0], z + bolt[1]]) rotate([0, 90, 0]) {
-            translate([0, 0, - 2.8]) cylinder(d = 9.5, h = 2.8);
-            cylinder(d = 5, h = 16);
-            translate([0, 0, 2 * wallThickness]) cylinder(d = 9.3, h = 4, $fn = 6);
-        }
+    for (z = [0, unit]) translate([0, bolt[0], z + bolt[1]]) {
+        for (x = [- wallThickness, width - wallThickness]) translate([x, 0, 0]) frontBolt();
+        translate([2 * width + wallThickness, 0, 0]) mirror([1, 0, 0]) frontBolt();
+    }
+}
+
+module frontBolt() {
+    rotate([0, 90, 0]) {
+        translate([0, 0, - 2.8]) cylinder(d = 9.5, h = 2.8);
+        cylinder(d = 5, h = 16);
+        translate([0, 0, 2 * wallThickness]) cylinder(d = 9.3, h = 4, $fn = 6);
+    }
 }
