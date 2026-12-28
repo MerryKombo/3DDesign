@@ -2,6 +2,7 @@ include <../module-dimensions.scad>
 include <BOSL2/std.scad>
 // "use": module.scad draws a slot of its own when it is included
 use <../module.scad>
+use <switch-plate.scad>
 include <../switch-module/8-ports-fast-ethernet-switch-dimensions.scad>
 include <../../boards/8-ports-fast-ethernet-switch.scad>
 
@@ -70,6 +71,7 @@ module eightPortsFastEthernetSwitchPCBFeet() {
 
 
                 threeByThree();
+                switchPlate(feet, invisibleFeet);
             }
             empty_bracket_feet(new_feet, holeSize, baseSize, baseHeight, totalHeight);
         }
