@@ -27,6 +27,10 @@ The rack has no screw holes on top, and it stays as it is. The walls of the slot
 
 The outer walls have no bars, although their windows are open too: these bars would stick out 11 mm beside the ears, where the rack is, and their outer screw would be beside the lid. The lid only lies on these two walls. A shorter bar with one screw is not drawn.
 
+## Load
+
+**Do not leave anything lying on the lid.** How much it bends in the rack is not known. The only simulation, a rough one, pressed on the `right` part with about 2 kg, held at its screws and without the walls below. It bent by 1.6 mm at most, at the rear right corner. In the rack, a wall carries the lid at or beside each place that was tried, so it should bend less there. The links between two walls, where nothing is below them, were not tried.
+
 ## Mounting
 
 1. Put a nut into each hole on the lower side of the bars, with a drop of glue.

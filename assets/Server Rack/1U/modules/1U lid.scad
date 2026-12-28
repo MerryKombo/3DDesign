@@ -23,11 +23,10 @@ function nodeX(n) = min(max(wall(n), b), lidSize.x - b);
 
 // Nodes 0 to 6 at the front, 7 to 13 at the rear, one at each wall
 count = numberOfUnits + 1;
-nodes = concat([for (n = [0:numberOfUnits]) [nodeX(n), front]], [for (n = [0:numberOfUnits]) [nodeX(n), rear]]);
+wallNodes = concat([for (n = [0:numberOfUnits]) [nodeX(n), front]], [for (n = [0:numberOfUnits]) [nodeX(n), rear]]);
 border = concat([for (n = [0:numberOfUnits - 1], row = [0, count]) [row + n, row + n + 1]], [[0, count], [numberOfUnits, numberOfUnits + count]]);
 clampedWalls = [1, 2, 3, 5];
-links = concat([for (n = clampedWalls) [n, n + count]], // along the walls
-    [for (n = [0:numberOfUnits - 1]) n % 2 == 0 ? [n, n + 1 + count] : [n + count, n + 1]]); // one across each slot
+function across(n) = n % 2 == 0 ? [n, n + 1 + count] : [n + count, n + 1]; // the link across slot n
 
 // Windows in the walls, from hollowOut() in "module.scad": [from, to] along y, then in z. The part above is the beam
 windowY = [12.5, 140];
@@ -47,6 +46,17 @@ nutWidth = 5.7;
 nutPocket = 4;
 barZ = windowZ[1] + grooveDepth - barSize.z;
 caseScrews = [for (n = clampedWalls, y = barAt, side = [-1, 1]) [wall(n) + side * screwFromWall, y]];
+
+// In the first and the last slot, the pad of the front screw and the link across the slot come so close that their
+// rounded corners would leave a slit of 9 mm. A short link closes it: [slot, wall, side of the wall]
+braces = [[0, 1, - 1], [numberOfUnits - 1, numberOfUnits - 1, 1]];
+function atY(p, q, y) = p + (q - p) * (y - p.y) / (q.y - p.y);
+braceNodes = [for (e = braces) each [[wall(e[1]) + e[2] * screwFromWall, barAt[0]],
+    atY(wallNodes[across(e[0])[0]], wallNodes[across(e[0])[1]], barAt[0])]];
+nodes = concat(wallNodes, braceNodes);
+links = concat([for (n = clampedWalls) [n, n + count]], // along the walls
+    [for (n = [0:numberOfUnits - 1]) across(n)],
+    [for (i = [0:len(braces) - 1]) [len(wallNodes) + 2 * i, len(wallNodes) + 2 * i + 1]]);
 
 rackLid = [
     ["size", lidSize], ["thickness", lidThickness], ["nodes", nodes], ["border", border], ["links", links],
