@@ -27,7 +27,9 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 - **Between front left and front right:** ribs with keys and seven M4 bolts, as in the [test piece](../k3%20twin%20bench%20seam%20test/README.md). Print that one first.
 - **Between rear left and rear right:** ribs with five countersunk M4 bolts. The ribs start 19 mm behind the front parts, so the cables along the DUTLinks can pass.
 - **Between front and rear:** two M4 bolts at each side wall. The sheet does the rest.
-- **The power supply stands on the sheet**, in a window of the floor, held by four M3 screws from below. The sheet must be connected to the earth pin of the inlet: there is a hole for an M4 bolt in the room of the mains.
+- **The power supply stands on the sheet**, in a window of the floor, held by four countersunk M3 x 5 screws from below. They go 3 mm into the supply. **A longer screw can touch live parts inside:** check the allowed depth on the label or in the data sheet of the real supply.
+- **The sheet must be connected to the earth pin of the inlet.** The hole for this is in the room of the mains. Use an M4 stud that is pressed into the sheet and flush below. The sheet is the outside of the case, so the head of a normal bolt could be loosened from below while the cover is closed.
+- **The ears have three holes on each side.** The lowest one of a 2U panel is missing, because the sheet leaves too little plastic below it.
 
 ## Order of assembly
 

@@ -54,7 +54,10 @@ dutlinkScrews = [for (d = dutlinksAt, h = dutlinkHoles) [d.x + h.x, d.y + h.y]];
 piScrews = [for (x = [3.5, 52.5], y = [3.5, 61.5]) [piAt.x + x, piAt.y + y]];
 // Drawing of the RD-125A: four M3 threads in its bottom
 psuScrews = [for (x = [62, 182], y = [9, 89]) [psuAt.x + x, psuAt.y + y]];
-// In the room of the mains, for the ring terminals of the earth wires
+// In the room of the mains, for the ring terminals of the earth wires. A stud pressed into the sheet, flush below: the
+// sheet is the outside of the case, and a bolt with a head there could be loosened while the cover is closed.
+// The hole is a guess, take it from the data sheet of the stud
+earthStudHole = 4;
 earthBolt = [inletAt.x + 29, depth - 28];
 // Behind the power supply, the floor goes on: without these screws the sheet would hang free there
 stripFrom = [coverEnd + 1, psuAt.y + psu.y + 1];
@@ -187,8 +190,9 @@ module openings() {
         translate([window[0].x, window[0].y, 0]) cube([window[1].x - window[0].x, window[1].y - window[0].y, floorThickness + 0.01]);
         translate([stripFrom.x, stripFrom.y, - 1]) cube([bodyWidth, depth, floorThickness + 2]);
     }
-    for (side = [- 1, 1], u = [0, 1], z = [6.35, 38.1]) hull() for (dx = [- 2, 2])
-        translate([bodyWidth / 2 + side * 465.1 / 2 + dx, 1, u * 44.45 + z - 0.4]) rotate([90, 0, 0]) cylinder(d = 6.5, h = panelThickness + 2, $fn = 40);
+    // Without the lowest hole: the case starts above the sheet, so less than 1 mm of plastic would be left below it
+    for (side = [- 1, 1], z = [38.1, 50.8, 82.55]) hull() for (dx = [- 2, 2])
+        translate([bodyWidth / 2 + side * 465.1 / 2 + dx, 1, z - 0.4]) rotate([90, 0, 0]) cylinder(d = 6.5, h = panelThickness + 2, $fn = 40);
     for (w = frontWindows) opening(w, - panelThickness, panelThickness, floorThickness + 4, 12);
     for (w = rearWindows) opening(w, depth - wall, wall, floorThickness + 8, 8);
     for (x = frontAirAt) opening([x, x + 5], - panelThickness, panelThickness, floorThickness + 5, 2);
@@ -200,7 +204,7 @@ module openings() {
 }
 
 // The upper corners slope at 45 degrees, so that less of the upper edge hangs in the air while it is printed
-module opening(x, y, thickness, from, slope) translate([0, y + thickness + 1, 0]) rotate([90, 0, 0]) linear_extrude(thickness + 2)
+module opening(x, y, thickness, from, maxSlope) let (slope = min(maxSlope, (x[1] - x[0]) / 2 - 0.5)) translate([0, y + thickness + 1, 0]) rotate([90, 0, 0]) linear_extrude(thickness + 2)
     polygon([[x[0], from], [x[1], from], [x[1], openingsTop - slope], [x[1] - slope, openingsTop], [x[0] + slope, openingsTop], [x[0], openingsTop - slope]]);
 
 module seams() {
@@ -251,5 +255,5 @@ module sheetDrawing() difference() {
     translate([1, 1]) square([bodyWidth - 2, depth - 2]);
     for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews)) translate(p) circle(d = m3, $fn = 30);
     for (p = concat(piScrews, sensorScrews)) translate(p) circle(d = m25, $fn = 30);
-    translate(earthBolt) circle(d = m4, $fn = 30);
+    translate(earthBolt) circle(d = earthStudHole, $fn = 30);
 }
