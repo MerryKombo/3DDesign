@@ -76,7 +76,7 @@ The datasheet recommends more than 15 % of the rated current, about 1.2 A, on th
 | 5 V, in the connector of the Raspberry Pi | 3.3 ohm | 10 W | 20 W or more | 4.75 to 5.25 V |
 | 12 V, in the connector of one DUTLink | 6.8 ohm | 25 W | 50 W or more | 11.2 to 12.8 V |
 
-**The resistors get hot enough to burn skin and melt the case.** Lay them outside the case, on something that does not burn, and only switch on for a minute or two. Check the polarity of both outputs too.
+**The resistors get hot enough to burn skin and melt the case.** Lay them outside the case, on something that does not burn, and only switch on for a minute or two.
 
 - **Only the 5 V is outside:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. It may change the 12 V too.
 - **The 12 V is outside:** do not use this supply.
@@ -85,7 +85,7 @@ The datasheet recommends more than 15 % of the rated current, about 1.2 A, on th
 
 Pull the cord and take both resistors off. The Raspberry Pi alone may be too small a load on 5 V, and nobody has measured it here. In every step, the 5 V must be between 4.75 and 5.25 V, for the Raspberry Pi, and the 12 V between 11.2 and 14 V. The upper limit is wider here because little or no load on 12 V can raise it. The 14 V are a margin chosen here. The makers name 5 to 25 V for the [DUTLink](https://github.com/jumpstarter-dev/dutlink-board) and 12 V or 19 V for the [K3](https://docs.banana-pi.org/en/BPI-SM10/BananaPi_BPI-SM10).
 
-1. With nothing connected: 5 V and 12 V.
+1. With all wires joined and no board connected: voltage and polarity **at the plug of every line**, for the Raspberry Pi and both DUTLinks. The test above did not check them all, and swapped wires destroy a board. Keep the plugs apart, and do not let the probe bridge two contacts. The same goes for the plug from a DUTLink to its K3, before the K3 is connected.
 2. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. The current sensors can read it, or an ammeter in the 5 V wire.
 3. With the first K3, idle and then at full load: 5 V and 12 V. **The second one stays off.**
 4. With both, idle and then at full load: 5 V and 12 V.
