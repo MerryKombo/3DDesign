@@ -27,9 +27,9 @@ Stiffness, calculated with the links as beams of solid plastic (2000 N/mm2), not
 
 | Load | Joints as thick as the links | Joints half as thick |
 | --- | --- | --- |
-| 10 N sideways on the rear edge | 0.11 mm | 0.12 mm |
-| 10 N down in the middle, held at all screws to the case | 1.3 mm | 1.6 mm |
-| The same, held at the four corners only | 4.7 mm | 6.2 mm |
+| 10 N sideways on the rear edge | 0.12 mm | 0.12 mm |
+| 10 N down in the middle, held at all screws to the case | 1.4 mm | 1.7 mm |
+| The same, held at the four corners only | 4.8 mm | 6.3 mm |
 
 - Triangles keep the lid from being pushed out of square. They do not keep it from twisting: that needs the screws to the walls all around.
 - Nothing heavy belongs on this lid.

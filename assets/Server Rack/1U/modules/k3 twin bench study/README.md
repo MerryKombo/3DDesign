@@ -9,10 +9,10 @@ Two K3 boards, each on its own [DUTLink](https://github.com/jumpstarter-dev/dutl
 | | One board | Two boards |
 |---|---|---|
 | Height | 2U | 2U |
-| Depth | 250 mm | 350 mm |
+| Depth | 250 mm | 356 mm |
 | Power supply | Mean Well RD-65A, 3 A at 12 V | Mean Well RD-125A, 7.7 A at 12 V |
 | Free height above the K3 fans | 22.6 mm | 20.6 mm, or 12.6 mm below [the lid](../k3%20twin%20bench%20lid/README.md) |
-| Printed case | 2 parts | [4 parts](../k3%20twin%20bench%20case/README.md) on one metal sheet, cut between the components; the longest is 287 x 128 mm, the one with the largest area 263 x 227 mm |
+| Printed case | 2 parts | [4 parts](../k3%20twin%20bench%20case/README.md) on one metal sheet, cut between the components; the longest is 287 x 134 mm, the one with the largest area 263 x 227 mm |
 
 ![From above, without the cover](top.png)
 
@@ -89,4 +89,4 @@ The rules of [the case for one board](../k3%20bench%20case/README.md#mains-volta
 | M2.5 spacers, 5 mm, Raspberry Pi | 4 |
 | 5.5 x 2.5 mm DC cable, power supply to DUTLink to K3 | 4 |
 | Micro USB power cable, 5 V to the Raspberry Pi | 1 |
-| Earthed aluminium sheet, 438 x 348 x 2 mm, about 820 g | 1 |
+| Earthed aluminium sheet, 438 x 354 x 2 mm, about 835 g | 1 |

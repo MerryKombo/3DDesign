@@ -15,15 +15,15 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 | Part | Size |
 | --- | --- |
 | Front left, front right | 221 x 227 mm (with its keys) and 263 x 227 mm, 86 mm high |
-| Rear left, rear right | 153 x 128 mm and 287 x 128 mm, 78 mm high |
-| Metal sheet | 438 x 348 x 2 mm, aluminium, about 820 g |
+| Rear left, rear right | 153 x 134 mm and 287 x 134 mm, 78 mm high |
+| Metal sheet | 438 x 354 x 2 mm, aluminium, about 835 g |
 
 - The longest part needs a plate of 300 mm. A wide brim does not fit beside it.
 - All parts stand on their floor. The upper edges of the openings are bridges, up to 54 mm long.
 
 ## How it holds together
 
-- **The sheet lies under the whole floor** and joins the four parts. 20 countersunk M3 screws from below go through the sheet and the floor. The drawing of the sheet only has the 3.4 mm holes, so the countersinks have to be made in the metal. The screws of the DUTLinks and of the Raspberry Pi go through it too.
+- **The sheet lies under the whole floor** and joins the four parts. 23 countersunk M3 screws from below go through the sheet and the floor, three of them behind the power supply. The drawing of the sheet only has the 3.4 mm holes, so the countersinks have to be made in the metal. The screws of the DUTLinks, of the Raspberry Pi and of the current sensors go through it too.
 - **Between front left and front right:** ribs with keys and seven M4 bolts, as in the [test piece](../k3%20twin%20bench%20seam%20test/README.md). Print that one first.
 - **Between rear left and rear right:** ribs with five countersunk M4 bolts. The ribs start 19 mm behind the front parts, so the cables along the DUTLinks can pass.
 - **Between front and rear:** two M4 bolts at each side wall. The sheet does the rest.
@@ -34,10 +34,10 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 1. Slide the 20 nuts for the lid into the walls.
 2. Bolt the four parts together. Once the boards and the cover are in place, a tool no longer reaches the bolts of the front and rear ribs.
 3. Screw the sheet on from below.
-4. Then the boards, the power supply and the inlet.
+4. Then the boards, the power supply and the inlet. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
 
 ## Check on the real parts before printing
 
-- The holes of the DUTLink, of the Raspberry Pi and of the power supply (four M3 threads).
+- The holes of the DUTLink, of the Raspberry Pi, of the current sensors (from [the board file](https://github.com/adafruit/Adafruit-INA260-PCB)) and of the power supply (four M3 threads).
 - The opening for the inlet, now upright, and its two screws.
 - The room for the plugs at the front, between the bars.

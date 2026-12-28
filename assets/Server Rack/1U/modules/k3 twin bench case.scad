@@ -55,7 +55,16 @@ piScrews = [for (x = [3.5, 52.5], y = [3.5, 61.5]) [piAt.x + x, piAt.y + y]];
 // Drawing of the RD-125A: four M3 threads in its bottom
 psuScrews = [for (x = [62, 182], y = [9, 89]) [psuAt.x + x, psuAt.y + y]];
 // In the room of the mains, for the ring terminals of the earth wires
-earthBolt = [coverAt.x + 14, depth - 70];
+earthBolt = [inletAt.x + 29, depth - 28];
+// Behind the power supply, the floor goes on: without these screws the sheet would hang free there
+stripFrom = [coverEnd + 1, psuAt.y + psu.y + 1];
+stripScrews = [for (x = [268, 352, 428]) [x, depth - 7.7]];
+// Adafruit INA260, from the board file of the maker: 22.86 mm square, 2.5 mm holes on the side of the terminals only,
+// which look to the mains cover. The other side lies on a rest, free of the pins
+ina = 22.86;
+inaAt = [for (i = [0:2]) [sensorsAt.x + 2, sensorsAt.y + 1 + i * 29]];
+sensorScrews = [for (p = inaAt, y = [2.54, 20.32]) [p.x + 20.32, p.y + y]];
+sensorRests = [for (p = inaAt) [p.x + 8, p.y + ina / 2]];
 
 // Read once: each call evaluates the whole file of the lid
 lidScrews = benchLidScrews();
@@ -86,6 +95,9 @@ for (s = sheetScrews) {
     assert(abs(s.x - (s.y < caseSeams[2] ? caseSeams[0] : caseSeams[1])) > rib + 4, str("A screw of the sheet is in a rib: ", s));
     assert(s.x > wall + sideFlange + 4 && s.x < bodyWidth - wall - sideFlange - 4 || abs(s.y - caseSeams[2]) > rib + 4, str("A screw of the sheet is in a flange: ", s));
 }
+assert(earthBolt.y - 7 > mainsFrom + coverWall && earthBolt.y + 7 < depth - wall, "The earth bolt is not in the room of the mains");
+assert(earthBolt.x - 7 > inletAt.x + inletCutout.x / 2 && earthBolt.x + 7 < psuAt.x, "The earth bolt touches the inlet or the power supply");
+for (s = stripScrews) assert(s.y - 2.9 > psuAt.y + psu.y + 1 && s.y + 3.2 < depth - wall && s.x - 4 > stripFrom.x && s.x + 4 < bodyWidth - wall, str("No room for the nut of a screw behind the power supply: ", s));
 assert(min(rearBolts) >= rearRibFrom + 7 && max(rearBolts) <= depth - postDepth - 5, "A bolt is at the end of the rear rib");
 for (b = concat(frontBolts, frontKeys), g = frontGussets) assert(b < g ? g - b >= 9 : b - g - gusset[1] >= 8, str("A gusset is too close to a nut or a key: ", b, " ", g));
 for (s = lidScrews, w = frontWindows) assert(s.y > 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
@@ -119,7 +131,7 @@ module contents(showCover) {
     translate(psuAt) powerSupplyMockup();
     translate(inletAt) rotate([90, 0, 180]) iec(inlet);
     translate(piAt + [piSize.x / 2, piSize.y / 2, 0]) rotate(90) pcb(RPI3);
-    color("#7A3E9D") for (y = [0, 29, 58]) translate(sensorsAt + [2, y, 0]) cube([25, 25, 1.6]);
+    color("#7A3E9D") for (p = inaAt) translate([p.x, p.y, sensorsAt.z]) cube([ina, ina, 1.6]);
     if (showCover) cover();
 }
 
@@ -150,11 +162,13 @@ module caseBody() {
             for (s = lidScrews) boss(s);
             at(dutlinkScrews) cylinder(d = 10, h = floorThickness + dutlinkStandoff, $fn = 40);
             at(piScrews) cylinder(d = 6.2, h = piAt.z, $fn = 40);
+            at(sensorScrews) cylinder(d = 5, h = sensorsAt.z, $fn = 40);
+            at(sensorRests) cylinder(d = 4, h = sensorsAt.z, $fn = 40);
         }
         translate([- 100, - 100, - 1]) cube([700, 600, floorAt + 1]);
         boltHoles();
-        at(concat(sheetScrews, dutlinkScrews)) cylinder(d = m3, h = 30, $fn = 30);
-        at(piScrews) cylinder(d = m25, h = 30, $fn = 30);
+        at(concat(sheetScrews, stripScrews, dutlinkScrews)) cylinder(d = m3, h = 30, $fn = 30);
+        at(concat(piScrews, sensorScrews)) cylinder(d = m25, h = 30, $fn = 30);
         for (s = lidScrews) bossHoles(s);
     }
 }
@@ -169,7 +183,10 @@ module shell() {
 }
 
 module openings() {
-    translate([window[0].x, window[0].y, 0]) cube([window[1].x - window[0].x, window[1].y - window[0].y, floorThickness + 0.01]);
+    difference() {
+        translate([window[0].x, window[0].y, 0]) cube([window[1].x - window[0].x, window[1].y - window[0].y, floorThickness + 0.01]);
+        translate([stripFrom.x, stripFrom.y, - 1]) cube([bodyWidth, depth, floorThickness + 2]);
+    }
     for (side = [- 1, 1], u = [0, 1], z = [6.35, 38.1]) hull() for (dx = [- 2, 2])
         translate([bodyWidth / 2 + side * 465.1 / 2 + dx, 1, u * 44.45 + z - 0.4]) rotate([90, 0, 0]) cylinder(d = 6.5, h = panelThickness + 2, $fn = 40);
     for (w = frontWindows) opening(w, - panelThickness, panelThickness, floorThickness + 4, 12);
@@ -232,7 +249,7 @@ module bossHoles(s) bossPlace(s) {
 module metalSheet() translate([0, 0, 0]) linear_extrude(sheetThickness) sheetDrawing();
 module sheetDrawing() difference() {
     translate([1, 1]) square([bodyWidth - 2, depth - 2]);
-    for (p = concat(sheetScrews, dutlinkScrews, psuScrews)) translate(p) circle(d = m3, $fn = 30);
-    for (p = piScrews) translate(p) circle(d = m25, $fn = 30);
+    for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews)) translate(p) circle(d = m3, $fn = 30);
+    for (p = concat(piScrews, sensorScrews)) translate(p) circle(d = m25, $fn = 30);
     translate(earthBolt) circle(d = m4, $fn = 30);
 }

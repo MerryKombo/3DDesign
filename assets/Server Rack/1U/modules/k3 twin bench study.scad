@@ -38,7 +38,7 @@ sheetThickness = 2;
 floorThickness = sheetThickness + 3; // top of the printed floor
 // Seams between the four printed parts: x at the front, x at the rear, y between front and rear
 caseSeams = [198, 153, 222];
-depth = 350;
+depth = 356; // 350 left no room for screws between the power supply and the rear wall
 
 dutlink = [170, 170, 1.6];
 dutlinkHoles = [[6.35, 10.16], [163.83, 33.02], [6.35, 165.1], [163.83, 165.1]];
@@ -142,6 +142,8 @@ assert(inletAt.z + inletCutout.y / 2 <= openingsTop && inletAt.z + inletSize.y /
 function benchBody() = [bodyWidth, depth];
 function benchPanelHeight() = panelHeight;
 function benchWall() = wall;
+// For the bolt of the earth wires in the case
+function benchMainsFrom() = mainsFrom;
 function benchSeams() = caseSeams;
 function benchLidThickness() = lidThickness;
 // Corner, and size, of the closed cover of the mains
