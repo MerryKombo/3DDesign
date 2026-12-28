@@ -51,6 +51,8 @@ function linkLidSegments(lid) = let (nodes = linkLidValue(lid, "nodes")) concat(
     [for (r = linkLidValue(lid, "rings"), n = r[2]) [r[0] + ringRadius(lid, r) * (nodes[n] - r[0]) / norm(nodes[n] - r[0]), nodes[n]]]);
 function crossing(s, axis, cut) = (s[0][axis] - cut) * (s[1][axis] - cut) < 0
     ? [s[0] + (s[1] - s[0]) * (cut - s[0][axis]) / (s[1][axis] - s[0][axis])] : [];
+// From a point to a straight piece
+function distance(p, s) = let (d = s[1] - s[0], t = min(max((p - s[0]) * d / (d * d), 0), 1)) norm(p - s[0] - t * d);
 function cutLists(lid) = [linkLidValue(lid, "cutsX"), linkLidValue(lid, "cutsY")];
 // Screws that hold the parts together
 function linkLidJoints(lid) = let (segments = linkLidSegments(lid), cuts = cutLists(lid))
@@ -66,6 +68,9 @@ function linkLidPartSize(lid, i, j) = let (lap = linkLidValue(lid, "lap"), x = s
 module linkLidCheck(lid) {
     for (e = lid) assert(len(find([for (n = names) [n, 1]], e[0])) > 0, str("The lid has no value with this name: ", e[0]));
     for (n = ["size", "nodes", "border"]) assert(len(find(lid, n)) == 1, str("The lid needs this value once: ", n));
+    lastNode = len(linkLidValue(lid, "nodes")) - 1;
+    for (list = concat(linkLidValue(lid, "border"), linkLidValue(lid, "links"), [for (r = linkLidValue(lid, "rings")) r[2]]), n = list)
+        assert(is_num(n) && n >= 0 && n <= lastNode && n == floor(n), str("There is no node with this number: ", n));
     size = linkLidValue(lid, "size");
     thickness = linkLidValue(lid, "thickness");
     lap = linkLidValue(lid, "lap");
@@ -77,17 +82,30 @@ module linkLidCheck(lid) {
     cuts = cutLists(lid);
     joints = linkLidJoints(lid);
     screws = concat(joints, caseScrews);
+    linkWidth = linkLidValue(lid, "linkWidth");
+    borderWidth = linkLidValue(lid, "borderWidth");
+    lapPlay = linkLidValue(lid, "lapPlay");
     assert(len(joints) == 0 || thickness / 2 - linkLidValue(lid, "nutDepth") >= 1.2 && thickness / 2 >= (head - hole) / 2 + 1.5, "A joint is too thin for the nut or for the head");
+    assert(len(caseScrews) == 0 || thickness >= (head - hole) / 2 + 1.5, "The lid is too thin for the heads of the screws to the case");
     for (n = linkLidValue(lid, "nodes")) assert(n.x >= 0 && n.y >= 0 && n.x <= size.x && n.y <= size.y, str("A node is outside the lid: ", n));
     for (i = [0:1:len(screws) - 1], j = [i + 1:1:len(screws) - 1])
         assert(norm(screws[i] - screws[j]) >= 11, str("Two screws are too close: ", screws[i], screws[j]));
     for (axis = [0, 1], i = [0:1:len(cuts[axis]) - 1]) {
         c = cuts[axis][i];
-        assert(c - (i == 0 ? 0 : cuts[axis][i - 1] + lap) > lap && c < size[axis] - lap, str("A cut is too close to an edge or to another cut: ", c));
+        // At least 5 mm of each part keep the full thickness
+        assert(c - (i == 0 ? 0 : cuts[axis][i - 1] + lap + lapPlay) >= lap + lapPlay + 5 && c <= size[axis] - lap - lapPlay - 5, str("A cut is too close to an edge or to another cut: ", c));
         for (r = rings) assert(abs(r[0][axis] - c) > r[1] / 2 + linkLidValue(lid, "linkWidth") + lap, str("A ring is cut: ", r[0]));
         for (s = caseScrews) assert(abs(s[axis] - c) > lap + 4, str("A screw to the case is in a joint: ", s));
         for (j = joints) assert(abs(j[axis] - c) < 0.001 || abs(j[axis] - c) > lap + pad / 2, str("A joint is on two cuts: ", j));
     }
+    // Where two cuts cross, the laps of four parts lie above each other: nothing of the lid may be there
+    for (x = cuts[0], y = cuts[1]) {
+        assert(min(x, y, size.x - x, size.y - y) >= borderWidth + lap, str("Two cuts cross in the border: ", [x, y]));
+        for (s = linkLidSegments(lid)) assert(distance([x, y], s) >= lap * sqrt(2) + linkWidth / 2, str("A link is too close to the place where two cuts cross: ", s));
+    }
+    for (r = rings) assert(min(r[0].x, r[0].y, size.x - r[0].x, size.y - r[0].y) >= r[1] / 2 + linkWidth, str("A ring reaches over the edge of the lid: ", r[0]));
+    for (i = [0:1:len(rings) - 1], j = [i + 1:1:len(rings) - 1])
+        assert(norm(rings[i][0] - rings[j][0]) >= (rings[i][1] + rings[j][1]) / 2 + linkWidth, str("Two rings are too close: ", rings[i][0], rings[j][0]));
     for (j = joints, r = rings) assert(norm(j - r[0]) >= r[1] / 2 + 7, str("A screw is in a ring: ", j));
     for (s = caseScrews) {
         assert(min(s.x, s.y, size.x - s.x, size.y - s.y) >= head / 2 + 1.5, str("A screw to the case is too close to the edge: ", s));
