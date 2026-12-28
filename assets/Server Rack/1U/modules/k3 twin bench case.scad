@@ -89,7 +89,7 @@ coverSize = [coverEnd - coverAt.x, depth - wall - coverClearance - coverFront, c
 // Two feet in front, on the 5 V and 12 V side: screws from below, nuts from above
 coverFoot = [13, 14.5, 5];
 coverFeet = [for (x = [172, 222]) [x, coverFront - 8.5]];
-// Nylon, through the rear wall: nothing earths it. Its nut slides in from the side
+// Nylon, nut too, through the rear wall: nothing earths it, and its slot is open to the live terminals
 coverRearScrew = [222, 67];
 coverBoss = [18, 12, 15];
 coverClamp = 5;
