@@ -26,6 +26,12 @@ bodyWidth = 440;
 panelWidth = 482.6;
 panelHeight = 2 * 44.45 - 0.79;
 wall = 3;
+// The lid ("k3 twin bench lid.scad") lies on the side and rear walls, behind the front panel. Below it, a band of the
+// walls stays without openings: its screws need it, and it makes the walls stiffer
+lidThickness = 8;
+wallTop = panelHeight - lidThickness;
+screwBand = 10;
+openingsTop = wallTop - screwBand;
 floorThickness = 3;
 depth = 350;
 
@@ -101,11 +107,11 @@ parts = concat(
     ]);
 
 function inside(p) = p[1].x >= wall && p[1].x + p[2].x <= bodyWidth - wall && p[1].y >= 0
-    && p[1].y + p[2].y <= depth - wall + 0.001 && p[1].z >= floorThickness && p[1].z + p[2].z <= panelHeight;
+    && p[1].y + p[2].y <= depth - wall + 0.001 && p[1].z >= floorThickness && p[1].z + p[2].z <= wallTop;
 
 for (i = [0:len(parts) - 1]) {
     p = parts[i];
-    echo(str(p[0], ": ", p[1], " to ", p[1] + p[2], ", free above ", panelHeight - p[1].z - p[2].z));
+    echo(str(p[0], ": ", p[1], " to ", p[1] + p[2], ", free below the lid ", wallTop - p[1].z - p[2].z));
     assert(inside(p), str(p[0], " is outside the bench"));
     for (j = [i + 1:1:len(parts) - 1]) assert(overlap(p, parts[j]) <= 0.001, str(p[0], " touches ", parts[j][0]));
 }
@@ -120,6 +126,19 @@ assert(inletAt.x - inletSize.x / 2 > coverAt.x + 3 && inletAt.x + inletSize.x / 
 assert(coverEnd - coverWall >= psuAt.x + terminalsLength, "The cover does not reach over the terminals");
 assert(rearSlotsFrom >= coverEnd + 5, "An air slot opens into the room of the mains");
 echo("Free behind the inlet contacts", depth - inletDepth - mainsFrom, "way on the right of DUTLink 2", bodyWidth - wall - dutlinksAt[1].x - dutlink.x);
+
+echo("Top of the inlet cutout and of the inlet", inletAt.z + inletCutout.y / 2, inletAt.z + inletSize.y / 2);
+assert(inletAt.z + inletCutout.y / 2 <= openingsTop && inletAt.z + inletSize.y / 2 <= wallTop, "The inlet is too high");
+
+// For the lid, which takes these measures from here
+function benchBody() = [bodyWidth, depth];
+function benchPanelHeight() = panelHeight;
+function benchWall() = wall;
+function benchLidThickness() = lidThickness;
+// Corner, and size, of the closed cover of the mains
+function benchCover() = [coverAt, [coverEnd - coverAt.x, depth - wall - coverAt.y, coverHeight]];
+function benchK3s() = k3sAt;
+function benchK3Top() = k3sAt[0].z + size.z + height[0];
 
 bench();
 
@@ -148,21 +167,21 @@ module enclosure() {
     color("#C9CED6") difference() {
         union() {
             cube([bodyWidth, depth, floorThickness]);
-            for (x = [0, bodyWidth - wall]) translate([x, 0, 0]) cube([wall, depth, panelHeight]);
+            for (x = [0, bodyWidth - wall]) translate([x, 0, 0]) cube([wall, depth, wallTop]);
             translate([(bodyWidth - panelWidth) / 2, - 3, 0]) cube([panelWidth, 3, panelHeight]);
-            translate([0, depth - wall, 0]) cube([bodyWidth, wall, panelHeight]);
+            translate([0, depth - wall, 0]) cube([bodyWidth, wall, wallTop]);
         }
         for (x = [- 12.55, bodyWidth + 12.55], u = [0, 1], z = [6.35, 38.1])
             translate([x, 0, u * 44.45 + z - 0.4]) rotate([90, 0, 0]) cylinder(d = 6.5, h = 20, center = true, $fn = 30);
         // Ports of the K3 and cables of the DUTLink
-        for (d = dutlinksAt) translate([d.x + 5, - 10, floorThickness + 4]) cube([dutlink.x - 10, 20, panelHeight - floorThickness - 9]);
+        for (d = dutlinksAt) translate([d.x + 5, - 10, floorThickness + 4]) cube([dutlink.x - 10, 20, openingsTop - floorThickness - 4]);
         // Air: front right, along the right wall beside the power supply, and behind it
-        for (x = frontSlotsAt) translate([x, - 10, floorThickness + 5]) cube([5, 20, panelHeight - 13]);
-        for (i = [0:8]) translate([bodyWidth - 10, psuAt.y + 6 + i * 10, floorThickness + 8]) cube([20, 5, panelHeight - 20]);
-        for (i = [0:15]) translate([rearSlotsFrom + i * 10, depth - 10, floorThickness + 8]) cube([5, 20, panelHeight - 20]);
+        for (x = frontSlotsAt) translate([x, - 10, floorThickness + 5]) cube([5, 20, openingsTop - floorThickness - 5]);
+        for (i = [0:8]) translate([bodyWidth - 10, psuAt.y + 6 + i * 10, floorThickness + 8]) cube([20, 5, openingsTop - floorThickness - 8]);
+        for (i = [0:15]) translate([rearSlotsFrom + i * 10, depth - 10, floorThickness + 8]) cube([5, 20, openingsTop - floorThickness - 8]);
         translate([inletAt.x - inletCutout.x / 2, depth - 10, inletAt.z - inletCutout.y / 2]) cube([inletCutout.x, 20, inletCutout.y]);
         translate([piAt.x - 1, depth - 10, floorThickness + 4]) cube([piSize.x + 2, 20, 24]);
-        translate([piAt.x + piSize.x + 8, depth - 10, floorThickness + 8]) cube([coverAt.x - piAt.x - piSize.x - 16, 20, panelHeight - 20]);
+        translate([piAt.x + piSize.x + 8, depth - 10, floorThickness + 8]) cube([coverAt.x - piAt.x - piSize.x - 16, 20, openingsTop - floorThickness - 8]);
     }
 }
 

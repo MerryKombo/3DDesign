@@ -1,0 +1,35 @@
+# Lid of links for the 2U case with two K3 boards
+
+![The lid on the case](assembly.png)
+
+A lid for the [case with two K3 boards](../k3%20twin%20bench%20study/README.md), made of links: a ring around each fan, and mostly triangles between the rings and the walls. Model: [`k3 twin bench lid.scad`](../k3%20twin%20bench%20lid.scad).
+
+**A draft, not to print yet.** The case it is screwed to is not drawn, only [its study](../k3%20twin%20bench%20study/README.md), where nothing is measured. The model takes the sizes of the case, the places of the fans and the cover of the mains from the study.
+
+![Seen from above](top.png)
+
+## The four parts
+
+![The four parts, moved apart](apart.png)
+
+- The largest part is 239 x 269 mm, for a plate of 300 x 300 mm.
+- The parts meet where links cross a cut. Both are half as thick there and overlap by 18 mm, with one M3 x 8 countersunk screw and a nut in each joint, 17 in all. The heads and the nuts are sunk, so nothing sticks out.
+- Front left and rear right are printed as they lie, the other two upside down. None needs supports.
+- 20 more countersunk holes in the border are for the screws to the case. They keep away from the cover of the mains and from the planned seams of the case. Only the front seam is settled: the rear one and the one between front and rear can still move, and then these holes have to be checked again.
+- The lid lies on the side and rear walls, which are 8 mm lower than the front panel for this. Below it, 10 mm of the walls stay without openings, for the screws.
+
+## What it does
+
+- About 64% of the top stays open. The rings leave 88 mm around the fans, which are 14.6 mm below the lid.
+- The cover of the mains reaches up to 4 mm below the lid. **It has to stay closed: fingers and tools fit through this lid.**
+
+Stiffness, calculated with the links as beams of solid plastic (2000 N/mm2), not measured. **The joints count as glued. In reality each screw has up to 0.4 mm of play in its holes and the parts can turn a little around it, so the lid will move more than this, most of all sideways:**
+
+| Load | Joints as thick as the links | Joints half as thick |
+| --- | --- | --- |
+| 10 N sideways on the rear edge | 0.11 mm | 0.12 mm |
+| 10 N down in the middle, held at all screws to the case | 1.3 mm | 1.6 mm |
+| The same, held at the four corners only | 4.7 mm | 6.2 mm |
+
+- Triangles keep the lid from being pushed out of square. They do not keep it from twisting: that needs the screws to the walls all around.
+- Nothing heavy belongs on this lid.

@@ -11,7 +11,7 @@ Two K3 boards, each on its own [DUTLink](https://github.com/jumpstarter-dev/dutl
 | Height | 2U | 2U |
 | Depth | 250 mm | 350 mm |
 | Power supply | Mean Well RD-65A, 3 A at 12 V | Mean Well RD-125A, 7.7 A at 12 V |
-| Free height above the K3 fans | 22.6 mm | 22.6 mm |
+| Free height above the K3 fans | 22.6 mm | 22.6 mm, or 14.6 mm below [the lid](../k3%20twin%20bench%20lid/README.md) |
 | Printed case | 2 parts | 4 parts, cut between the components, not drawn yet; the longest, at the rear right, would be about 295 x 130 mm, or 280 mm long with a narrower mains cover, and the one with the largest area, at the front right, about 265 x 225 mm with its rack ear |
 
 ![From above, without the cover](top.png)
