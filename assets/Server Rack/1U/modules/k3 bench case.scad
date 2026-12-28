@@ -49,8 +49,10 @@ terminalsLength = 17;
 // The metal lid of the supply ends here, from the same edge. Scaled from the side view of the drawing, no number there:
 // to be measured. The wall between the terminals must pass beside it
 lidEdge = 14.5;
-// Around the supply, in the front of the cover: its size varies by 1 mm. A foam strip closes this gap
+// Around the supply, in the front of the cover. Its size varies by 1 mm, so the gap over the lid is 1 to 3 mm, and so
+// is the one between the lid and the wall of the terminals. Soft foam of 4 mm closes both
 psuPlay = 1.2;
+foamGap = 2;
 // Top of the terminal block, from the bottom of the supply. NOT IN THE DATASHEET, to be measured: the wall between
 // the terminals 3 and 4 goes down to it
 terminalBlockHeight = 20;
@@ -61,6 +63,7 @@ inletAt = [psuAt.x + psu.x / 2, depth, floorThickness + (caseHeight - floorThick
 // Clamps the ring terminals on the bare plate. Its head is against the plate, in a pocket of the floor that is closed
 // to the outside: nobody can turn it from below
 earthBolt = [26, 190];
+// The two rear ones end in the room of the live terminals and can be touched from below: nylon
 plateScrews = [[14, 24.5], [102, 24.5], [14, 238], [102, 238]];
 
 coverWall = 2.4;
@@ -249,7 +252,7 @@ module coverHoles() {
 module terminalCover() {
     coverShell();
     // The wall goes on between the terminals 3 and 4, over the terminal block
-    translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + 1.5, psuAt.z + terminalBlockHeight + 0.5])
+    translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + foamGap, psuAt.z + terminalBlockHeight + 0.5])
         cube([coverWall, lidEdge, psu.z - terminalBlockHeight + 5]);
 }
 
@@ -275,7 +278,7 @@ module coverShell() {
             }
         }
         // The power supply goes under the front
-        translate(psuAt - [psuPlay, 20, 1]) cube(psu + [2 * psuPlay, 20.4, 1 + psuPlay]);
+        translate(psuAt - [psuPlay, 20, 1]) cube(psu + [2 * psuPlay, 20.4, 1 + foamGap]);
         coverHoles();
         for (s = coverRearScrews) translate([s[0], depth - wall - 0.2 - coverClamp, s[1]]) rotate([90, 0, 0])
             rotate(s[0] < inletAt.x ? 0 : 180) nutFromTheSide();

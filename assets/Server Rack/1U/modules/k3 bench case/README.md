@@ -24,7 +24,8 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 - **Metal plate.** It lies under the power supply and the inlet, and is connected to the earth pin of the inlet. Do not use the printed parts without it.
 - **Earth.** The M4 bolt clamps the ring terminals on bare metal: its head is against the plate, in a pocket that is closed to the outside. A first nut with a toothed washer fixes the bolt on the plate before the plate goes into the case, a second one holds the ring terminals. One wire goes to the earth pin of the inlet, one to terminal 3 of the power supply.
 - **Cover.** It closes the room of the live terminals, and has a wall between them and the 5 V and 12 V terminals, down to the terminal block. Three screws hold it, so it opens only with a tool. Slide the nuts into their slots first, with a drop of glue.
-- **Foam strip.** The front of the cover leaves 1.2 mm around the power supply, because its size varies. Close this gap, over the lid and down both sides, with a flame-retardant foam strip (UL 94 V-0). The case has no top: without the strip a piece of wire can slide along the lid to the live terminals.
+- **Foam.** The size of the power supply varies by 1 mm, so the cover leaves a gap around it. Close it with soft, flame-retardant foam (UL 94 V-0), 4 mm thick: over the lid, down both sides, and on the front edge of the wall between the terminals, where it must touch the lid. The case has no top: a piece of wire must find no way to the live terminals.
+- **Nylon screws.** The screws of the cover, of the inlet and the two rear ones of the plate can be touched from outside and end in the room of the live terminals. They are nylon because nothing earths them.
 - **Wires.** Insulated spade terminals on the inlet, fork or ring terminals on the power supply, 0.75 mm² or more.
 - **Fuse.** Not the one that comes with the inlet, often 10 A. The datasheet names no fuse: it gives 1.2 A at 230 V, and 50 A for a moment at switch-on. A time-delay fuse of 2.5 A (T2.5A, 250 V) is an estimate from these figures, to be confirmed in the check below.
 - **Material.** A flame-retardant filament (UL 94 V-0) for the cover and the left half. PLA gets soft near a warm power supply.
@@ -43,7 +44,9 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 | IEC C14 inlet with fuse and switch, screws 40 mm apart | 1 |
 | M3 x 5 screws, power supply on the plate | 2 |
 | M4 x 16 button head screw, 2 nuts, toothed washer, earth | 1 set |
-| M3 x 10 countersunk screws and nuts, plate on the floor | 4 |
+| M3 x 10 countersunk screws and nuts, front of the plate | 2 |
+| M3 x 10 nylon countersunk screws and nuts, rear of the plate | 2 |
+| Nylon P-clip, mains wires, under the rear left nut of the plate | 1 |
 | M3 x 12 nylon screws and nuts, cover | 3 |
 | M3 x 12 nylon countersunk screws and nuts, inlet | 2 |
 | M3 x 10 screws and nuts, DUTLink | 4 |
@@ -51,10 +54,20 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 | M2.5 spacers, 25 mm, with screws, K3 on the DUTLink | 4 |
 | M4 x 16 screws and nuts, seam of the two halves | 6 |
 | M5 threaded rod, 438 mm, and 2 nuts (inside the walls: a rack leaves 5 mm per side) | 1 |
-| Foam strip, flame-retardant, 2 mm thick, 10 mm wide, about 180 mm | 1 |
+| Soft foam strip, flame-retardant, 4 mm thick, 10 mm wide, about 200 mm | 1 |
 | Cable ties, 2.5 mm, for the 5 V and 12 V cables | 2 |
 
-The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch its live parts. The screws of the cover and of the inlet are nylon because they can be touched from outside, go into the room of the live terminals, and are not earthed.
+The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch its live parts.
+
+## Order of assembly
+
+Without mains, of course: the cord stays out until the check above is done.
+
+1. Fix the power supply and the earth bolt on the plate, then the plate in the left half.
+2. Mount the inlet. Lead all its wires to the left wall and through the P-clip, then forward to the terminals 1 to 3. **Keep them within 35 mm of the left wall until they are past the earth bolt**: beside them a wall of the cover comes down to the metal plate, and would crush a wire.
+3. Bolt the two halves together, mount the boards, and connect the 5 V and 12 V wires.
+4. Stick the foam on the cover and slide its three nuts in. Lead the 5 V and 12 V wires through its hole.
+5. Lower the cover without force. If it stops, a wire is in the way: take it off and look. Then fix its three screws and look for gaps with a lamp.
 
 ## To measure before printing
 
