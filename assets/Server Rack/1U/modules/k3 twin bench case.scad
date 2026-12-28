@@ -12,7 +12,9 @@ drawBench = false;
 
 // "sheet drawing" is 2D, for a DXF file
 part = "assembly"; // ["assembly", "inside", "apart", "front left", "front right", "rear left", "rear right", "mains cover", "sheet", "sheet drawing", "none"]
-// BEFORE PRINTING: check the holes of the DUTLinks and of the power supply on the real parts, then set this to true
+// BEFORE PRINTING: check the list at the end of the README on the real parts. For the mains cover these are the size of
+// the power supply (psu), its terminals (terminalsTop, terminalsGap, terminalsLength), the edge of its metal lid (lidEdge)
+// and the side of L and N. Correct them in the study, then set this to true. It also makes the gaps of the cover smaller
 measured = false;
 
 printerMaxSize = 300;
@@ -59,6 +61,8 @@ psuScrews = [for (x = [62, 182], y = [9, 89]) [psuAt.x + x, psuAt.y + y]];
 // The hole is a guess, take it from the data sheet of the stud
 earthStudHole = 4;
 earthBolt = [inletAt.x + 29, depth - 28];
+// Nylon P-clip that holds the mains wires, so that a loose one stays below the cover
+clipScrew = [200, mainsFrom + 12];
 // Behind the power supply, the floor goes on: without these screws the sheet would hang free there
 stripFrom = [coverEnd + 1, psuAt.y + psu.y + 1];
 stripScrews = [for (x = [268, 352, 428]) [x, depth - 7.7]];
@@ -113,6 +117,8 @@ for (s = sheetScrews) {
     assert(s.x > wall + sideFlange + 4 && s.x < bodyWidth - wall - sideFlange - 4 || abs(s.y - caseSeams[2]) > rib + 4, str("A screw of the sheet is in a flange: ", s));
 }
 assert(earthBolt.y - 7 > mainsFrom + coverWall && earthBolt.y + 7 < depth - wall, "The earth bolt is not in the room of the mains");
+assert(clipScrew.y - 6 > mainsFrom + coverWall / 2 && norm(clipScrew - earthBolt) > 14, "No room for the clip of the mains wires");
+echo("Lines on the sheet, front wall of the cover from the rear edge, left wall from the left edge", [depth - 1 - mainsFrom - coverWall / 2, depth - 1 - mainsFrom + coverWall / 2], [coverAt.x - 1, coverAt.x - 1 + coverWall]);
 assert(earthBolt.x - 7 > inletAt.x + inletCutout.x / 2 && earthBolt.x + 7 < psuAt.x, "The earth bolt touches the inlet or the power supply");
 for (f = coverFeet) assert(f.x - coverFoot.x / 2 > coverAt.x && f.x + coverFoot.x / 2 < psuAt.x - coverGap, "A foot of the cover touches the power supply or the seam");
 assert(coverRearScrew[0] - 4 > inletAt.x + inletSize.x / 2 && coverRearScrew[0] + 4 < rearSlotsFrom, "The screw of the cover touches the inlet or an air slot");
@@ -122,7 +128,7 @@ assert(min(rearBolts) >= rearRibFrom + 7 && max(rearBolts) <= depth - postDepth 
 for (b = concat(frontBolts, frontKeys), g = frontGussets) assert(b < g ? g - b >= 9 : b - g - gusset[1] >= 8, str("A gusset is too close to a nut or a key: ", b, " ", g));
 for (s = lidScrews, w = frontWindows) assert(s.y > 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
 for (s = lidScrews, w = rearWindows) assert(s.y < depth - 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
-assert(measured || part == "assembly" || part == "inside" || part == "apart" || part == "none", "DO NOT PRINT OR CUT ANY PART YET: check the holes on the real parts first, see measured");
+assert(measured || part == "assembly" || part == "inside" || part == "apart" || part == "none", "DO NOT PRINT OR CUT ANY PART YET: check the holes, the size of the power supply and its terminals on the real parts first, see measured");
 
 if (part == "assembly" || part == "inside") {
     fourParts();
@@ -304,7 +310,7 @@ module mainsCover() difference() {
 module metalSheet() translate([0, 0, 0]) linear_extrude(sheetThickness) sheetDrawing();
 module sheetDrawing() difference() {
     translate([1, 1]) square([bodyWidth - 2, depth - 2]);
-    for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews, coverFeet)) translate(p) circle(d = m3, $fn = 30);
+    for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews, coverFeet, [clipScrew])) translate(p) circle(d = m3, $fn = 30);
     for (p = concat(piScrews, sensorScrews)) translate(p) circle(d = m25, $fn = 30);
     translate(earthBolt) circle(d = earthStudHole, $fn = 30);
 }
