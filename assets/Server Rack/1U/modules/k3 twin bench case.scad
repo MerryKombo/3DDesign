@@ -56,8 +56,8 @@ piScrews = [for (x = [3.5, 52.5], y = [3.5, 61.5]) [piAt.x + x, piAt.y + y]];
 // Drawing of the RD-125A: four M3 threads in its bottom
 psuScrews = [for (x = [62, 182], y = [9, 89]) [psuAt.x + x, psuAt.y + y]];
 
-// Triangular openings through the sheet and the floor, as in the panels of aircraft. Only below the boards: the bottom
-// stays closed below the power supply, its terminals and the inlet
+// Triangular openings through the sheet and the floor, as in the panels of aircraft. Only below the DUTLinks and the
+// Raspberry Pi: the bottom stays closed below the current sensors, the power supply, its terminals and the inlet
 openBottom = true;
 meshSide = 50; // between the middles of two crossings
 meshRib = 10;  // of the floor
@@ -67,7 +67,8 @@ closedFrom = [coverAt.x - 15, coverAt.y - 15]; // nothing is open to the right o
 meshAreas = [
     [[wall + 9, 18], [caseSeams[0] - rib - gusset[0] - 3, caseSeams[2] - 17]],
     [[caseSeams[0] + rib + gusset[0] + 3, 18], [bodyWidth - wall - 9, caseSeams[2] - 17]],
-    [[wall + 9, caseSeams[2] + 17], [min(closedFrom.x, caseSeams[1] - rib - 4), depth - wall - 9]]];
+    [[wall + 9, caseSeams[2] + 17], [sensorsAt.x - 5, depth - wall - 9]]];
+if (openBottom) echo("The open bottom does not stop flames or hot drips: above wood, put a metal plate below the case with an air gap, or set openBottom = false");
 for (a = meshAreas) assert(a[1].x <= closedFrom.x || a[1].y <= closedFrom.y, "The bottom is open below the mains or the power supply");
 // In the room of the mains, for the ring terminals of the earth wires. A stud pressed into the sheet, flush below: the
 // sheet is the outside of the case, and a bolt with a head there could be loosened while the cover is closed.

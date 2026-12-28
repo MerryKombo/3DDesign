@@ -91,4 +91,4 @@ The rules of [the case for one board](../k3%20bench%20case/README.md#mains-volta
 | M2.5 spacers, 5 mm, Raspberry Pi | 4 |
 | 5.5 x 2.5 mm DC cable, power supply to DUTLink to K3 | 4 |
 | Micro USB power cable, 5 V to the Raspberry Pi | 1 |
-| Earthed aluminium sheet, 438 x 354 x 2 mm, with openings, about 640 g | 1 |
+| Earthed aluminium sheet, 438 x 354 x 2 mm, with openings, about 650 g | 1 |
