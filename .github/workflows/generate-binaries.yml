@@ -67,6 +67,9 @@ jobs:
           if git diff --cached --quiet; then
             echo "No model has changed"
           else
-            git commit --quiet -m "chore(models): render $GITHUB_SHA"
-            git push origin "$BRANCH"
+            # One commit without a parent: every clone downloads this branch, and the old models can be rendered again.
+            # The push replaces the branch, but only if it still is what this run started from
+            commit=$(git commit-tree "$(git write-tree)" -m "chore(models): render $GITHUB_SHA")
+            started_from=$(git rev-parse --verify --quiet "origin/$BRANCH" || true)
+            git push --force-with-lease="refs/heads/$BRANCH:$started_from" origin "$commit:refs/heads/$BRANCH"
           fi
