@@ -2,7 +2,7 @@
 // together, and look at the play and the strength before anything bigger is printed.
 //
 // The floors meet on a 45 degree slope, so no part needs supports. Two tapered keys put the ribs in line, two M4 bolts
-// hold them, and the hole in the middle is for the M5 threaded rod that crosses the seam.
+// hold them, and the hole in the middle is for a short piece of M5 threaded rod.
 //
 // NOT PRINTED, NOT TESTED. Sizes chosen here, not taken from a real part.
 part = "both"; // ["both", "assembly", "a", "b", "none"]
