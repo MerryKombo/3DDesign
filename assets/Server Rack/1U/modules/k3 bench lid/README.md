@@ -14,7 +14,8 @@ A lid for the [case with one K3 board](../k3%20bench%20case/README.md), made of 
 | --- | --- |
 | `left`, 169 x 230 mm, and `right`, 282 x 230 mm | 1 each |
 | M3 x 8 countersunk screws and nuts, between the two parts | 5 |
-| M3 x 16 countersunk screws and nuts, lid on the case | 7 |
+| M3 x 16 countersunk screws, lid on the case | 7 |
+| M3 heat-set insert, ruthex RX-M3x5.7 (sizes in [`insert dimensions.scad`](../../parts/insert%20dimensions.scad)), in the case | 7 |
 
 `left` is printed as it lies, `right` upside down. Neither needs supports. The bed has to be at least 283 x 231 mm, more than for the case.
 
@@ -25,7 +26,7 @@ Put the two parts together **on the table**, with the five M3 x 8 screws from ab
 ## How it holds
 
 - The lid lies between the walls of the case, behind the blocks of the threaded rod, and is as high as the front panel. It has 0.3 mm of play on each side.
-- It rests on seven small blocks at the walls. Their nuts slide in from the inside, and have to be glued in before the power supply and the boards are in the case.
+- It rests on seven small blocks at the walls. Its screws go into heat-set inserts, which have to be melted into the blocks before the power supply and the boards are in the case.
 - The cut between its parts is 57 mm beside the seam of the case, so the lid also ties the two halves of the case together.
 - There is no screw in the rear right corner, where the cover of the mains is, and none in the middle of the front edge. The lid bends there if you push on it. Nothing heavy belongs on it.
 

@@ -7,6 +7,8 @@ use <openscad-extra/torus.scad>
 include <NopSCADlib/utils/core/core.scad>
 use <NopSCADlib/utils/layout.scad>
 include <NopSCADlib/vitamins/inserts.scad>
+// ruthexM3x5_7
+include <../Server Rack/1U/parts/insert dimensions.scad>
 
 //
 // Threaded inserts
@@ -22,7 +24,6 @@ include <NopSCADlib/vitamins/inserts.scad>
 //
 F1BM2 = ["F1BM2", 4.0, 3.6, 3.2, 2, 3.0, 1.0, 3.4, 3.1];
 F1BM2p5 = ["F1BM2p5", 5.8, 4.6, 4.0, 2.5, 3.65, 1.6, 4.4, 3.9];
-ruthexM3x5_7 = ["RX-M3x5.7", 5.7, 4.6, 4.0, 3, 3.91, 1.6, 4.4, 3.9];
 F1BM4 = ["F1BM4", 8.2, 6.3, 5.6, 4, 5.15, 2.3, 6.0, 5.55];
 module inserts() {
 

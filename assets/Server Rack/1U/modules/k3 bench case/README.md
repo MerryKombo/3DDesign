@@ -61,7 +61,8 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 | M2.5 spacers, 25 mm, with screws, K3 on the DUTLink | 4 |
 | M4 x 16 screws and nuts, seam of the two halves | 6 |
 | M5 threaded rod, 438 mm, and 2 nuts (inside the walls: a rack leaves 5 mm per side) | 1 |
-| [Lid](../k3%20bench%20lid/README.md), printed in two parts, with 7 M3 x 16 and 5 M3 x 8 countersunk screws and nuts | 1 |
+| [Lid](../k3%20bench%20lid/README.md), printed in two parts, with 7 M3 x 16 countersunk screws, and 5 M3 x 8 with nuts | 1 |
+| M3 heat-set insert, ruthex RX-M3x5.7 (sizes in [`insert dimensions.scad`](../../parts/insert%20dimensions.scad)), for the lid | 7 |
 | Fuse T2.5A, 250 V, for the inlet (estimate, see above) | 1 |
 | Fuses with insulated holders, 3 A for the 5 V, 1 A for the spare 5 V pair, 4 A for the 12 V (estimates, see above) | 1 each |
 | Insulated lever connectors with a hole for a probe, see [First switch-on](#first-switch-on) | 6 |
@@ -73,7 +74,7 @@ The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch it
 
 Without mains, of course: the cord stays out until the check above is done.
 
-1. Before anything else is in the case, push the seven nuts for the lid into the blocks at the walls, from the inside, each with a drop of glue. Let the glue dry, and pull at every nut: one that falls out later can land in the power supply.
+1. Before anything else is in the case, melt the seven inserts for the lid into the blocks at the walls, from above, with a soldering iron. They must be level with the top of the block or a little lower, or the lid does not lie flat. Let them cool, put an M3 screw into each one and pull: an insert that comes out would let go of the lid.
 2. Lay the plate as it will lie in the case, and look at it from the front of the case: the hole of the earth bolt is at the rear right, and the terminals of the power supply will face the rear, away from you. **Left and right are always seen from there.** Draw two lines on the plate, where the inner walls of the cover come down: one 43 mm from the right edge, from the power supply to 45 mm before the rear edge, and one from there to the left edge, 45 mm from the rear edge. **No wire may lie across these lines.** The model prints both distances (`Lines on the metal plate`): use those if you changed a size. The mains wires stay on the right and behind them, the 5 V and 12 V wires on the other side.
 3. Fix the power supply and the earth bolt on the plate, then the plate in the right half, while the left half is still off. The blocks for the lid are in the way if you lower it straight: hold it 15 mm further to the left and 15 mm further to the front, lower it below the blocks to about 8 mm above the floor, move it to the rear, then to the right, and lay it down.
 4. Mount the inlet with the fuse of the parts list, not the one it came with. Lead its live and neutral wires to the right wall, through the P-clip, then forward to the terminals 1 and 2.
