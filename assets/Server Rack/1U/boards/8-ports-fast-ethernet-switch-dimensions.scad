@@ -1,5 +1,3 @@
-include <BOSL2/std.scad>
-
 eightPortsFastEthernetSwitchWidth = 44.81088;
 yDistanceBetweenHoles = 30.06881;
 eightPortsFastEthernetSwitchLength = 59.34054;
@@ -48,9 +46,8 @@ feetBeforeRotation = [[0, 0, 0],
         [distanceBetweenSmallHoles + distanceBetweenSmallHolesAndBigHoles, yDistanceBetweenHoles, 0]
     ];
 
-rotatedPoints = rot(a = [0, 0, 180], p = feetBeforeRotation, reverse = true);
-
-feet = move(v = translationVector, p = rotatedPoints);
+// Turned by half a turn
+feet = [for (p = feetBeforeRotation) translationVector - p];
 
 oldfeet = [/*[-10,0],*/[0, 0, 0],
         [eightPortsFastEthernetSwitchLength - eightPortsFastEthernetSwitchDistanceFromEdgeX * 2,

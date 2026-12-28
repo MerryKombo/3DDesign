@@ -1,3 +1,5 @@
+// legs.scad brings the modules of BOSL2 with it
+include <BOSL2/std.scad>
 include <fake top board dimensions.scad>
 include <../Server Rack/1U/boards/round tft display 1.scad>
 use <../Server Rack/1U/parts/feet.scad>
@@ -61,13 +63,13 @@ union() {
 
 module fake_top_board_feet() {
     feet_feet(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight,
-    fakeTopBoard_totalHeight) ;
+    fakeTopBoard_totalHeight, fakeTopBoard_footSize);
 }
 
 module fake_top_board_bracket() {
     union() {
         bracket_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight,
-        fakeTopBoard_totalHeight, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight);
+        fakeTopBoard_totalHeight, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight, fakeTopBoard_footSize);
         tanOppositeAngle = (fakeTopBoard_feet[1].x - fakeTopBoard_feet[0].x) / (fakeTopBoard_feet[3].y -
             fakeTopBoard_feet[1].y);
         echo("Tan is", tanOppositeAngle);
@@ -114,28 +116,16 @@ module fake_top_board_hotShoe_adapter_main() {
 
 module fake_top_board_hotShoe_adapter_vertical() {
     fake_top_board_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(fakeTopBoard_feet[0], fakeTopBoard_feet[3], fakeTopBoard_feet[2],
-    fakeTopBoard_feet[1]);
-
-    xMiddle = max(fakeTopBoard_feet[0][0], fakeTopBoard_feet[1][0], fakeTopBoard_feet[2][0], fakeTopBoard_feet[3][0]) /
-        2;
-    // How much of the board will go past the X holes?
-    xOverHang = abs(fakeTopBoard_size.x - (xMiddle * 2));
-
-    translate([1, 15, fakeTopBoard_hotShoeHeightClearance * 2]) fake_top_board_vertical_bracket();
+    // Half a millimetre into the shoe: one part
+    translate([0, 0, fakeTopBoard_hotShoeHeightClearance - 0.5])
+        standing_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight, fakeTopBoard_size, fakeTopBoard_footSize);
 }
 
 module fake_top_board_hotShoe_adapter_vertical_90_degrees() {
     fake_top_board_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(fakeTopBoard_feet[0], fakeTopBoard_feet[3], fakeTopBoard_feet[2],
-    fakeTopBoard_feet[1]);
-
-    xMiddle = max(fakeTopBoard_feet[0][0], fakeTopBoard_feet[1][0], fakeTopBoard_feet[2][0], fakeTopBoard_feet[3][0]) /
-        2;
-    // How much of the board will go past the X holes?
-    xOverHang = abs(fakeTopBoard_size.x - (xMiddle * 2));
-
-    translate([- 15, 2, fakeTopBoard_hotShoeHeightClearance * 2]) rotate([0, 0, 90])fake_top_board_vertical_bracket();
+    // Half a millimetre into the shoe: one part
+    translate([0, 0, fakeTopBoard_hotShoeHeightClearance - 0.5]) rotate([0, 0, 90])
+        standing_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize, fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight, fakeTopBoard_size, fakeTopBoard_footSize);
 }
 
 module fake_top_board_vertical_bracket() {
@@ -146,7 +136,7 @@ module fake_top_board_vertical_bracket() {
     translate([0, 0, fakeTopBoard_hotShoeHeightClearance - fakeTopBoard_baseHeight]) translate(- middlePoint)
         vertical_bracket(fakeTopBoard_feet, fakeTopBoard_holeSize,
         fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_linkThickness,
-        fakeTopBoard_linkHeight, true);
+        fakeTopBoard_linkHeight, true, fakeTopBoard_size, fakeTopBoard_footSize);
 }
 
 module fake_top_board_hotShoe_adapter_base() {
@@ -158,6 +148,7 @@ module fake_top_board_screw_on_plank() {
     union() {
         fake_top_board_bracket();
         earsForScrewingIntoAPlank(fakeTopBoard_feet, fakeTopBoard_linkThickness, fakeTopBoard_linkHeight,
-        fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight);
+        fakeTopBoard_baseSize, fakeTopBoard_baseHeight, fakeTopBoard_totalHeight, fakeTopBoard_holeSize,
+        fakeTopBoard_lengthFromBoardHarnessToEars, fakeTopBoard_earsHoleDiameter, fakeTopBoard_footSize);
     }
 }

@@ -49,7 +49,7 @@ module 128x64_bracket() {
         /*translate([- insertRadius(realHoleSize = screenHoleSize) / 2, - topHeight / 2, insertBlockHeight])
             assembly();*/
         difference() {
-            bracket_bracket(newFeet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
+            bracket_bracket(newFeet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
             translate([differenceBetweenScreenHolesAndSBCHoles, armLength, 0]) cylinder(r = insertRadius, h =
                 insertBlockHeight + .1, $fn = 100);
             translate([differenceBetweenScreenHolesAndSBCHoles + distanceBetweenScreenHoles, armLength, 0])
