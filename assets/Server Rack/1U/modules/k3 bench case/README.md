@@ -80,7 +80,7 @@ Without mains, of course: the cord stays out until the check above is done.
 8. Slide the three nuts into the cover and lower it. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. Do not force it, and do not file it. Fix its three screws.
 9. Tighten the two cable ties around the wires.
 10. Bolt the two halves together, mount the boards and connect them.
-11. Lay the lid in and screw it on. The nuts must not turn or come loose.
+11. Join the two parts of the lid on the table, not over the boards: the five nuts go in from below, each with a drop of glue. When the glue is dry, lay the lid into the case in one piece and screw it on.
 
 ## To measure before printing
 

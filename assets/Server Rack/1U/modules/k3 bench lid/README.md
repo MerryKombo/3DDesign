@@ -18,6 +18,10 @@ A lid for the [case with one K3 board](../k3%20bench%20case/README.md), made of 
 
 `left` is printed as it lies, `right` upside down. Neither needs supports.
 
+## Assembly
+
+Put the two parts together **on the table**, with the five M3 x 8 screws from above and their nuts from below. Nothing holds these nuts in their pockets, so secure each one with a drop of glue: one that falls out later lands on the boards. Then lay the lid into the case in one piece.
+
 ## How it holds
 
 - The lid lies between the walls of the case, behind the blocks of the threaded rod, and is as high as the front panel. It has 0.3 mm of play on each side.
