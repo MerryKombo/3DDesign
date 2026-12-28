@@ -207,16 +207,13 @@ module powerSupplyMockup() {
     for (i = [0:6]) color(i < 2 ? "#D93025" : i == 2 ? "#3DA35D" : "#222222") translate([1, psu.y - 17.5 - i * 9.5 - 4, terminalsTop - 6]) cube([14, 8, 6]);
 }
 
-// Only its shape, without the openings for the wires: the one of the case for one board shows the details that it needs.
+// Only its shape, over the mains side. The case has the real one, with its screws. The 5 V and 12 V side stays open.
 // Closed by the metal sheet below, by the rear wall, and by the power supply on the right
 module cover() color("#D9822B", 0.6) difference() {
-    union() {
-        difference() {
-            translate(coverAt) cube([coverEnd - coverAt.x, depth - wall - coverAt.y, coverHeight]);
-            translate(coverAt + [coverWall, coverWall, - 1]) cube([coverEnd - coverAt.x - 2 * coverWall, depth, coverHeight - coverWall + 1]);
-        }
-        // Between the mains and the 5 V and 12 V, also between the terminals 3 and 4
-        translate([coverAt.x, mainsFrom - coverWall / 2, coverAt.z]) cube([coverEnd - coverAt.x, coverWall, coverHeight]);
+    // Its front goes between the terminals 3 and 4
+    translate([coverAt.x, mainsFrom - coverWall / 2, coverAt.z]) difference() {
+        cube([coverEnd - coverAt.x, depth - wall - mainsFrom + coverWall / 2, coverHeight]);
+        translate([coverWall, coverWall, - 1]) cube([coverEnd - coverAt.x - 2 * coverWall, depth, coverHeight - coverWall + 1]);
     }
     // The power supply: low at the terminals, full height from its lid on
     translate(psuAt - [psuGap, psuGap, 1]) cube([psu.x + 2 * psuGap, psu.y + 2 * psuGap, terminalsTop + psuGap + 1]);
