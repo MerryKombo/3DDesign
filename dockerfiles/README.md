@@ -24,7 +24,7 @@ docker run --rm --init --entrypoint xvfb-run -v "$(pwd)":/workspace gounthar/ope
 - **Headless rendering**: Includes Xvfb for PNG generation without display
 - **Comprehensive libraries**: Pre-installed with popular OpenSCAD libraries
 - **CI/CD optimized**: Designed for GitHub Actions workflows
-- **Branch-based tags**: Each branch gets its own image tag
+- **Branch-based tags**: A branch that changes the Dockerfile gets its own image tag
 
 ## Included Libraries
 
@@ -37,11 +37,11 @@ docker run --rm --init --entrypoint xvfb-run -v "$(pwd)":/workspace gounthar/ope
 
 ## Available Tags
 
-Images are automatically built for each branch:
+Images are built for `master`, and for branches that change the Dockerfile:
 
 - `gounthar/openscad:master` - Latest stable version from master branch
 - `gounthar/openscad:fosdem-2025` - FOSDEM 2025 event-specific builds
-- `gounthar/openscad:<branch-name>` - Any active development branch
+- `gounthar/openscad:<branch-name>` - A branch that changes the Dockerfile (no `/` in its name)
 
 ## Usage Examples
 
@@ -100,9 +100,9 @@ jobs:
 - **Base Image**: Debian Bookworm Slim
 - **Platforms**: linux/amd64, linux/arm64
 - **Build Frequency**:
-  - On every push to any branch
+  - On a push that changes `dockerfiles/Dockerfile`
   - Scheduled daily at 4:30 and 16:30 UTC
-  - On pull requests
+  - On pull requests that change it, without publishing
 - **Source Repository**: [MerryKombo/3DDesign](https://github.com/MerryKombo/3DDesign)
 - **Dockerfile Location**: `dockerfiles/Dockerfile`
 
