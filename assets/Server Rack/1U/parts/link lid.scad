@@ -17,13 +17,14 @@
 //   cutsX, cutsY places of the cuts, from low to high
 //   screws       holes for countersunk M3 screws to the case
 //   keepFree     [[name, from, to], ...] rectangles where no such screw may be: seams or parts of the case below the lid
-//   thickness, linkWidth, borderWidth, rounding, lap, lapPlay, padDiameter, screwHole, headDiameter, nutWidth, nutDepth, plate
+//   thickness, linkWidth, borderWidth, rounding, lap, lapPlay, padDiameter, screwPad, screwHole, headDiameter, nutWidth, nutDepth, plate
 defaults = [
     ["rings", []], ["links", []], ["cutsX", []], ["cutsY", []], ["screws", []], ["keepFree", []],
     ["thickness", 8], ["linkWidth", 8], ["borderWidth", 13], ["rounding", 12],
     ["lap", 9],          // on each side of a cut
     ["lapPlay", 0.2],    // between the ends of two parts
     ["padDiameter", 17], // around the screw of a joint
+    ["screwPad", 0],     // around a screw to the case that is not in the border or in a link
     // Countersunk screws, M3 x 8 in the joints of a lid of 8 mm. Heads and nuts are sunk: nothing sticks out of the lid
     ["screwHole", 3.4], ["headDiameter", 6.6], ["nutWidth", 5.7], ["nutDepth", 2.6],
     ["plate", 290]];     // largest side of a part
@@ -64,7 +65,8 @@ function side(lid, axis, i, more) = let (c = cutLists(lid)[axis], size = linkLid
     [i == 0 ? 0 : c[i - 1] - more, i == len(c) ? size[axis] : c[i] + more];
 function linkLidPartSize(lid, i, j) = let (lap = linkLidValue(lid, "lap"), x = side(lid, 0, i, lap), y = side(lid, 1, j, lap)) [x[1] - x[0], y[1] - y[0]];
 
-// Stops with an error if the lid cannot be built
+// Stops with an error if the lid cannot be built. It does not see whether the links of a part hang together: a part whose
+// links only touch the other parts falls into pieces. Look at every part before you print it
 module linkLidCheck(lid) {
     for (e = lid) assert(len(find([for (n = names) [n, 1]], e[0])) > 0, str("The lid has no value with this name: ", e[0]));
     for (n = ["size", "nodes", "border"]) assert(len(find(lid, n)) == 1, str("The lid needs this value once: ", n));
@@ -95,7 +97,7 @@ module linkLidCheck(lid) {
         // At least 5 mm of each part keep the full thickness
         assert(c - (i == 0 ? 0 : cuts[axis][i - 1] + lap + lapPlay) >= lap + lapPlay + 5 && c <= size[axis] - lap - lapPlay - 5, str("A cut is too close to an edge or to another cut: ", c));
         for (r = rings) assert(abs(r[0][axis] - c) > r[1] / 2 + linkLidValue(lid, "linkWidth") + lap, str("A ring is cut: ", r[0]));
-        for (s = caseScrews) assert(abs(s[axis] - c) > lap + 4, str("A screw to the case is in a joint: ", s));
+        for (s = caseScrews) assert(abs(s[axis] - c) > lap + max(4, linkLidValue(lid, "screwPad") / 2), str("A screw to the case is in a joint: ", s));
         for (j = joints) assert(abs(j[axis] - c) < 0.001 || abs(j[axis] - c) > lap + pad / 2, str("A joint is on two cuts: ", j));
     }
     // Where two cuts cross, the laps of four parts lie above each other: nothing of the lid may be there
@@ -103,6 +105,7 @@ module linkLidCheck(lid) {
         assert(min(x, y, size.x - x, size.y - y) >= borderWidth + lap, str("Two cuts cross in the border: ", [x, y]));
         for (s = linkLidSegments(lid)) assert(distance([x, y], s) >= lap * sqrt(2) + linkWidth / 2, str("A link is too close to the place where two cuts cross: ", s));
     }
+    for (r = rings) assert(len(r[2]) >= 2, str("A ring needs two links or more: ", r[0]));
     for (r = rings) assert(min(r[0].x, r[0].y, size.x - r[0].x, size.y - r[0].y) >= r[1] / 2 + linkWidth, str("A ring reaches over the edge of the lid: ", r[0]));
     for (i = [0:1:len(rings) - 1], j = [i + 1:1:len(rings) - 1])
         assert(norm(rings[i][0] - rings[j][0]) >= (rings[i][1] + rings[j][1]) / 2 + linkWidth, str("Two rings are too close: ", rings[i][0], rings[j][0]));
@@ -111,11 +114,20 @@ module linkLidCheck(lid) {
         assert(min(s.x, s.y, size.x - s.x, size.y - s.y) >= head / 2 + 1.5, str("A screw to the case is too close to the edge: ", s));
         for (k = linkLidValue(lid, "keepFree")) assert(s.x <= k[1].x || s.x >= k[2].x || s.y <= k[1].y || s.y >= k[2].y,
             str("A screw to the case is ", k[0], ": ", s));
+        // In the border, in the middle of a link, or on a pad that overlaps a link by 1.5 mm or more
+        assert(min(s.x, s.y, size.x - s.x, size.y - s.y) + head / 2 <= borderWidth
+            || min([for (l = linkLidSegments(lid)) distance(s, l)]) <= max((linkWidth - head) / 2, (linkWidth + linkLidValue(lid, "screwPad")) / 2 - 1.5),
+            str("Nothing of the lid holds this screw to the case, see screwPad: ", s));
         for (r = rings) assert(norm(s - r[0]) >= r[1] / 2 + head / 2 + 1.5, str("A screw to the case is in a ring: ", s));
     }
-    // A link that ends on a cut would not be joined to the other part
+    // A link that ends in the lap of a cut would leave a loose piece on the other part
     for (s = linkLidSegments(lid), p = s, axis = [0, 1], c = cuts[axis])
-        assert(abs(p[axis] - c) > 0.01, str("A link ends on a cut: ", p));
+        assert(abs(p[axis] - c) >= lap + linkWidth / 2, str("A link ends too close to a cut: ", p));
+    for (j = joints) assert(min(j.x, j.y, size.x - j.x, size.y - j.y) >= head / 2 + 1.5, str("A joint is too close to the edge: ", j));
+    for (axis = [0, 1], c = cuts[axis]) {
+        across = [for (j = joints) if (abs(j[axis] - c) < 0.001) j[1 - axis]];
+        assert(min(across) < borderWidth && max(across) > size[1 - axis] - borderWidth, str("The border has no joint at the cut ", c, ": one of its pairs of nodes is missing"));
+    }
     parts = linkLidParts(lid);
     for (axis = [0, 1], c = cuts[axis], k = [0:1:parts[1 - axis] - 1]) {
         along = side(lid, 1 - axis, k, 0);
@@ -185,9 +197,12 @@ module outline(lid) {
                 }
                 for (s = linkLidSegments(lid)) hull() for (p = s) translate(p) circle(d = linkWidth, $fn = 24);
                 for (p = linkLidJoints(lid)) translate(p) circle(d = linkLidValue(lid, "padDiameter"), $fn = 48);
+                if (linkLidValue(lid, "screwPad") > 0) for (p = linkLidValue(lid, "screws")) translate(p) circle(d = linkLidValue(lid, "screwPad"), $fn = 48);
                 for (r = rings) translate(r[0]) circle(d = r[1] + 2 * linkWidth, $fn = 90);
             }
             for (r = rings) translate(r[0]) circle(d = r[1], $fn = 90);
+            // Where two cuts cross, the laps of four parts would collide
+            for (x = linkLidValue(lid, "cutsX"), y = linkLidValue(lid, "cutsY")) translate([x, y]) square(2 * (linkLidValue(lid, "lap") + linkLidValue(lid, "lapPlay")), center = true);
         }
     }
 }
