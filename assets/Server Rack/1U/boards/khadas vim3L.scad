@@ -1,6 +1,7 @@
 include <khadas vim3L dimensions.scad>
 use <../parts/feet.scad>
 use <../parts/generic bracket.scad>
+// To draw the rod_module() of this file, include <BOSL2/std.scad> as well
 use <../parts/rod mount.scad>
 use <../parts/generic drilling templates.scad>
 use <../parts/dimensions verifier.scad>

@@ -10,11 +10,25 @@ translate(- exampleSize) vertical_bracket(exampleFeet, 3, 9, 3, 7, 3, 2, true, e
 
 module vertical_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, center, size, footSize = 5) {
     assert(is_list(size), "vertical_bracket needs the size of the board");
-    rotate(a = [- 90, - 90, 0]) union() {
-        bracket_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
-        bracket_link(feet, linkThickness, linkHeight, holeSize);
-        link_everyone(feet, linkThickness, linkHeight, holeSize);
-        bracket_middle_reinforcement(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, center, size, footSize);
+    // Not in the centre: at the height where the diagonals cross
+    y = center ? 0 : IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]).y - bracketTop(feet, baseSize, size).y;
+    top = bracketTop(feet, baseSize, size) + [0, y, 0];
+    bottom = bracketBottom(feet, baseSize, size) + [0, y, 0];
+    rotate(a = [- 90, - 90, 0]) difference() {
+        union() {
+            bracket_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
+            bracket_link(feet, linkThickness, linkHeight, holeSize);
+            link_everyone(feet, linkThickness, linkHeight, holeSize);
+            // No link from top to bottom: it would lie on the axis of these two feet
+            link_everyone([top, feet[1], feet[3]], linkThickness, linkHeight, holeSize);
+            link_everyone([bottom, feet[0], feet[2]], linkThickness, linkHeight, holeSize);
+            topAndBottom_reinforcement(top, bottom, holeSize, baseSize, baseHeight, totalHeight, footSize);
+        }
+        // Their holes lie in the plane of the links, which would block them
+        translate([top.x + footOffset, top.y, totalHeight - baseHeight]) rotate([0, - 90, 0])
+            translate([0, 0, - 0.5]) cylinder(d = holeSize, h = totalHeight + 1, $fn = 100);
+        translate([bottom.x - footOffset, bottom.y, totalHeight - baseHeight]) rotate([0, 90, 0])
+            translate([0, 0, - 0.5]) cylinder(d = holeSize, h = totalHeight + 1, $fn = 100);
     }
 }
 
@@ -27,25 +41,14 @@ module standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkT
 
 // How far the board goes past the holes, on both sides
 function overHang(feet, size) = max(0, (size.x - getMaxPoint(feet).x + getMinPoint(feet).x) / 2);
-// Places of the lowest and the highest foot. The lowest one is further out, so that the board does not touch what is below
+// Places of the lowest and the highest foot. Both are further out than the board by the width of a foot: they are higher
+// than the plane the board lies on
 function bracketBottom(feet, baseSize, size) =
     [getMinPoint(feet).x - overHang(feet, size) - baseSize, (getMinPoint(feet).y + getMaxPoint(feet).y) / 2, 0];
-function bracketTop(feet, size) = [getMaxPoint(feet).x + overHang(feet, size), bracketBottom(feet, 0, size).y, 0];
+function bracketTop(feet, baseSize, size) =
+    [getMaxPoint(feet).x + overHang(feet, size) + baseSize, (getMinPoint(feet).y + getMaxPoint(feet).y) / 2, 0];
 // These two feet go out by this much more
 footOffset = 2;
-
-module bracket_middle_reinforcement(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, center, size, footSize = 5) {
-    // Not in the centre: at the height where the diagonals cross
-    crossing = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    bottom = bracketBottom(feet, baseSize, size);
-    top = bracketTop(feet, size);
-    topPoint = center ? top : [top.x, crossing.y, 0];
-    bottomPoint = center ? bottom : [bottom.x, crossing.y, 0];
-    // No link from top to bottom: it would lie on the axis of these two feet and fill their holes
-    link_everyone([topPoint, feet[1], feet[3]], linkThickness, linkHeight, holeSize);
-    link_everyone([bottomPoint, feet[0], feet[2]], linkThickness, linkHeight, holeSize);
-    topAndBottom_reinforcement(topPoint, bottomPoint, holeSize, baseSize, baseHeight, totalHeight, footSize);
-}
 
 module topAndBottom_reinforcement(topPoint, bottomPoint, holeSize, baseSize, baseHeight, totalHeight, footSize = 5) {
     translate([footOffset, 0, 0]) translate([topPoint[0], topPoint[1], totalHeight - baseHeight]) rotate([0, 180, 0]) rotate([90,
@@ -159,8 +162,8 @@ module earsForScrewingIntoAPlank(points, thickness, height, baseSize, baseHeight
     minYPoint = minInVector(points, minX = false, minY = true);
     maxXPoint = maxInVector(points, maxX = true, maxY = false);
     minXPoint = minInVector(points, minX = true, minY = false);
-    leftScrewPoint = [minXPoint - lengthToEars, (maxYPoint - minYPoint) / 2, 0];
-    rightScrewPoint = [maxXPoint + lengthToEars, (maxYPoint - minYPoint) / 2, 0];
+    leftScrewPoint = [minXPoint - lengthToEars, (maxYPoint + minYPoint) / 2, 0];
+    rightScrewPoint = [maxXPoint + lengthToEars, (maxYPoint + minYPoint) / 2, 0];
     pointsWithEars = concat(points, [leftScrewPoint], [rightScrewPoint]);
     echo("Points with ears ", pointsWithEars);
     difference() {
