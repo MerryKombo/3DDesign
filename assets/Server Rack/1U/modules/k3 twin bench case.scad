@@ -61,8 +61,10 @@ psuScrews = [for (x = [62, 182], y = [9, 89]) [psuAt.x + x, psuAt.y + y]];
 // The hole is a guess, take it from the data sheet of the stud
 earthStudHole = 4;
 earthBolt = [inletAt.x + 29, depth - 28];
-// Nylon P-clip that holds the mains wires, so that a loose one stays below the cover
-clipScrew = [200, mainsFrom + 12];
+// Nylon P-clip that holds the mains wires, so that a loose one stays below the cover. On a pressed M3 stud, for the same
+// reason as the earth: its nut must not come free beside live terminals. The hole is a guess too
+clipStudHole = 3;
+clipStud = [200, mainsFrom + 12];
 // Behind the power supply, the floor goes on: without these screws the sheet would hang free there
 stripFrom = [coverEnd + 1, psuAt.y + psu.y + 1];
 stripScrews = [for (x = [268, 352, 428]) [x, depth - 7.7]];
@@ -117,7 +119,7 @@ for (s = sheetScrews) {
     assert(s.x > wall + sideFlange + 4 && s.x < bodyWidth - wall - sideFlange - 4 || abs(s.y - caseSeams[2]) > rib + 4, str("A screw of the sheet is in a flange: ", s));
 }
 assert(earthBolt.y - 7 > mainsFrom + coverWall && earthBolt.y + 7 < depth - wall, "The earth bolt is not in the room of the mains");
-assert(clipScrew.y - 6 > mainsFrom + coverWall / 2 && norm(clipScrew - earthBolt) > 14, "No room for the clip of the mains wires");
+assert(clipStud.y - 6 > mainsFrom + coverWall / 2 && norm(clipStud - earthBolt) > 14, "No room for the clip of the mains wires");
 echo("Lines on the sheet, front wall of the cover from the rear edge, left wall from the left edge", [depth - 1 - mainsFrom - coverWall / 2, depth - 1 - mainsFrom + coverWall / 2], [coverAt.x - 1, coverAt.x - 1 + coverWall]);
 assert(earthBolt.x - 7 > inletAt.x + inletCutout.x / 2 && earthBolt.x + 7 < psuAt.x, "The earth bolt touches the inlet or the power supply");
 for (f = coverFeet) assert(f.x - coverFoot.x / 2 > coverAt.x && f.x + coverFoot.x / 2 < psuAt.x - coverGap, "A foot of the cover touches the power supply or the seam");
@@ -310,7 +312,8 @@ module mainsCover() difference() {
 module metalSheet() translate([0, 0, 0]) linear_extrude(sheetThickness) sheetDrawing();
 module sheetDrawing() difference() {
     translate([1, 1]) square([bodyWidth - 2, depth - 2]);
-    for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews, coverFeet, [clipScrew])) translate(p) circle(d = m3, $fn = 30);
+    for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews, coverFeet)) translate(p) circle(d = m3, $fn = 30);
     for (p = concat(piScrews, sensorScrews)) translate(p) circle(d = m25, $fn = 30);
     translate(earthBolt) circle(d = earthStudHole, $fn = 30);
+    translate(clipStud) circle(d = clipStudHole, $fn = 30);
 }

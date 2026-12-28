@@ -39,7 +39,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 3. Screw the sheet on from below.
 4. Then the boards, the power supply and the inlet. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
 5. Draw two lines on the sheet, where the walls of the mains cover come down: the front one 53 to 55 mm from the rear edge of the sheet, the left one 159 to 161 mm from its left edge, seen from the front. The model prints both (`Lines on the sheet`): use those if you changed a size. **No wire may lie across these lines.**
-6. Connect the mains and earth wires. Lead the live and neutral wires through a nylon P-clip, on the M3 screw between the inlet and the terminals, and tie them together just before the terminals.
+6. Connect the mains and earth wires. Lead the live and neutral wires through a nylon P-clip, on the M3 stud between the inlet and the terminals, and tie them together just before the terminals.
 7. Have the earth measured now, while everything can be reached.
 8. Lower the mains cover. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. **Do not force it, and do not file it.** Then fix its three screws.
 9. Connect the 5 V and 12 V wires last.
@@ -53,6 +53,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 - **Nylon screws** for the rear wall and for the inlet: they can be touched from outside, end in the room of the live terminals, and nothing earths them.
 - **Gaps.** In the model, the widest way in is about 2.3 mm once the power supply is measured, at the terminals, and 3.3 mm before. The height of the terminal block is a guess: compare it with the real one, the cover has to end just above it.
 - **Earth.** One wire from the inlet and one from terminal 3 of the power supply, with ring terminals on the stud of the sheet, a toothed washer and a nut.
+- **The clip of the mains wires** sits on a second pressed stud, M3, flush below, with a nut and a toothed washer. A normal screw could be undone from below, and its nut would fall between the live terminals. The model has both stud holes as a guess: take them from the data sheet of the studs.
 - **Wires, fuse and filament:** see [the case for one board](../k3%20bench%20case/README.md#mains-voltage), but with the T3.15A fuse of [the study](../k3%20twin%20bench%20study/README.md#is-the-rd-125a-strong-enough). PLA gets soft near a warm power supply.
 - **Somebody who knows mains wiring must check it before the first use:** earth resistance from the inlet to the sheet and to the power supply, then insulation.
 
