@@ -63,23 +63,27 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 
 ## First switch-on
 
-Only after the check of the mains wiring, and with the mains cover closed. Measure at the ends of the 5 V and 12 V wires, never inside the cover. Pull the mains cord before you connect or disconnect anything.
+Only after the check of the mains wiring, and with the mains cover closed. Pull the mains cord before you connect or disconnect anything.
 
-**No bare wire end may lie loose in the case.** Before the cord goes in, put every free 5 V and 12 V end into its own terminal block, and fix the blocks away from the boards and the metal. A 12 V end that touches a board can destroy it.
+**Why in steps.** The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A. Only then does it promise 4.75 to 5.25 V and 11.2 to 12.8 V. The Raspberry Pi alone may take less, and nobody has measured it here. The 12 V can then be outside, although the supply is good.
 
-The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A, to keep both voltages within their limits. The Raspberry Pi alone may take less, and nobody has measured it here. So measure in this order:
+**Where to measure.** Cut each 5 V, 12 V and return wire outside the mains cover, behind its fuse if it has one, and join it with an insulated lever connector that has a hole for a probe, six in all. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
 
-1. With nothing connected: 5 V and 12 V.
-2. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side.
-3. With both K3 boards, idle and then at full load: 12 V, and 5 V.
+1. With the wires to the boards out of the connectors: 5 V and 12 V, roughly right and with the right polarity. The limits above do not count yet.
+2. Is the 5 V within its limits? If not, do not connect the Raspberry Pi: go to the fixed load below.
+3. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. The current sensors can read it, or an ammeter in the 5 V wire.
+4. Is the 12 V within its limits now? If not, do not connect a K3.
+5. With the first K3, idle and then at full load: 12 V and 5 V. **The second one stays off.**
+6. With both, idle and then at full load: 12 V and 5 V.
 
-The datasheet allows 4.75 to 5.25 V and 11.2 to 12.8 V. **If a voltage is outside, do not connect the next board, and pull the cord.** A fixed load on the 5 V output can help. One that brings it to 1.2 A turns up to 6 W into heat, so it must not touch the plastic. Two separate supplies would need another case.
+**If a voltage is outside its limits, pull the cord and connect nothing more.** A fixed load on the 5 V output can help. One that brings it to the recommended load turns up to 6 W into heat, so it must not touch the plastic. Two separate supplies would need another case. Then start again at step 1.
 
 ## Check on the real parts before printing
 
 - The holes of the DUTLink, of the Raspberry Pi, of the current sensors (from [the board file](https://github.com/adafruit/Adafruit-INA260-PCB)) and of the power supply (four M3 threads).
 - **On which side of the power supply L and N are.** The model has them beside the rear wall, from a photo. On the other side, they would be outside the mains cover, and no other size corrects this: do not print the case then. The model exports no part before you confirm the side with `mainsAtRear = true`.
 - For the mains cover: length, width and height of the power supply (`psu`), the edge of its metal lid (`lidEdge`, 16 mm from the terminal end), the top and the length of its terminal block (`terminalsTop`, 22 mm, a guess, and `terminalsLength`, 18 mm) and the middle of the gap between the terminals 3 and 4 (`terminalsGap`, 41.3 mm from the side of terminal 1). The front wall of the cover goes down in this gap. Correct them in the [study model](../k3%20twin%20bench%20study.scad).
-- For the lid: the K3 with its fan. Its mounting holes, 86 x 58 mm apart, with the flat `bananapi_bpi_sm10_dimensions_verifier()` plate, the hole of the DUTLink where its first spacer stands (`dutlinkK3Hole`, in the study model), and the middle of the fan, 48.4 mm from the edge beside the DC jack and 58.7 mm from the edge with the ports (`fanOnK3`, in the [lid model](../k3%20twin%20bench%20lid.scad)). The rings of the lid follow these three.
+- The mounting holes of the K3, 86 x 58 mm apart, with the flat `bananapi_bpi_sm10_dimensions_verifier()` plate.
+- For the lid, whose rings follow these three: the hole of the DUTLink where its first spacer stands (`dutlinkK3Hole`, in the study model), the first mounting hole of the K3, 4 mm from the edge beside the DC jack and 17 mm from the edge with the ports (`holesOffset`, in the [board file](../../boards/bananapi%20bpi-sm10%20dimensions.scad)), and the middle of its fan, 48.4 mm from the edge beside the DC jack and 58.7 mm from the edge with the ports (`fanOnK3`, in the [lid model](../k3%20twin%20bench%20lid.scad)).
 - The opening for the inlet, now upright, and its two screws.
 - The room for the plugs at the front, between the bars.
