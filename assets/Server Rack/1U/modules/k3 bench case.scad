@@ -138,11 +138,14 @@ lidFrom = [wall + lidGap, 16.4];
 lidScrewAt = 8.3; // from the inside of a wall
 bossWidth = 11;
 bossDepth = 12.5;
+// The rear right block stands beside the cover of the mains and follows it: the size of the supply is not measured yet
+blockToCover = 1;
+rearBlock = bodyWidth - coverAt.x - cover.x - blockToCover - bossWidth / 2;
 // Where the wall is closed below the lid. [x, y, direction from the wall]. None at the rear right, the cover is there
 lidScrews = concat(
     [for (y = [26, 130, 236]) [wall + lidScrewAt, y, - 90]],
     [for (y = [26, 116]) [bodyWidth - wall - lidScrewAt, y, 90]],
-    [for (x = [112, 323.7]) [x, depth - wall - lidScrewAt, 180]]);
+    [for (x = [112, rearBlock]) [x, depth - wall - lidScrewAt, 180]]);
 
 assert(halfWidth + earWidth <= printerMaxSize && depth + panelThickness <= printerMaxSize, "A half does not fit on the printer");
 assert(coverTop + 2 < caseHeight, "The cover is too high");
@@ -150,6 +153,7 @@ assert(inletAt.z + iec_width(inlet) / 2 < coverTop - coverWall, "The cover does 
 assert(partitionRear + coverWall + 8 < depth - iec_spade_depth(inlet) - 5, "The partition is too close to the inlet");
 assert(coverAt.x + cover.x < bodyWidth - dutlinkAt.x - dutlink.x - 2, "The cover touches the DUTLink");
 assert(coverTop + 3 < lidBottom, "The cover touches the lid");
+assert(lidScrews[4].y + bossWidth / 2 + blockToCover <= coverAt.y, "A block for the lid is in the way of the cover");
 assert(piAt.x >= wall + piPlugs, "No room for the plugs of the Raspberry Pi");
 assert(measured || part == "assembly" || part == "inside" || part == "none", "DO NOT PRINT OR CUT ANY PART YET: measure the real parts first, see measured");
 if (!measured) echo("Not measured: only pictures, no parts to print or cut");
@@ -283,7 +287,8 @@ module rearOpenings() {
         cube([iec_body_h(inlet) + 0.4, 20, iec_body_w(inlet) + 0.4]);
     for (side = [- 1, 1]) translate([inletAt.x, depth + 1, inletAt.z + side * iec_pitch(inlet) / 2]) rotate([90, 0, 0])
         cylinder(d = m3, h = wall + 2, $fn = 30);
-    for (x = [[122, halfWidth - 10], [halfWidth + 10, 322], [334, 428]])
+    // The first one ends beside the block for the lid
+    for (x = [[bodyWidth - rearBlock + bossWidth / 2, halfWidth - 10], [halfWidth + 10, 322], [334, 428]])
         translate([x[0], depth - 10, 10]) cube([x[1] - x[0], 20, 62]);
 }
 
