@@ -27,7 +27,7 @@ DUTLink is large (170 x 170 mm, a Mini-ITX board), but it has the 86 x 58 mm hol
 | BPI-SM10 kit | 1 | 1 | 1 |
 | DUTLink board | 1 | 1 | 1 |
 | Raspberry Pi 3B+ | 1 | 1 | 1 |
-| IEC C14 inlet with fuse and switch, 27 x 47 mm cut-out | 1 | 1 | 1 |
+| IEC C14 inlet with a fuse | without a switch, 27 x 31 mm cut-out | with a switch, 27 x 47 mm cut-out | with a switch, 27 x 47 mm cut-out |
 | Power supply with 5 V and 12 V | Mean Well RD-65A | Mean Well RD-65A | open frame, 5 V and 12 V |
 | M2.5 spacers, 25 mm, for the K3 | none | 4 | 4 |
 | M2.5 spacers, 5 mm | 8 (K3 and Raspberry Pi) | 4 | 4 |

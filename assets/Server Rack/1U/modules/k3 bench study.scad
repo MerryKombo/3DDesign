@@ -7,7 +7,7 @@
 // - DUTLink: outline and holes read in dutlink.kicad_pcb (github.com/jumpstarter-dev/dutlink-board). It is a
 //   Mini-ITX board that has the 86 x 58 mm holes of the K3 carrier, so the K3 can stand on it.
 //   The heights of its parts are not in that file: dutlinkPartsHeight is a guess
-// - Raspberry Pi 3 and mains inlet with fuse and switch: NopSCADlib
+// - Raspberry Pi 3 and mains inlets with a fuse, and a switch in 2U: NopSCADlib
 // - Power supply: Mean Well RD-65A datasheet (129 x 98 x 38 mm, 5 V 6 A and 12 V 3 A). The one of the shelf is a
 //   guess of a common open frame size
 include <NopSCADlib/core.scad>
@@ -42,7 +42,11 @@ stackSpacer = 25;
 pi = [85, 56, 17.5];
 psu = shelf ? [115, 215, 50] : [98, 129, 38];
 terminalCover = 25;
-inlet = IEC_320_C14_switched_fused_inlet;
+// The inlet with a switch stands on its side, with one screw above and one below: too high for 1U
+inlet = stacked ? IEC_320_C14_switched_fused_inlet : IEC_fused_inlet;
+// Width and height on the panel, with the screw lugs
+inletSize = stacked ? [iec_flange_h(inlet), iec_width(inlet)] : [iec_width(inlet), iec_flange_h(inlet)];
+inletCutout = stacked ? [iec_body_h(inlet), iec_body_w(inlet)] : [iec_body_w(inlet), iec_body_h(inlet)];
 inletDepth = iec_spade_depth(inlet) + 5;
 
 // Corners of the parts
@@ -59,8 +63,8 @@ inletAt = [psuAt.x + psu.x / 2, depth, floorThickness + (panelHeight - floorThic
 parts = [
     ["power supply", psuAt, psu],
     ["terminal cover", [psuAt.x, psuAt.y + psu.y, psuAt.z], [psu.x, terminalCover, psu.z]],
-    ["mains inlet", [inletAt.x - iec_flange_h(inlet) / 2, depth - inletDepth, inletAt.z - iec_flange_w(inlet) / 2],
-        [iec_flange_h(inlet), inletDepth, iec_flange_w(inlet)]],
+    ["mains inlet", [inletAt.x - inletSize.x / 2, depth - inletDepth, inletAt.z - inletSize.y / 2],
+        [inletSize.x, inletDepth, inletSize.y]],
     ["DUTLink", dutlinkAt, [dutlink.x, dutlink.y, dutlink.z + dutlinkPartsHeight]],
     ["DUTLink front cables", [dutlinkAt.x, dutlinkAt.y - 30, dutlinkAt.z], [dutlink.x, 30, 14]],
     ["DUTLink rear cables", [dutlinkAt.x, dutlinkAt.y + dutlink.y, dutlinkAt.z], [dutlink.x, 35, 14]],
@@ -88,7 +92,7 @@ module bench() {
     enclosure();
     // The rack posts in front of the parts are the front panel, y = 0
     translate(psuAt) powerSupplyMockup();
-    translate(inletAt) rotate([90, 0, 180]) rotate(90) iec(inlet);
+    translate(inletAt) rotate([90, 0, 180]) rotate(stacked ? 90 : 0) iec(inlet);
     translate(dutlinkAt) dutlinkMockup();
     translate(k3At) bananapi_bpi_sm10_mockup();
     // USB and Ethernet to the front in 2U, to the side in 1U
@@ -114,7 +118,7 @@ module enclosure() {
         translate([dutlinkAt.x, - 10, floorThickness + 4]) cube([dutlink.x, 20, panelHeight - floorThickness - 9]);
         translate([(stacked ? piAt.x : k3At.x) - 2, - 10, floorThickness + 2]) cube([(stacked ? piSize.x : size.x) + 4, 20, stacked ? 25 : 24]);
         for (i = [0:9]) translate([psuAt.x + 4 + i * (psu.x - 8) / 9.5, - 10, floorThickness + 5]) cube([4, 20, panelHeight - 13]);
-        translate([inletAt.x - iec_body_h(inlet) / 2, depth - 10, inletAt.z - iec_body_w(inlet) / 2]) cube([iec_body_h(inlet), 20, iec_body_w(inlet)]);
+        translate([inletAt.x - inletCutout.x / 2, depth - 10, inletAt.z - inletCutout.y / 2]) cube([inletCutout.x, 20, inletCutout.y]);
         if (!shelf) translate([dutlinkAt.x, depth - 10, floorThickness + 5]) cube([bodyWidth - dutlinkAt.x - 12, 20, panelHeight - 14]);
     }
     for (h = dutlinkHoles) translate([dutlinkAt.x + h.x, dutlinkAt.y + h.y, floorThickness]) color("gold") cylinder(d = 7, h = dutlinkStandoff, $fn = 6);
