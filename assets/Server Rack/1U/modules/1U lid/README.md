@@ -33,11 +33,11 @@ The `right` part alone was loaded in a simulation with 20 N, about 2 kg: PETG, t
 
 | Load on | Bends by, 40 % infill | Bends by, 100 % infill |
 | --- | --- | --- |
-| Front edge, between the bars | 0.4 mm | 0.2 mm |
-| Rear edge, between the bars | 1.1 mm | 0.7 mm |
-| Front right corner | 1.6 mm | 0.9 mm |
+| Front edge, between the bars | 1.1 mm | 0.7 mm |
+| Rear edge, between the bars | 0.4 mm | 0.2 mm |
+| Rear right corner | 1.6 mm | 0.9 mm |
 
-The short link at the last screws makes the corner about 7 % stiffer, and changes nothing at the edges. **Do not leave anything on the front right corner:** with 2 kg there for a year, the estimate leaves too little margin (a safety factor of 1.7 to 1.8, where 2 was the target).
+The short link at the last screws makes the rear right corner about 7 % stiffer, and changes nothing at the edges. **Do not leave anything on the corners at the right.** With 2 kg on the rear one for a year, the estimate leaves too little margin (a safety factor of 1.7 to 1.8, where 2 was the target). The front one was not simulated, and it is farther from its bar: 41 mm instead of 15.
 
 ## Mounting
 
