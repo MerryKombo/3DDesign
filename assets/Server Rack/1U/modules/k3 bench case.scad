@@ -1,13 +1,15 @@
 // 2U case for the K3 bench: one Banana Pi BPI-SM10 (SpacemiT K3) on a DUTLink board, a Raspberry Pi 3B+, a
-// Mean Well RD-65A and one mains inlet. Layout: variant "2U" of "k3 bench study.scad".
+// Mean Well RD-65A and one mains inlet. Layout: variant "2U" of "k3 bench study.scad", with the power supply on the
+// right: its mains terminals are then at the outer wall, and the 5 V and 12 V ones beside the boards.
 //
 // MAINS VOLTAGE. Do not use the printed parts without the metal plate: it lies under the power supply and the
 // inlet, and it must be connected to the earth pin of the inlet. The cover closes the room of the live terminals.
 // Read "k3 bench case/README.md" first, and have the wiring checked before the first use.
 //
 // NOTHING IS MEASURED on the real parts, and nothing was printed. Where the dimensions come from:
-// - Power supply: drawing "Case No. 903" of the RD-65 datasheet (2024-11-22), tolerance 1 mm. It shows the
-//   screws from below: seen from above, with the terminals to the rear, AC/L is on the left
+// - Power supply: drawing "Case No. 903" of the RD-65 datasheet (2024-11-22), tolerance 1 mm. It is a
+//   view from above, as the photo shows: facing the terminals, AC/L is on the left. With the terminals to the rear,
+//   AC/L is on the right seen from the front of the case. CHECK THIS on the label of the supply
 // - The others: see "k3 bench study.scad"
 include <NopSCADlib/core.scad>
 include <NopSCADlib/vitamins/pcbs.scad>
@@ -15,7 +17,7 @@ include <NopSCADlib/vitamins/iecs.scad>
 include <../boards/bananapi bpi-sm10 dimensions.scad>
 use <../boards/bananapi bpi-sm10 mockup.scad>
 
-// To print: "left", "right", "cover". To cut: "plate" (3D) or "plate drawing" (2D, for a DXF file)
+// To print: "left", "right", "cover". To cut: "plate" (3D) or "plate drawing" (2D, for a DXF file). "none" draws nothing, for a file that includes this one
 part = "assembly"; // ["assembly", "inside", "left", "right", "cover", "plate", "plate drawing"]
 
 printerMaxSize = 300;
@@ -31,6 +33,10 @@ floorThickness = 3;
 panelThickness = 5;
 earWidth = (panelWidth - bodyWidth) / 2;
 
+// POWER SIDE: the power supply, its plate, cover and inlet are written from the right wall of the case: x = 0 is that
+// wall and x grows to the left. powerSide() puts them in place. The boards are never mirrored
+module powerSide() translate([bodyWidth, 0, 0]) mirror([1, 0, 0]) children();
+
 // Metal, 2 mm: steel or aluminium without paint around the earth bolt
 plate = [106.6, 226, 2];
 // As wide as the cover, so that it closes the bottom of the room of the live terminals
@@ -42,8 +48,9 @@ psuAt = [8, 30, plateTop];
 psuRear = psuAt.y + psu.y;
 // Two M3 threads in the bottom of the supply
 psuScrews = [for (v = [31, 31 + 33]) [psuAt.x + v, psuRear - 4.5 - 73.5]];
-// The terminals 1 to 3 (mains and earth) are on the left of this line, 4 to 7 (5 V and 12 V) on its right
-// Middle of the gap between the terminals 3 and 4, from the left side of the supply seen from the front of the case
+// The terminals 1 to 3 (mains and earth) are between this line and the right wall of the case, 4 to 7 (5 V and 12 V)
+// on the side of the boards
+// Middle of the gap between the terminals 3 and 4, from the side of the supply beside terminal 1
 terminalsGap = 38.5;
 terminalsSplit = psuAt.x + terminalsGap;
 // The screws of the terminals are within 17 mm of the rear edge of the supply
@@ -52,10 +59,12 @@ terminalsLength = 17;
 // to be measured. The wall between the terminals must pass beside it
 lidEdge = 14.5;
 // The size of the supply varies by 1 mm, so the cover leaves 2 mm around it. That is too much beside live terminals.
-// BEFORE PRINTING: measure the supply, correct psu, psuScrews, terminalsGap, lidEdge and terminalBlockHeight, and set
-// this to true
+// With a measured supply 1 mm is left: the plays of its screws (0.2 mm), of the plate (0.2 mm) and of the cover (0.4 mm)
+// add up to 0.8 mm
+// BEFORE PRINTING: measure the supply, correct psu, psuScrews, terminalsGap, lidEdge and terminalBlockHeight,
+// check the other sizes of the list "To measure" in the README, and set this to true
 measured = false;
-psuGap = measured ? 0.6 : 2;
+psuGap = measured ? 1 : 2;
 psuSideGap = min(psuGap, 1.5);
 // Top of the terminal block, from the bottom of the supply. NOT IN THE DATASHEET, to be measured: the wall between
 // the terminals 3 and 4 goes down to it
@@ -92,16 +101,16 @@ dutlink = [170, 170, 1.6];
 dutlinkHoles = [[6.35, 10.16], [163.83, 33.02], [6.35, 165.1], [163.83, 165.1]];
 dutlinkK3Hole = [42.18, 60.86];
 dutlinkStandoff = 6;
-dutlinkAt = [psuAt.x + psu.x + 8, 35, floorThickness + dutlinkStandoff];
+dutlinkAt = [bodyWidth - (psuAt.x + psu.x + 8) - dutlink.x, 35, floorThickness + dutlinkStandoff];
 stackSpacer = 25;
 k3At = [dutlinkAt.x + dutlinkK3Hole.x - holesOffset.x, dutlinkAt.y + dutlinkK3Hole.y - holesOffset.y, dutlinkAt.z + dutlink.z + stackSpacer];
 
 // Turned: USB and Ethernet to the front
 piSize = [56, 85, 17.5];
 piStandoff = 5;
-// Its power, HDMI and audio sockets look at the DUTLink: room for the plugs
+// Its power, HDMI and audio sockets look at the left wall: room for the plugs, and as much beside the DUTLink
 piPlugs = 38;
-piAt = [dutlinkAt.x + dutlink.x + piPlugs, 45, floorThickness + piStandoff];
+piAt = [dutlinkAt.x - piPlugs - piSize.x, 45, floorThickness + piStandoff];
 piHoles = [for (x = [3.5, 52.5], y = [23.5, 81.5]) [piAt.x + x, piAt.y + y]];
 
 m25 = 2.9;
@@ -125,9 +134,11 @@ assert(halfWidth + earWidth <= printerMaxSize && depth + panelThickness <= print
 assert(coverTop + 2 < caseHeight, "The cover is too high");
 assert(inletAt.z + iec_width(inlet) / 2 < coverTop - coverWall, "The cover does not clear the inlet");
 assert(partitionRear + coverWall + 8 < depth - iec_spade_depth(inlet) - 5, "The partition is too close to the inlet");
-assert(coverAt.x + cover.x < dutlinkAt.x - 2, "The cover touches the DUTLink");
-if (!measured) echo("DO NOT PRINT OR CUT ANY PART YET: the power supply is not measured");
-echo("Lines on the metal plate, from its left and rear edges", terminalsSplit - plateAt.x, plateAt.y + plate.y - partitionRear + coverWall / 2);
+assert(coverAt.x + cover.x < bodyWidth - dutlinkAt.x - dutlink.x - 2, "The cover touches the DUTLink");
+assert(piAt.x >= wall + piPlugs, "No room for the plugs of the Raspberry Pi");
+assert(measured || part == "assembly" || part == "inside" || part == "none", "DO NOT PRINT OR CUT ANY PART YET: measure the real parts first, see measured");
+if (!measured) echo("Not measured: only pictures, no parts to print or cut");
+echo("Lines on the metal plate, from its right and rear edges", terminalsSplit - plateAt.x, plateAt.y + plate.y - partitionRear + coverWall / 2);
 echo("Printed half", halfWidth + earWidth, depth + panelThickness, caseHeight);
 echo("Metal plate", plate, "cover", cover);
 
@@ -136,12 +147,12 @@ else if (part == "right") rightHalf();
 else if (part == "cover") rotate([180, 0, 0]) terminalCover();
 else if (part == "plate") linear_extrude(plate.z) plateDrawing();
 else if (part == "plate drawing") plateDrawing();
-else assembly(showCover = part == "assembly");
+else if (part != "none") assembly(showCover = part == "assembly");
 
 module assembly(showCover = true) {
     color("WhiteSmoke") leftHalf();
     color("Gainsboro") rightHalf();
-    color("#8A8F94") translate(plateAt) linear_extrude(plate.z) plateDrawing();
+    color("#8A8F94") metalPlate();
     if (showCover) color("#D9822B") terminalCover();
     mockups();
 }
@@ -171,9 +182,12 @@ module caseBody() {
         }
         rackHoles();
         frontOpenings();
-        rearOpenings();
-        plateHoles();
-        coverHoles();
+        powerSide() {
+            powerAirOpenings();
+            rearOpenings();
+            plateHoles();
+            coverHoles();
+        }
         for (b = seamBolts, z = [b[1], b[2]]) translate([halfWidth, b[0], z]) rotate([0, 90, 0]) cylinder(d = m4, h = 40, center = true, $fn = 30);
         translate([- 1, rod[0], rod[1]]) rotate([0, 90, 0]) cylinder(d = m5, h = bodyWidth + 2, $fn = 40);
         for (x = [- 1, bodyWidth - rodNut[1]]) translate([x, rod[0], rod[1]]) rotate([0, 90, 0]) cylinder(d = rodNut[0], h = rodNut[1] + 1, $fn = 60);
@@ -181,8 +195,8 @@ module caseBody() {
         at([for (h = dutlinkHoles) dutlinkAt + h]) screwAndNut(m3, m3Nut, 2.6);
         at(piHoles) screwAndNut(m25, m25Nut, 3.6);
         // Air under the boards
-        for (x = [132 : 14 : 204], y = [58, 128]) translate([x, y, - 1]) cube([7, 55, floorThickness + 2]);
-        for (x = [230 : 14 : 262], y = [80, 140]) translate([x, y, - 1]) cube([7, 45, floorThickness + 2]);
+        for (x = [229 : 14 : 301], y = [58, 128]) translate([x, y, - 1]) cube([7, 55, floorThickness + 2]);
+        for (x = [175 : 14 : 203], y = [80, 140]) translate([x, y, - 1]) cube([7, 45, floorThickness + 2]);
     }
 }
 
@@ -213,7 +227,9 @@ module frontOpenings() {
     for (x = [[dutlinkAt.x + 6, halfWidth - 10], [halfWidth + 10, dutlinkAt.x + dutlink.x - 6]])
         translate([x[0], - 10, 8]) cube([x[1] - x[0], 30, 40]);
     translate([piAt.x - 1, - 10, floorThickness + 2]) cube([piSize.x + 2, 11, 26]);
-    // Air for the power supply
+}
+
+module powerAirOpenings() {
     for (i = [0 : 9]) translate([psuAt.x + 7 + i * 9, - 10, 10]) cube([4, 11, 62]);
 }
 
@@ -239,7 +255,10 @@ module countersunk(hole, head) {
     translate([0, 0, - 0.01]) cylinder(d1 = head, d2 = hole, h = (head - hole) / 2, $fn = 40);
 }
 
-module plateDrawing() {
+module metalPlate() translate([bodyWidth - plateAt.x - plate.x, plateAt.y, plateAt.z]) linear_extrude(plate.z) plateDrawing();
+
+// Seen from above
+module plateDrawing() translate([plate.x, 0]) mirror([1, 0]) {
     difference() {
         square([plate.x, plate.y]);
         translate([- plateAt.x, - plateAt.y]) {
@@ -255,7 +274,7 @@ module coverHoles() {
 }
 
 // Open to the bottom (closed by the plate) and to the rear (closed by the case)
-module terminalCover() {
+module terminalCover() powerSide() {
     coverShell();
     // The wall goes on between the terminals 3 and 4, over the terminal block
     translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + psuGap, psuAt.z + terminalBlockHeight + psuGap])
@@ -273,7 +292,7 @@ module coverShell() {
             intersection() {
                 translate(coverAt) cube(cover);
                 union() {
-                    // Between the live terminals and the 5 V and 12 V ones, up to the right wall
+                    // Between the live terminals and the 5 V and 12 V ones, up to the wall beside the boards
                     translate([terminalsSplit - coverWall / 2, coverAt.y, coverAt.z]) cube([coverWall, partitionRear - coverAt.y, cover.z]);
                     translate([terminalsSplit - coverWall / 2, partitionRear - coverWall, coverAt.z]) cube([200, coverWall, cover.z]);
                     translate([baffle[0], psuRear - 2, baffle[1]]) cube([coverWall, partitionRear - psuRear, cover.z]);
@@ -302,15 +321,15 @@ module nutFromTheSide() {
 }
 
 module mockups() {
-    color("#B8BCC2") translate(psuAt) difference() {
+    color("#B8BCC2") powerSide() translate(psuAt) difference() {
         cube(psu);
         translate([- 1, psu.y - lidEdge, terminalBlockHeight]) cube([psu.x + 2, 30, 40]);
     }
-    translate([inletAt.x, inletAt.y, inletAt.z]) rotate([90, 0, 180]) rotate(90) iec(inlet);
+    translate([bodyWidth - inletAt.x, inletAt.y, inletAt.z]) rotate([90, 0, 180]) rotate(90) iec(inlet);
     color("#2A5CAA") translate(dutlinkAt) cube(dutlink);
     translate(k3At) bananapi_bpi_sm10_mockup();
     translate(piAt + [piSize.x / 2, piSize.y / 2, 0]) rotate(- 90) pcb(RPI3);
     color("gold") for (h = feet) translate([k3At.x + holesOffset.x + h.x, k3At.y + holesOffset.y + h.y, dutlinkAt.z + dutlink.z])
         cylinder(d = 5, h = stackSpacer, $fn = 6);
-    color("gold") translate([earthBolt.x, earthBolt.y, plateTop]) cylinder(d = 4, h = 14, $fn = 20);
+    color("gold") powerSide() translate([earthBolt.x, earthBolt.y, plateTop]) cylinder(d = 4, h = 14, $fn = 20);
 }
