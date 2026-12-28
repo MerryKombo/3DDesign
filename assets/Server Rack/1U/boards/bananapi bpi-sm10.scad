@@ -1,12 +1,8 @@
 include <bananapi bpi-sm10 dimensions.scad>
-use <../parts/feet.scad>
-use <../parts/generic bracket.scad>
-use <../parts/generic drilling templates.scad>
-use <../parts/dimensions verifier.scad>
-use <../../../Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad>
-use <../utils/intersection.scad>
 include <bananapi bpi-sm10 label.scad>
 use <bananapi bpi-sm10 mockup.scad>
+include <../parts/board from variables.scad>
+use <../parts/board variants.scad>
 /*
 bananapi_bpi_sm10_feet();
 translate(size) bananapi_bpi_sm10_bracket();
@@ -21,85 +17,17 @@ bananapi_bpi_sm10_bracket();
 // bananapi_bpi_sm10_dimensions_verifier();
 // bananapi_bpi_sm10_mockup();
 
-module bananapi_bpi_sm10_feet() {
-    feet_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
-}
+function bananapi_bpi_sm10_board() = boardFromVariables([["labelHeight", baseSize], ["labelPlace", [baseSize * 3 / 4 - linkThickness / 2, - baseSize]], ["labelTextHeight", linkHeight / 2]]);
 
-module bananapi_bpi_sm10_bracket() {
-    union() {
-        bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
-        tanOppositeAngle = (feet[1].x - feet[0].x) / (feet[3].y - feet[1].y);
-        echo("Tan is", tanOppositeAngle);
-        oppositeAngle = 90 - atan(tanOppositeAngle);
-        echo("Angle is", oppositeAngle);
-        diagonal = sqrt(feet[3].x^2+feet[3].y^2);
-        labelLength = (diagonal / 2) - baseSize / 2 - linkThickness / 2;
-        rotate([0, 0, oppositeAngle]) translate([baseSize / 4, - baseSize, baseHeight - plateHeight])
-        translate([baseSize/2- linkThickness / 2,0,0]) 
-            drawLabel(label, baseSize, labelLength, plateHeight, linkHeight / 2, feet);
-
-    }
-}
-
-module bananapi_bpi_sm10_drilling_template() {
-    drillTemplate(feet, holeSize, drillTemplateThickness, drillTemplateGuideHeight);
-}
-
-module bananapi_bpi_sm10_dimensions_verifier() {
-    verifier_checkDimensions(feet, holeSize, verifierPlateThickness);
-}
-
-module bananapi_bpi_sm10_hotShoe_adapters() {
-    bananapi_bpi_sm10_hotShoe_adapter_main();
-    translate([- size.x * 2, 0, 0]) bananapi_bpi_sm10_hotShoe_adapter_reverted();
-    translate([- size.x * 3, 0, 0]) bananapi_bpi_sm10_hotShoe_adapter_vertical();
-    translate([- size.x * 4, 0, 0]) bananapi_bpi_sm10_hotShoe_adapter_vertical_90_degrees();
-}
-
-module bananapi_bpi_sm10_hotShoe_adapter_reverted() {
-    bananapi_bpi_sm10_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    rotate(a = [0, 0, 180]) translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)
-        bananapi_bpi_sm10_bracket();
-}
-
-module bananapi_bpi_sm10_hotShoe_adapter_main() {
-    bananapi_bpi_sm10_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint) bananapi_bpi_sm10_bracket();
-}
-
-module bananapi_bpi_sm10_hotShoe_adapter_vertical() {
-    bananapi_bpi_sm10_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, hotShoeHeightClearance - 0.5])
-        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
-}
-
-module bananapi_bpi_sm10_hotShoe_adapter_vertical_90_degrees() {
-    bananapi_bpi_sm10_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, hotShoeHeightClearance - 0.5]) rotate([0, 0, 90])
-        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
-}
-
-module bananapi_bpi_sm10_vertical_bracket() {
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    //    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    //baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
-    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true, size, footSize);
-}
-
-module bananapi_bpi_sm10_hotShoe_adapter_base() {
-    hotshoe_adapter(1);
-    color("silver") hotshoe_adapter(hotShoeHeightClearance, true);
-}
-
-module bananapi_bpi_sm10_screw_on_plank() {
-    union() {
-        bananapi_bpi_sm10_bracket();
-        earsForScrewingIntoAPlank(feet, linkThickness, linkHeight, baseSize, baseHeight, totalHeight, holeSize,
-        lengthFromBoardHarnessToEars, earsHoleDiameter, footSize);
-    }
-}
+module bananapi_bpi_sm10_feet() board_feet(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_bracket() board_bracket(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_drilling_template() board_drilling_template(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_dimensions_verifier() board_dimensions_verifier(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_vertical_bracket() board_vertical_bracket(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_hotShoe_adapters() board_hotShoe_adapters(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_hotShoe_adapter_base() board_hotShoe_adapter_base(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_hotShoe_adapter_main() board_hotShoe_adapter_main(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_hotShoe_adapter_reverted() board_hotShoe_adapter_reverted(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_hotShoe_adapter_vertical() board_hotShoe_adapter_vertical(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_hotShoe_adapter_vertical_90_degrees() board_hotShoe_adapter_vertical_90_degrees(bananapi_bpi_sm10_board());
+module bananapi_bpi_sm10_screw_on_plank() board_screw_on_plank(bananapi_bpi_sm10_board());

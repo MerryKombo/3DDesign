@@ -1,11 +1,7 @@
 include <128x64-oled-screen-dimensions.scad>
-use <../parts/feet.scad>
-use <../parts/generic bracket.scad>
-use <../parts/generic drilling templates.scad>
-use <../parts/dimensions verifier.scad>
-use <../../../Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad>
-use <../utils/intersection.scad>
 include <128x64-oled-screen-label.scad>
+include <../parts/board from variables.scad>
+use <../parts/board variants.scad>
 
 /*
 128x64_oled_screen_feet();
@@ -19,82 +15,17 @@ translate([- size.x, size.y, size.z]) translate(size) translate(size) translate(
 
 // 128x64_oled_screen_bracket();
 
-module 128x64_oled_screen_feet() {
-    feet_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
-}
+function board_128x64_oled_screen() = boardFromVariables([["label", ""]]);
 
-module 128x64_oled_screen_bracket() {
-    union() {
-    bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
-    tanOppositeAngle=(feet[1].x-feet[0].x)/(feet[3].y-feet[1].y);
-    echo("Tan is", tanOppositeAngle);
-    oppositeAngle=90 - atan(tanOppositeAngle);
-    echo("Angle is", oppositeAngle);
-    //rotate([0,0,oppositeAngle]) translate([0,0,baseHeight-plateHeight])
-    //    drawLabel(label, baseSize, plateHeight, linkHeight, feet); 
-
-    }
-}
-
-module 128x64_oled_screen_drilling_template() {
-    drillTemplate(feet, holeSize, drillTemplateThickness, drillTemplateGuideHeight);
-}
-
-module 128x64_oled_screen_dimensions_verifier() {
-    verifier_checkDimensions(feet, holeSize, verifierPlateThickness);
-}
-
-module 128x64_oled_screen_hotShoe_adapters() {
-    128x64_oled_screen_hotShoe_adapter_main();
-    translate([- size.x * 2, 0, 0]) 128x64_oled_screen_hotShoe_adapter_reverted();
-    translate([- size.x * 3, 0, 0]) 128x64_oled_screen_hotShoe_adapter_vertical();
-    translate([- size.x * 4, 0, 0]) 128x64_oled_screen_hotShoe_adapter_vertical_90_degrees();
-}
-
-module 128x64_oled_screen_hotShoe_adapter_reverted() {
-    128x64_oled_screen_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    rotate(a = [0, 0, 180]) translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)
-        128x64_oled_screen_bracket();
-}
-
-module 128x64_oled_screen_hotShoe_adapter_main() {
-    128x64_oled_screen_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint) 128x64_oled_screen_bracket();
-}
-
-module 128x64_oled_screen_hotShoe_adapter_vertical() {
-    128x64_oled_screen_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, hotShoeHeightClearance - 0.5])
-        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
-}
-
-module 128x64_oled_screen_hotShoe_adapter_vertical_90_degrees() {
-    128x64_oled_screen_hotShoe_adapter_base();
-    // Half a millimetre into the shoe: one part
-    translate([0, 0, hotShoeHeightClearance - 0.5]) rotate([0, 0, 90])
-        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
-}
-
-module 128x64_oled_screen_vertical_bracket() {
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-    //    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    //baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
-    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true, size, footSize);
-}
-
-module 128x64_oled_screen_hotShoe_adapter_base() {
-    hotshoe_adapter(1);
-    color("silver") hotshoe_adapter(hotShoeHeightClearance, true);
-}
-
-module 128x64_oled_screen_screw_on_plank() {
-    union() {
-        128x64_oled_screen_bracket();
-        earsForScrewingIntoAPlank(feet, linkThickness, linkHeight, baseSize, baseHeight, totalHeight, holeSize,
-        lengthFromBoardHarnessToEars, earsHoleDiameter, footSize);
-    }
-}
+module 128x64_oled_screen_feet() board_feet(board_128x64_oled_screen());
+module 128x64_oled_screen_bracket() board_bracket(board_128x64_oled_screen());
+module 128x64_oled_screen_drilling_template() board_drilling_template(board_128x64_oled_screen());
+module 128x64_oled_screen_dimensions_verifier() board_dimensions_verifier(board_128x64_oled_screen());
+module 128x64_oled_screen_vertical_bracket() board_vertical_bracket(board_128x64_oled_screen());
+module 128x64_oled_screen_hotShoe_adapters() board_hotShoe_adapters(board_128x64_oled_screen());
+module 128x64_oled_screen_hotShoe_adapter_base() board_hotShoe_adapter_base(board_128x64_oled_screen());
+module 128x64_oled_screen_hotShoe_adapter_main() board_hotShoe_adapter_main(board_128x64_oled_screen());
+module 128x64_oled_screen_hotShoe_adapter_reverted() board_hotShoe_adapter_reverted(board_128x64_oled_screen());
+module 128x64_oled_screen_hotShoe_adapter_vertical() board_hotShoe_adapter_vertical(board_128x64_oled_screen());
+module 128x64_oled_screen_hotShoe_adapter_vertical_90_degrees() board_hotShoe_adapter_vertical_90_degrees(board_128x64_oled_screen());
+module 128x64_oled_screen_screw_on_plank() board_screw_on_plank(board_128x64_oled_screen());
