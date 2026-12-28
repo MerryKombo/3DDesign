@@ -94,17 +94,18 @@ Only after the check of the mains wiring, and with the mains cover closed. Pull 
 **Where to measure.** Cut each 5 V and 12 V wire behind its fuse, and each return wire outside the mains cover, and join it with an insulated lever connector that has a hole for a probe, four in all, and two more for the spare pair. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
 
 1. With the wires to the boards out of the connectors: 5 V and 12 V, roughly right and with the right polarity. The limits of the datasheet do not count without load.
-2. Is the 5 V between 4.75 and 5.25 V? The Raspberry Pi needs that, whatever the datasheet promises. If not, do not connect it: see below.
+2. Is the 5 V between 4.75 and 5.25 V? The Raspberry Pi needs that, whatever the datasheet promises. If not, do not connect it yet: see below.
 3. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. An ammeter goes into the 5 V wire, in place of the connector.
 4. Is the 12 V within its limits now? If not, do not connect a K3.
 5. With the K3, idle and then at full load: 12 V and 5 V.
 
 **If a voltage is outside its limits, pull the cord and connect nothing more.** Then, in this order:
 
-- **Only the 5 V is wrong:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. It may change the 12 V too.
-- **The 12 V is wrong with a small load on 5 V:** a fixed load on the 5 V output can help. One that brings it to 0.6 A turns up to 3 W into heat, so it must not touch the plastic. Connect it to the spare pair of wires, not to the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
+- **First a fixed load on the 5 V output,** whichever voltage is wrong, also when nothing else is connected yet. Without enough load, a good supply can be outside. One that brings it to 0.6 A turns up to 3 W into heat, so it must not touch the plastic. Connect it to the spare pair of wires, not to the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
+- **Only if the 5 V is still wrong with this load:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. Leave the load connected. It may change the 12 V too.
+- **If the 12 V is still wrong with this load,** do not connect a K3. This supply is then not the right one.
 
-Then start again at step 1. **Whenever the mains cover was off, have the mains wiring checked again before the cord goes in.**
+Then start again at step 1, with the load connected. **Whenever the mains cover was off, have the mains wiring checked again before the cord goes in.**
 
 ## To measure before printing
 
