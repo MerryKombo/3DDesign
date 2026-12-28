@@ -31,7 +31,6 @@ jobs:
         shell: bash
         run: |
           BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-          BRANCH_NAME="${BRANCH_NAME//\//-}"
           echo "BRANCH_NAME=${BRANCH_NAME}" >> "$GITHUB_ENV"
           echo "BRANCH_NAME=${BRANCH_NAME}" >> "$GITHUB_OUTPUT"
         id: extract_branch
