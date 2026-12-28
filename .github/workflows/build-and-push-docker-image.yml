@@ -34,10 +34,10 @@ jobs:
   docker:
     # Wait from the paths-filter to be completed before starting next-job
     needs: paths-filter
-    if: "!contains(needs.paths-filter.changes.outputs, '[]')"
-    # “!contains(toJson(github.event.pull_request.labels), ‘[]’)”
+    # The scheduled runs always build, to get the new versions of the libraries
+    if: github.event_name == 'schedule' || needs.paths-filter.outputs.docker == 'true'
     runs-on: ubuntu-latest
-    steps:  
+    steps:
       -
         name: Checkout
         uses: actions/checkout@v7
@@ -49,13 +49,16 @@ jobs:
         uses: docker/setup-buildx-action@v4
       -
         name: Login to DockerHub
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Extract branch name
         shell: bash
-        run: echo "##[set-output name=branch;]$(echo ${GITHUB_REF#refs/heads/} | sed -e 's#/#-#g')"
+        run: |
+          branch="${GITHUB_REF#refs/heads/}"
+          echo "branch=${branch//\//-}" >> "$GITHUB_OUTPUT"
         id: extract_branch
       -
         name: Build and push openscad image
@@ -63,7 +66,7 @@ jobs:
         with:
           context: dockerfiles
           platforms: linux/amd64, linux/arm64
-          push: true
+          push: ${{ github.event_name != 'pull_request' }}
           tags: gounthar/openscad:${{ steps.extract_branch.outputs.branch }}
       -
         name: Verify Docker Hub README exists

@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 include <battery charger dimensions.scad>
 use <../parts/feet.scad>
 use <../parts/generic bracket.scad>
@@ -86,4 +87,4 @@ module battery_charger_vertical_bracket() {
 module battery_charger_hotShoe_adapter_base() {
     hotshoe_adapter(1);
     color("silver") hotshoe_adapter(hotShoeHeightClearance, true);
-}
+}

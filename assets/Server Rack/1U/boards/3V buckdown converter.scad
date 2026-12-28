@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 include <3V buckdown converter dimensions.scad>
 use <../parts/feet.scad>
 use <../parts/generic bracket.scad>
@@ -84,4 +85,4 @@ baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true);
 module 3V_buckdown_converter_hotShoe_adapter_base() {
 hotshoe_adapter(1);
 color("silver") hotshoe_adapter(hotShoeHeightClearance, true);
-}
+}
