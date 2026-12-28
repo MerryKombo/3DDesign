@@ -50,8 +50,8 @@ terminalsLength = 17;
 // to be measured. The wall between the terminals must pass beside it
 lidEdge = 14.5;
 // Around the supply, in the front of the cover. Its size varies by 1 mm, so the gap over the lid is 1 to 3 mm, and so
-// is the one between the lid and the wall of the terminals. Soft foam of 4 mm closes both
-psuPlay = 1.2;
+// are those between the supply and the wall of the terminals. Soft foam closes them
+psuPlay = 1.5;
 foamGap = 2;
 // Top of the terminal block, from the bottom of the supply. NOT IN THE DATASHEET, to be measured: the wall between
 // the terminals 3 and 4 goes down to it
@@ -252,8 +252,8 @@ module coverHoles() {
 module terminalCover() {
     coverShell();
     // The wall goes on between the terminals 3 and 4, over the terminal block
-    translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + foamGap, psuAt.z + terminalBlockHeight + 0.5])
-        cube([coverWall, lidEdge, psu.z - terminalBlockHeight + 5]);
+    translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + foamGap, psuAt.z + terminalBlockHeight + 1.5])
+        cube([coverWall, lidEdge + 1, psu.z - terminalBlockHeight + 5]);
 }
 
 module coverShell() {
@@ -278,7 +278,7 @@ module coverShell() {
             }
         }
         // The power supply goes under the front
-        translate(psuAt - [psuPlay, 20, 1]) cube(psu + [2 * psuPlay, 20.4, 1 + foamGap]);
+        translate(psuAt - [psuPlay, 20, 1]) cube(psu + [2 * psuPlay, 20 + foamGap, 1 + foamGap]);
         coverHoles();
         for (s = coverRearScrews) translate([s[0], depth - wall - 0.2 - coverClamp, s[1]]) rotate([90, 0, 0])
             rotate(s[0] < inletAt.x ? 0 : 180) nutFromTheSide();
