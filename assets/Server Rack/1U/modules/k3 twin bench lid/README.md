@@ -2,7 +2,7 @@
 
 ![The lid on the case](assembly.png)
 
-A lid for the [case with two K3 boards](../k3%20twin%20bench%20study/README.md), made of links: a ring around each fan, and mostly triangles between the rings and the walls. Model: [`k3 twin bench lid.scad`](../k3%20twin%20bench%20lid.scad).
+A lid for the [case with two K3 boards](../k3%20twin%20bench%20study/README.md), made of links: a ring around each fan, and mostly triangles between the rings and the walls. Model: [`k3 twin bench lid.scad`](../k3%20twin%20bench%20lid.scad). The links, rings, joints and checks come from a small library, [`link lid.scad`](../../parts/link%20lid.scad), which can make such a lid for another case.
 
 **A draft, not to print yet.** It belongs to [this case](../k3%20twin%20bench%20case/README.md), which is a draft too, and nothing is measured. The model takes the sizes of the case, the places of the fans and the cover of the mains from [the study](../k3%20twin%20bench%20study/README.md).
 
