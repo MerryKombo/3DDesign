@@ -20,6 +20,7 @@ use <k3 bench study.scad>
 
 showRoom = false; // shows the room kept free for cables and wires
 showTable = false; // shows the legs of the LACK table
+drawBench = true; // false for a file that includes this one
 showCover = true; // the cover of the terminals and of the inlet
 
 bodyWidth = 440;
@@ -32,7 +33,11 @@ lidThickness = 8;
 wallTop = panelHeight - lidThickness;
 screwBand = 10;
 openingsTop = wallTop - screwBand;
-floorThickness = 3;
+// A metal sheet lies under the whole printed floor: it is earthed, and it ties the four printed parts together
+sheetThickness = 2;
+floorThickness = sheetThickness + 3; // top of the printed floor
+// Seams between the four printed parts: x at the front, x at the rear, y between front and rear
+caseSeams = [198, 153, 222];
 depth = 350;
 
 dutlink = [170, 170, 1.6];
@@ -48,14 +53,13 @@ middleWay = 40;
 dutlinksAt = [for (i = [0, 1]) [wall + 5 + i * (dutlink.x + middleWay), frontCables + 5, floorThickness + dutlinkStandoff]];
 k3sAt = [for (d = dutlinksAt) [d.x + dutlinkK3Hole.x - holesOffset.x, d.y + dutlinkK3Hole.y - holesOffset.y, d.z + dutlink.z + stackSpacer]];
 
-// Lying across the rear, on a 2 mm metal plate. The terminals look to the left: AC/L is then beside the rear wall and
+// Lying across the rear, on the metal sheet, in a window of the printed floor. The terminals look to the left: AC/L is then beside the rear wall and
 // the inlet, and the 5 V and 12 V beside the boards
 psu = [199, 98, 38];
-plateThickness = 2;
 // Between the cover and the power supply, whose sizes vary by 1 mm and are not measured
 psuGap = 2;
 coverWall = 2.4;
-psuAt = [bodyWidth - wall - 5 - psu.x, dutlinksAt[0].y + dutlink.y + rearCables + psuGap + coverWall, floorThickness + plateThickness];
+psuAt = [bodyWidth - wall - 5 - psu.x, dutlinksAt[0].y + dutlink.y + rearCables + psuGap + coverWall, sheetThickness];
 // Middle of the gap between the terminals 3 and 4, from the side of terminal 1. Scaled from the drawing
 terminalsGap = 41.3;
 mainsFrom = psuAt.y + psu.y - terminalsGap;
@@ -68,32 +72,34 @@ terminalsFloor = 20;
 terminalsTop = 22;
 
 inlet = IEC_320_C14_switched_fused_inlet;
-inletSize = [iec_flange_h(inlet), iec_width(inlet)];
-inletCutout = [iec_body_h(inlet), iec_body_w(inlet)];
+// Upright
+inletSize = [iec_width(inlet), iec_flange_h(inlet)];
+inletCutout = [iec_body_w(inlet), iec_body_h(inlet)];
 inletDepth = iec_spade_depth(inlet) + 5;
 // Room on the left of the terminals, closed by a cover: mains at the rear, 5 V and 12 V in front
-coverWidth = 85;
+coverWidth = 73;
 coverAt = [psuAt.x - coverWidth, psuAt.y - psuGap - coverWall, psuAt.z];
-coverHeight = 71;
+coverHeight = 74;
 // The cover goes on over the terminal block, up to here
 coverEnd = psuAt.x + terminalsLength + 1 + coverWall;
 // First air slot behind the power supply, away from the terminals
 rearSlotsFrom = psuAt.x + 30;
-inletAt = [coverAt.x + 32, depth, floorThickness + (panelHeight - floorThickness) / 2];
+inletAt = [coverAt.x + 28, depth, floorThickness + (panelHeight - floorThickness) / 2];
 
 // USB and Ethernet to the rear. Its power, HDMI and audio sockets look to the right
 piSize = [56, 85, 17.5];
 piPlugs = 38;
 piAt = [wall + 5, depth - wall - 1 - piSize.y, floorThickness + 5];
 sensors = [30, 84, 15];
-sensorsAt = [coverAt.x - 6 - sensors.x, psuAt.y, floorThickness + 5];
+// Room for the rear seam and its bolts between them and the cover
+sensorsAt = [coverAt.x - 27 - sensors.x, psuAt.y, floorThickness + 5];
 
 // [name, corner, size] of each part, and of the room its cables need. The K3 fills its box from its lowest part
 parts = concat(
     [for (i = [0, 1]) each [
         [str("DUTLink ", i + 1), dutlinksAt[i], [dutlink.x, dutlink.y, dutlink.z + dutlinkPartsHeight]],
         [str("cables in front of DUTLink ", i + 1), dutlinksAt[i] - [0, frontCables, 0], [dutlink.x, frontCables, 14]],
-        [str("cables behind DUTLink ", i + 1), dutlinksAt[i] + [0, dutlink.y, 0], [dutlink.x, rearCables, 14]],
+        [str("cables behind DUTLink ", i + 1), dutlinksAt[i] + [8, dutlink.y, 0], [dutlink.x - 8, rearCables, 14]],
         [str("K3 ", i + 1), k3sAt[i] - [0, portsOverhang, height[1]], [size.x, size.y + portsOverhang, height[1] + size.z + height[0]]],
         [str("wires behind K3 ", i + 1), k3sAt[i] + [0, size.y, 0], [size.x, 27, 12]]
     ]],
@@ -106,8 +112,10 @@ parts = concat(
         ["cables beside the Raspberry Pi", piAt + [piSize.x, 0, 0], [piPlugs, piSize.y, piSize.z]]
     ]);
 
+// The supply and the rooms under its cover, in the window of the printed floor
+function onSheet(p) = p[1].x >= coverAt.x && p[1].y >= coverAt.y;
 function inside(p) = p[1].x >= wall && p[1].x + p[2].x <= bodyWidth - wall && p[1].y >= 0
-    && p[1].y + p[2].y <= depth - wall + 0.001 && p[1].z >= floorThickness && p[1].z + p[2].z <= wallTop;
+    && p[1].y + p[2].y <= depth - wall + 0.001 && p[1].z >= (onSheet(p) ? sheetThickness : floorThickness) && p[1].z + p[2].z <= wallTop;
 
 for (i = [0:len(parts) - 1]) {
     p = parts[i];
@@ -134,13 +142,14 @@ assert(inletAt.z + inletCutout.y / 2 <= openingsTop && inletAt.z + inletSize.y /
 function benchBody() = [bodyWidth, depth];
 function benchPanelHeight() = panelHeight;
 function benchWall() = wall;
+function benchSeams() = caseSeams;
 function benchLidThickness() = lidThickness;
 // Corner, and size, of the closed cover of the mains
 function benchCover() = [coverAt, [coverEnd - coverAt.x, depth - wall - coverAt.y, coverHeight]];
 function benchK3s() = k3sAt;
 function benchK3Top() = k3sAt[0].z + size.z + height[0];
 
-bench();
+if (drawBench) bench();
 
 module bench() {
     enclosure();
@@ -151,10 +160,8 @@ module bench() {
             cylinder(d = 5, h = stackSpacer, $fn = 6);
         color("gold") for (h = dutlinkHoles) translate([dutlinksAt[i].x + h.x, dutlinksAt[i].y + h.y, floorThickness]) cylinder(d = 7, h = dutlinkStandoff, $fn = 6);
     }
-    // Earthed metal plate, under the power supply and the inlet
-    color("#8A8F94") translate([coverAt.x, coverAt.y, floorThickness]) cube([bodyWidth - wall - 1 - coverAt.x, depth - wall - 1 - coverAt.y, plateThickness]);
     translate(psuAt) powerSupplyMockup();
-    translate(inletAt) rotate([90, 0, 180]) rotate(90) iec(inlet);
+    translate(inletAt) rotate([90, 0, 180]) iec(inlet);
     if (showCover) cover();
     translate(piAt + [piSize.x / 2, piSize.y / 2, 0]) rotate(90) pcb(RPI3);
     color("gold") for (x = [3.5, piSize.x - 3.5], y = [3.5, 61.5]) translate([piAt.x + x, piAt.y + y, floorThickness]) cylinder(d = 5, h = 5, $fn = 6);
@@ -164,13 +171,16 @@ module bench() {
 }
 
 module enclosure() {
+    // Earthed metal sheet, under everything
+    color("#8A8F94") translate([1, 1, 0]) cube([bodyWidth - 2, depth - 2, sheetThickness]);
     color("#C9CED6") difference() {
         union() {
-            cube([bodyWidth, depth, floorThickness]);
+            translate([0, 0, sheetThickness]) cube([bodyWidth, depth, floorThickness - sheetThickness]);
             for (x = [0, bodyWidth - wall]) translate([x, 0, 0]) cube([wall, depth, wallTop]);
             translate([(bodyWidth - panelWidth) / 2, - 3, 0]) cube([panelWidth, 3, panelHeight]);
             translate([0, depth - wall, 0]) cube([bodyWidth, wall, wallTop]);
         }
+        translate([coverAt.x - 1, coverAt.y - 1, 0]) cube([bodyWidth - wall - 4 - coverAt.x, depth - wall + 1 - coverAt.y, floorThickness + 1]);
         for (x = [- 12.55, bodyWidth + 12.55], u = [0, 1], z = [6.35, 38.1])
             translate([x, 0, u * 44.45 + z - 0.4]) rotate([90, 0, 0]) cylinder(d = 6.5, h = 20, center = true, $fn = 30);
         // Ports of the K3 and cables of the DUTLink
@@ -181,7 +191,7 @@ module enclosure() {
         for (i = [0:15]) translate([rearSlotsFrom + i * 10, depth - 10, floorThickness + 8]) cube([5, 20, openingsTop - floorThickness - 8]);
         translate([inletAt.x - inletCutout.x / 2, depth - 10, inletAt.z - inletCutout.y / 2]) cube([inletCutout.x, 20, inletCutout.y]);
         translate([piAt.x - 1, depth - 10, floorThickness + 4]) cube([piSize.x + 2, 20, 24]);
-        translate([piAt.x + piSize.x + 8, depth - 10, floorThickness + 8]) cube([coverAt.x - piAt.x - piSize.x - 16, 20, openingsTop - floorThickness - 8]);
+        translate([piAt.x + piSize.x + 8, depth - 10, floorThickness + 8]) cube([140 - piAt.x - piSize.x - 8, 20, openingsTop - floorThickness - 8]);
     }
 }
 
@@ -196,7 +206,7 @@ module powerSupplyMockup() {
 }
 
 // Only its shape, without the openings for the wires: the one of the case for one board shows the details that it needs.
-// Closed by the plate below, by the rear wall, and by the power supply on the right
+// Closed by the metal sheet below, by the rear wall, and by the power supply on the right
 module cover() color("#D9822B", 0.6) difference() {
     union() {
         difference() {
