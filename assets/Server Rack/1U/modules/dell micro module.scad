@@ -4,9 +4,7 @@
 //      | Dell 1 | Dell 2 |
 //
 // Seen from the front: x to the right, y to the rear, z up.
-include <BOSL2/std.scad> // needed by the ears
 include <module-dimensions.scad>
-use <ears.scad>
 
 // "assembly", or a part to print: "compartment", "brick compartment", "left ear", "right ear", "latch"
 part = "assembly";
@@ -29,12 +27,21 @@ play = 1;               // on each side of the machine, and behind it
 floorThickness = 4;
 guideThickness = 3;
 guideHeight = 10;       // from the bottom of the compartment
+stopReach = 5;          // behind the rear corners of the machine
+stopHeight = 26;
 floorMargin = 30;       // closed floor along the edges of the machine, for its feet
 floorBar = 12;          // between the openings of the floor, also for straps around the bricks
 
 unit = moduleHeight;    // 43.66 mm
 rackUnit = 44.45;       // from the holes of one unit to those of the next: a panel is a little lower than that
-width = moduleWidth * numberOfUnits / 2;
+// Not the ears of ears.scad: their holes are 458.3 mm apart
+rackHolesDistance = 465.1;
+panelWidth = 482.6;
+rackSlot = [10, 6.8];   // for M6 screws
+sideGap = 0.5;          // free at each side between the posts, for walls that come out thicker
+width = moduleWidth * numberOfUnits / 2 - sideGap;
+earWidth = (panelWidth - 2 * width) / 2;            // beside the compartments
+earHole = (rackHolesDistance - 2 * width) / 2;
 inside = width - 2 * wallThickness;
 rodTube = threadedRodDiameter + 2 * surroundingDiameter;
 length = dell.y + play + rodTube;
@@ -57,13 +64,13 @@ latchScrew = [wallThickness + 4.6, 9];  // x, z
 
 // Between the posts of the rack: compartments, ears, then thin nuts
 thinNut = m5FinishedJamNut * m5NutScalingRatio;
-rodLength = 450;
+rodLength = 449;
 
 $fn = 48;
 e = 0.01;
 
 assert(side - play - guideThickness >= 7, "Not enough room beside the machine for the nuts of the front bolts");
-assert(2 * width + 2 * wallThickness + 2 * thinNut <= totalWidth + e && rodLength <= totalWidth, "Too wide for the rack");
+assert(2 * width + 2 * wallThickness + 2 * thinNut <= totalWidth - 2 * sideGap + e && rodLength <= totalWidth - 2 * sideGap, "Too wide for the rack");
 assert(machineBottom + dell.z + 1 <= unit, "The machine with its feet is too high for one unit");
 assert(bricks * brick.x <= inside, "The bricks are too wide to lie side by side");
 brickFront = length - rodTube - brick.y;  // against the rear beam
@@ -107,7 +114,10 @@ module compartment(machine = true) {
             compartmentFloor();
             for (x = [0, width - wallThickness]) translate([x, 0, 0]) sideWall();
             rearBeam();
-            if (machine) mirrored() guide();
+            if (machine) mirrored() {
+                guide();
+                rearStop();
+            }
         }
         rodHoles();
         boltHoles();
@@ -147,10 +157,15 @@ module sideWall() {
     }
 }
 
-// Around the lower rear rod. Also stops the machine
+// Around the lower rear rod
 module rearBeam() {
     translate([0, length - rodTube, 0]) cube([width, rodTube, rodTube / 2]);
     translate([0, length - rodTube / 2, rodTube / 2]) rotate([0, 90, 0]) cylinder(d = rodTube, h = width);
+}
+
+// Flat, behind the corners of the machine: it would ride up on the round beam
+module rearStop() {
+    translate([wallThickness - e, dell.y + play, 0]) cube([side + stopReach + e, length - dell.y - play, stopHeight]);
 }
 
 module guide() {
@@ -195,15 +210,20 @@ module leftEar() {
     difference() {
         union() {
             for (z = [0, unit]) translate([- wallThickness, 0, z]) sideWall();
-            for (z = [0, rackUnit]) translate([- moduleWidth, 0, z]) earFacePlate();
-            translate([- earsWidth - wallThickness, - wallThickness, unit - 1]) cube([earsWidth + wallThickness, wallThickness, rackUnit - unit + 2]);
+            translate([- earWidth, - wallThickness, 0]) cube([earWidth, wallThickness, rackUnit + unit]);
             translate([- wallThickness, - e, 0]) cube([wallThickness, 1, 2 * unit]);
         }
+        for (z = [0, rackUnit], hole = [- 1:1]) translate([- earHole, 0, z + unit / 2 + hole * earsBetweenHolesDistance]) rackHole();
         for (z = [0, unit]) translate([0, 0, z]) {
             rodHoles(- wallThickness - 1, 1);
             boltHoles(- wallThickness - 1, 1);
         }
     }
+}
+
+module rackHole() {
+    rotate([90, 0, 0]) translate([0, 0, - 1]) linear_extrude(wallThickness + 2) hull()
+        for (x = [- 1, 1]) translate([x * (rackSlot.x - rackSlot.y) / 2, 0]) circle(d = rackSlot.y);
 }
 
 module rightEar() translate([2 * width, 0, 0]) mirror([1, 0, 0]) leftEar();

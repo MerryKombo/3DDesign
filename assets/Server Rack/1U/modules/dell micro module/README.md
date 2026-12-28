@@ -8,12 +8,12 @@ Three machines lying flat and their three power bricks, in two levels of the pri
 
 ## How it works
 
-- Four compartments of the same size, each three slots wide: 216.2 x 188 x 43.66 mm. Two side by side are as wide as the six slots of the rack.
-- A machine slides in from the front, between two guides, up to the rear beam. Two latches on M3 screws keep it in. Turn them up to take it out.
+- Four compartments of the same size, each three slots wide: 215.7 x 188 x 43.66 mm. Two side by side are 1 mm narrower than the six slots of the rack, so that they still go in when the walls come out a little thick.
+- A machine slides in from the front, between two guides, up to a flat stop behind each rear corner. Two latches on M3 screws keep it in. Turn them up to take it out.
 - There is no threaded rod at the front, because a machine of 36 mm cannot pass over it. Bolts hold the walls together there.
 - Two M5 rods per level cross behind the machine. The upper one is bare: a printed tube around it would hang in the air.
-- Each ear is one piece for both levels. Its upper holes are 44.45 mm above the lower ones, as in the rack.
-- There are only 9.2 mm on each side between the compartments and the posts, for the ear and a thin nut. So the rods are not longer than 450 mm, and at the ears the heads of the bolts are outside.
+- Each ear is one piece for both levels. The holes are 465.1 mm apart from left to right, and repeat every 44.45 mm upwards, as in a 19 inch rack. The ears of the older rack (`ears.scad`) are not used: their holes are 458.3 mm apart.
+- There are only 9.7 mm on each side between the compartments and the posts, for the ear and a thin nut. So the rods are not longer than 449 mm, and at the ears the heads of the bolts are outside.
 
 ![A machine slides out](slide%20out.png)
 
@@ -29,7 +29,7 @@ Dell's guide names a brick of 90 W or 130 W for this model, but not its size.
 
 ## Still open
 
-- **Plugs at the rear.** Behind the machine, about 27 mm of height is free between the printed beam and the upper rod. Part of the ports may sit behind one of them.
+- **Plugs at the rear.** Behind the machine, about 27 mm of height is free between the printed beam and the upper rod. Part of the ports may sit behind one of them. The rear stops cover 5 mm at each side.
 - **Air vents.** Their place on the machine is not known yet. The openings in the floor and the walls may have to move.
 - **Feet.** They have to stand on the closed edge of the floor, 30 mm wide.
 - **Latches.** They cover about 6 mm of the lower corners of the front. A port or button there would be in the way.
@@ -45,7 +45,7 @@ Dell's guide names a brick of 90 W or 130 W for this model, but not its size.
 | `brick compartment`, printed | 1 |
 | `left ear` and `right ear`, printed | 1 each |
 | `latch`, printed | 6 |
-| M5 threaded rod, 450 mm, with 2 thin nuts (4 mm) | 4 |
+| M5 threaded rod, 449 mm, with 2 thin nuts (4 mm) | 4 |
 | M5 x 16 button head screw and nut | 6 |
 | M3 x 12 screw and nut | 6 |
 
