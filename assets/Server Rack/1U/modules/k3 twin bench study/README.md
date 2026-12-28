@@ -38,8 +38,9 @@ First estimates, to be confirmed by the person who checks the wiring:
 | Mains inlet | T3.15A, slow | The datasheet gives 2 A at 230 V with full load, and 50 A for a moment when it is switched on. The T2.5A of the case for one board leaves little room. Inlets are often sold with 10 A: replace it |
 | 12 V, one for each board | 4 A | The supply can give 7.7 A and more, too much for the wires and the DUTLink of one board (about 4.6 A at best) |
 | 5 V to the Raspberry Pi | 3 A | The supply can give up to 12 A on 5 V, too much for a thin cable. Its overload protection only looks at the total power |
+| Fixed load on 5 V, only if it is [needed](../k3%20twin%20bench%20case/README.md#first-switch-on) | 2 A | Its own wire from the terminal, for about 1.2 A |
 
-Order on each of the three lines: terminal of the supply, fuse, current sensor, then the board. The fuses belong beside the 5 V and 12 V terminals, in front of the mains cover, so that only a few centimetres of wire come before them. They are not drawn.
+Order on each of the three lines to the boards: terminal of the supply, fuse, current sensor, then the board. The fuses belong beside the 5 V and 12 V terminals, in front of the mains cover, so that only a few centimetres of wire come before them. They are not drawn.
 
 **Pull the mains cord before you change a fuse or open the cover.** The cover closes the mains side only, so it stays on for a 5 V or 12 V fuse.
 
@@ -84,6 +85,7 @@ The rules of [the case for one board](../k3%20bench%20case/README.md#mains-volta
 | INA260 board | 3 |
 | Fuse holder with 4 A fuse, 12 V of each board | 2 |
 | Fuse holder with 3 A fuse, 5 V | 1 |
+| Insulated lever connector with a hole for a probe, for the [first switch-on](../k3%20twin%20bench%20case/README.md#first-switch-on) | 6 |
 | M2.5 spacers, 25 mm, K3 on DUTLink | 8 |
 | M4 spacers, 6 mm, DUTLink | 8 |
 | M2.5 spacers, 5 mm, Raspberry Pi | 4 |

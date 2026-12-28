@@ -67,7 +67,7 @@ Only after the check of the mains wiring, and with the mains cover closed. Pull 
 
 **Why in steps.** The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A. Only then does it promise 4.75 to 5.25 V and 11.2 to 12.8 V. The Raspberry Pi alone may take less, and nobody has measured it here. The 12 V can then be outside, although the supply is good.
 
-**Where to measure.** Cut each 5 V, 12 V and return wire outside the mains cover, behind its fuse if it has one, and join it with an insulated lever connector that has a hole for a probe, six in all. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
+**Where to measure.** Cut each 5 V and 12 V wire behind its fuse, and each return wire outside the mains cover, and join it with an insulated lever connector that has a hole for a probe, six in all. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
 
 1. With the wires to the boards out of the connectors: 5 V and 12 V, roughly right and with the right polarity. The limits above do not count yet.
 2. Is the 5 V within its limits? If not, do not connect the Raspberry Pi: go to the fixed load below.
@@ -76,7 +76,7 @@ Only after the check of the mains wiring, and with the mains cover closed. Pull 
 5. With the first K3, idle and then at full load: 12 V and 5 V. **The second one stays off.**
 6. With both, idle and then at full load: 12 V and 5 V.
 
-**If a voltage is outside its limits, pull the cord and connect nothing more.** A fixed load on the 5 V output can help. One that brings it to the recommended load turns up to 6 W into heat, so it must not touch the plastic. Two separate supplies would need another case. Then start again at step 1.
+**If a voltage is outside its limits, pull the cord and connect nothing more.** A fixed load on the 5 V output can help. One that brings it to the recommended load turns up to 6 W into heat, so it must not touch the plastic. It gets its own wire from the 5 V terminal and its own 2 A fuse beside it, not the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse. Two separate supplies would need another case. Then start again at step 1.
 
 ## Check on the real parts before printing
 
