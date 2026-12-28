@@ -27,6 +27,18 @@ The rack has no screw holes on top, and it stays as it is. The walls of the slot
 
 The outer walls have no bars, although their windows are open too: these bars would stick out 11 mm beside the ears, where the rack is, and their outer screw would be beside the lid. The lid only lies on these two walls. A shorter bar with one screw is not drawn.
 
+## Load, estimated
+
+The `right` part alone was loaded in a simulation with 20 N, about 2 kg: PETG, three walls, 40 % and 100 % infill, held rigidly at its screws. **These are rough estimates, not a proof that the lid holds.** The walls below, the other part, heat and the screws themselves are left out.
+
+| Load on | Bends by, 40 % infill | Bends by, 100 % infill |
+| --- | --- | --- |
+| Front edge, between the bars | 0.4 mm | 0.2 mm |
+| Rear edge, between the bars | 1.1 mm | 0.7 mm |
+| Front right corner | 1.6 mm | 0.9 mm |
+
+The short link at the last screws makes the corner about 7 % stiffer, and changes nothing at the edges. **Do not leave anything on the front right corner:** with 2 kg there for a year, the estimate leaves too little margin (a safety factor of 1.7 to 1.8, where 2 was the target).
+
 ## Mounting
 
 1. Put a nut into each hole on the lower side of the bars, with a drop of glue.
