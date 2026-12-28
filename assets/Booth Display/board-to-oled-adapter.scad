@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 // include <../Server Rack/1U/boards/friendlyelec nanopi duo2 dimensions.scad>
 //include <../Server Rack/1U/boards/mangopi mq-pro dimensions.scad>
 include <../Server Rack/1U/boards/friendlyelec R5s dimensions.scad>

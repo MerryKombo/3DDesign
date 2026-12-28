@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 include <PWM to V dimensions.scad>
 use <../parts/feet.scad>
 use <../parts/generic bracket.scad>
@@ -84,4 +85,4 @@ module PWM_to_V_vertical_bracket() {
 module PWM_to_V_hotShoe_adapter_base() {
     hotshoe_adapter(1);
     color("silver") hotshoe_adapter(hotShoeHeightClearance, true);
-}
+}

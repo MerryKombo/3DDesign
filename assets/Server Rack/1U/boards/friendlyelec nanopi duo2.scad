@@ -6,7 +6,6 @@ use <../parts/dimensions verifier.scad>
 use <../../../Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad>
 use <../utils/intersection.scad>
 include <friendlyelec nanopi duo2 label.scad>
-use <Dimensions_NanoPi_Duo2_V1.0_1807_PCB.scad>
 
 /*
 friendlyelec_nanopi_duo2_feet();

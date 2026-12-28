@@ -1,19 +1,25 @@
 include <SBC_Model_Framework/sbc_models.scad>
 include <NopSCADlib/utils/core/core.scad>
-include <utils.scad>
 
 // sbc("rpi3b+");
 sbc_model = ["rpi3b+"];
 s = search(sbc_model, sbc_data);
 
-// pcb and holes
-// pcbsize_x, pcbsize_y, pcbsize_z, pcbcorner_radius, topmax_component_z, bottommax_component_z
-pcbsize_x = sbc_data[s[0]][1];
-pcbsize_y = sbc_data[s[0]][2];
-pcbsize_z = sbc_data[s[0]][3];
-pcbcorner_radius = sbc_data[s[0]][4];
-sbc_topmax_component_z = sbc_data[s[0]][5];
-// cube([pcbsize_x, pcbsize_y, sbc_topmax_component_z + pcbsize_z]);
+// Layout of sbc_data: model name, list of notes, then 11 values for each part of the board:
+// class, type, pcb id, x, y, z, side, rotation, [size], [data], [mask]
+sbc_board = sbc_data[s[0]];
+function sbc_parts(class) = [for (i = [2 : 11 : len(sbc_board) - 1]) if (sbc_board[i] == class) i];
+
+pcb_index = sbc_parts("pcb")[0];
+pcbsize_x = sbc_board[pcb_index + 8].x;
+pcbsize_y = sbc_board[pcb_index + 8].y;
+pcbsize_z = sbc_board[pcb_index + 8].z;
+pcbcorner_radius = sbc_board[pcb_index + 9][0];
+sbc_topmax_component_z = sbc_board[pcb_index + 9][5];
+// x, y and diameter of each hole
+holes = [for (i = sbc_parts("pcbhole")) [sbc_board[i + 3], sbc_board[i + 4], sbc_board[i + 8][0]]];
+function getHoleSize() = holes[0][2];
+function getHole(holeNumber = 0) = holes[holeNumber];
 echo("pcbsize_x: ", pcbsize_x);
 echo("pcbsize_y: ", pcbsize_y);
 echo("pcbsize_z: ", pcbsize_z);
@@ -22,22 +28,6 @@ echo("sbc_topmax_component_z: ", sbc_topmax_component_z);
 
 module k_sbc() {
     sbc("rpi3b+");
-    sbc_model = ["rpi3b+"];
-    s = search(sbc_model, sbc_data);
-
-    // pcb and holes
-    // pcbsize_x, pcbsize_y, pcbsize_z, pcbcorner_radius, topmax_component_z, bottommax_component_z
-    pcbsize_x = sbc_data[s[0]][1];
-    pcbsize_y = sbc_data[s[0]][2];
-    pcbsize_z = sbc_data[s[0]][3];
-    pcbcorner_radius = sbc_data[s[0]][4];
-    sbc_topmax_component_z = sbc_data[s[0]][5];
-    // cube([pcbsize_x, pcbsize_y, sbc_topmax_component_z + pcbsize_z]);
-    echo("pcbsize_x: ", pcbsize_x);
-    echo("pcbsize_y: ", pcbsize_y);
-    echo("pcbsize_z: ", pcbsize_z);
-    echo("pcbcorner_radius: ", pcbcorner_radius);
-    echo("sbc_topmax_component_z: ", sbc_topmax_component_z);
 }
 
 module label(custom_text = "Dami-1", custom_font_size = 5, custom_plate_thickness = 0.4, custom_text_thickness = 0.8) {
