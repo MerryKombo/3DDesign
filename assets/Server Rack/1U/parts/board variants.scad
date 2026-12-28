@@ -5,9 +5,10 @@
 //     board = [["feet", [[0, 0, 0], [42.11, 0, 0], [0, 40.11, 0], [42.11, 40.11, 0]]], ["size", [48, 46, 2]], ["label", "My board"]];
 //     board_bracket(board);
 //
-// Values, in mm. Only the first two are needed, the others have the defaults below:
+// Values, in mm. feet and size are always needed, the others have the defaults below:
 //   feet    middles of the four holes: front left, front right, rear left, rear right
 //   size    [x, y, z] of the board
+//   lengthFromBoardHarnessToEars, earsHoleDiameter    needed for board_screw_on_plank(): from the outer holes to the screws, and their holes
 //   label   text beside a link of the bracket. No text, no label
 //   labelPlace, labelLength    place along and beside the link from the first hole to the last one, and length
 // "board from variables.scad" makes the list from the variables of a dimension file.
@@ -25,7 +26,7 @@ defaults = [
     ["linkThickness", 3], ["linkHeight", 2],
     ["verifierPlateThickness", 0.4], ["drillTemplateThickness", 1], ["drillTemplateGuideHeight", 20],
     ["hotShoeHeightClearance", 5],
-    ["lengthFromBoardHarnessToEars", 20], ["earsHoleDiameter", 4],     // screws in a plank
+    ["lengthFromBoardHarnessToEars", undef], ["earsHoleDiameter", undef],     // needed for a board on a plank
     ["label", ""], ["plateHeight", 0.4], ["labelHeight", 6], ["labelTextHeight", undef], ["labelScale", 1],
     ["labelPlace", undef], ["labelLength", undef]];     // undef: worked out from the other values
 
@@ -134,6 +135,7 @@ module board_hotShoe_adapter_vertical_90_degrees(board) {
 
 module board_screw_on_plank(board) {
     function v(key) = boardValue(board, key);
+    for (key = ["lengthFromBoardHarnessToEars", "earsHoleDiameter"]) assert(!is_undef(v(key)), str("A board on a plank needs ", key));
     board_bracket(board);
     earsForScrewingIntoAPlank(v("feet"), v("linkThickness"), v("linkHeight"), v("baseSize"), v("baseHeight"), v("totalHeight"), v("holeSize"),
         v("lengthFromBoardHarnessToEars"), v("earsHoleDiameter"), v("footSize"));

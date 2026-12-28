@@ -12,9 +12,13 @@ function boardFromVariables(more = []) = concat(more, [for (e = [
     ["drillTemplateThickness", is_undef(drillTemplateThickness) ? undef : drillTemplateThickness],
     ["drillTemplateGuideHeight", is_undef(drillTemplateGuideHeight) ? undef : drillTemplateGuideHeight],
     ["hotShoeHeightClearance", is_undef(hotShoeHeightClearance) ? undef : hotShoeHeightClearance]
-]) assert(!is_undef(e[1]), str("The dimension file has no ", e[0])) e], [for (e = [
-    // Not every board has these
-    ["lengthFromBoardHarnessToEars", is_undef(lengthFromBoardHarnessToEars) ? undef : lengthFromBoardHarnessToEars],
-    ["earsHoleDiameter", is_undef(earsHoleDiameter) ? undef : earsHoleDiameter],
-    ["label", is_undef(label) ? undef : label], ["plateHeight", is_undef(plateHeight) ? undef : plateHeight]
-]) if (!is_undef(e[1])) e]);
+]) assert(!is_undef(e[1]), str("The dimension file has no ", e[0])) e],
+    // Only for a board on a plank: board_screw_on_plank() stops without them. Not checked here: the rack has an
+    // earsHoleDiameter of its own, which reaches the boards of the switch modules
+    [for (e = [["lengthFromBoardHarnessToEars", is_undef(lengthFromBoardHarnessToEars) ? undef : lengthFromBoardHarnessToEars],
+        ["earsHoleDiameter", is_undef(earsHoleDiameter) ? undef : earsHoleDiameter]]) if (!is_undef(e[1])) e],
+    // Not every board has a label. One of these without the other is a misspelled name
+    bothOrNone("label", is_undef(label) ? undef : label, "plateHeight", is_undef(plateHeight) ? undef : plateHeight));
+function bothOrNone(name1, value1, name2, value2) =
+    assert(is_undef(value1) == is_undef(value2), str("The files of the board have no ", is_undef(value1) ? name1 : name2, ", only ", is_undef(value1) ? name2 : name1))
+    is_undef(value1) ? [] : [[name1, value1], [name2, value2]];
