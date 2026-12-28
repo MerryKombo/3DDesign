@@ -55,6 +55,22 @@ dutlinkScrews = [for (d = dutlinksAt, h = dutlinkHoles) [d.x + h.x, d.y + h.y]];
 piScrews = [for (x = [3.5, 52.5], y = [3.5, 61.5]) [piAt.x + x, piAt.y + y]];
 // Drawing of the RD-125A: four M3 threads in its bottom
 psuScrews = [for (x = [62, 182], y = [9, 89]) [psuAt.x + x, psuAt.y + y]];
+
+// Triangular openings through the sheet and the floor, as in the panels of aircraft. Only below the DUTLinks and the
+// Raspberry Pi: the bottom stays closed below the current sensors, the power supply, its terminals and the inlet
+openBottom = true;
+meshSide = 50; // between the middles of two crossings
+meshRib = 10;  // of the floor
+meshRound = 3; // corners
+sheetBack = 0.5; // the edge of the sheet lies behind the edge of the floor, away from wires
+closedFrom = [coverAt.x - 15, coverAt.y - 15]; // nothing is open to the right of and behind this corner
+// Only within the outline of a board, never below the ways of the cables: a loose wire must not meet the edge of the sheet
+meshAreas = [
+    [dutlinksAt[0] + [4, 0, 0], [caseSeams[0] - rib - gusset[0] - 3, dutlinksAt[0].y + dutlink.y]],
+    [[caseSeams[0] + rib + gusset[0] + 3, dutlinksAt[1].y], [dutlinksAt[1].x + dutlink.x, dutlinksAt[1].y + dutlink.y]],
+    [piAt + [4, 0, 0], [piAt.x + piSize.x, piAt.y + piSize.y - 8]]];
+if (openBottom) echo("The open bottom does not stop flames or hot drips: above wood, put a metal plate below the case with an air gap, or set openBottom = false");
+for (a = meshAreas) assert(a[1].x <= closedFrom.x || a[1].y <= closedFrom.y, "The bottom is open below the mains or the power supply");
 // In the room of the mains, for the ring terminals of the earth wires. A stud pressed into the sheet, flush below: the
 // sheet is the outside of the case, and a bolt with a head there could be loosened while the cover is closed.
 // The hole is a guess, take it from the data sheet of the stud
@@ -200,6 +216,7 @@ module caseBody() {
             at(sensorRests) cylinder(d = 4, h = sensorsAt.z, $fn = 40);
         }
         translate([- 100, - 100, - 1]) cube([700, 600, floorAt + 1]);
+        if (openBottom) translate([0, 0, floorAt - 1]) linear_extrude(floorThickness - floorAt + 1.01) bottomOpenings();
         boltHoles();
         at(concat(sheetScrews, stripScrews, dutlinkScrews)) cylinder(d = m3, h = 30, $fn = 30);
         at(concat(piScrews, sensorScrews)) cylinder(d = m25, h = 30, $fn = 30);
@@ -207,6 +224,21 @@ module caseBody() {
         translate([coverRearScrew[0], depth + 1, coverRearScrew[1]]) rotate([90, 0, 0]) cylinder(d = m3, h = wall + 2, $fn = 30);
     }
 }
+
+module bottomOpenings() offset(r = meshRound) offset(r = - meshRound) difference() {
+    intersection() {
+        union() for (a = meshAreas) translate([a[0].x, a[0].y]) square([a[1].x - a[0].x, a[1].y - a[0].y]);
+        meshTriangles();
+    }
+    // Room for the heads, the nuts and the feet of the boards
+    for (p = concat(sheetScrews, stripScrews)) translate(p) circle(r = 8, $fn = 40);
+    for (p = dutlinkScrews) translate(p) circle(r = 9, $fn = 40);
+    for (p = concat(piScrews, sensorScrews)) translate(p) circle(r = 6.5, $fn = 40);
+    for (p = sensorRests) translate(p) circle(r = 4, $fn = 40);
+}
+module meshTriangles() let (h = meshSide * sqrt(3) / 2, r = (h - 1.5 * meshRib) * 2 / 3)
+    for (row = [0 : ceil(depth / h)], i = [0 : ceil(bodyWidth / meshSide) + 1], up = [0, 1])
+        translate([(i + (row % 2) / 2 + up / 2 - 0.5) * meshSide, row * h + h * (1 + up) / 3]) rotate(up ? - 90 : 90) circle(r = r, $fn = 3);
 
 module at(points) for (p = points) translate([p.x, p.y, 0]) children();
 
@@ -315,6 +347,7 @@ module mainsCover() difference() {
 module metalSheet() translate([0, 0, 0]) linear_extrude(sheetThickness) sheetDrawing();
 module sheetDrawing() difference() {
     translate([1, 1]) square([bodyWidth - 2, depth - 2]);
+    if (openBottom) offset(r = sheetBack) bottomOpenings();
     for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews, coverFeet)) translate(p) circle(d = m3, $fn = 30);
     for (p = concat(piScrews, sensorScrews)) translate(p) circle(d = m25, $fn = 30);
     translate(earthBolt) circle(d = earthStudHole, $fn = 30);
