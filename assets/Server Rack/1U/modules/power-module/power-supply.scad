@@ -12,7 +12,9 @@ include <NopSCADlib/utils/layout.scad>
 include <NopSCADlib/core.scad>
 include <NopSCADlib/vitamins/blowers.scad>
 include <../module-dimensions.scad>
-include <../module.scad>
+include <BOSL2/std.scad>
+// "use": module.scad draws a slot of its own when it is included
+use <../module.scad>
 include <power-supply-dimensions.scad>
 
 include <../../utils/hexgrid.scad>
