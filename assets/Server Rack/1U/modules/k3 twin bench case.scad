@@ -16,9 +16,10 @@ part = "assembly"; // ["assembly", "inside", "apart", "front left", "front right
 // the power supply (psu), its terminals (terminalsTop, terminalsGap, terminalsLength), the edge of its metal lid (lidEdge).
 // Correct them in the study, then set this to true. It also makes the gaps of the cover smaller
 measured = false;
-// Look at the label of the real supply: are L and N beside the rear wall? If not, set this to false. No size corrects it:
-// the cover would leave L and N open, so the supply has to be placed in another way and the cover drawn again
-mainsAtRear = true;
+// Look at the label of the real supply: are L and N beside the rear wall? Set this to true only after you saw it. If they
+// are not, no size corrects it: the cover would leave L and N open, so the supply has to be placed in another way and the
+// cover drawn again
+mainsAtRear = undef;
 
 printerMaxSize = 300;
 panelThickness = 5;
@@ -133,8 +134,9 @@ assert(min(rearBolts) >= rearRibFrom + 7 && max(rearBolts) <= depth - postDepth 
 for (b = concat(frontBolts, frontKeys), g = frontGussets) assert(b < g ? g - b >= 9 : b - g - gusset[1] >= 8, str("A gusset is too close to a nut or a key: ", b, " ", g));
 for (s = lidScrews, w = frontWindows) assert(s.y > 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
 for (s = lidScrews, w = rearWindows) assert(s.y < depth - 20 || s.x + bossWidth / 2 <= w[0] || s.x - bossWidth / 2 >= w[1], str("An opening is under a screw of the lid: ", s));
-assert(mainsAtRear, "DO NOT PRINT THE MAINS COVER: L and N are on the other side of this power supply, the cover would leave them open");
-assert(measured || part == "assembly" || part == "inside" || part == "apart" || part == "none", "DO NOT PRINT OR CUT ANY PART YET: check the holes, the size of the power supply and its terminals on the real parts first, see measured");
+onlyPicture = part == "assembly" || part == "inside" || part == "apart" || part == "none";
+assert(onlyPicture || mainsAtRear == true, "DO NOT PRINT OR CUT ANY PART YET: look on which side of the real power supply L and N are, see mainsAtRear. On the wrong side, the mains cover leaves them open");
+assert(onlyPicture || measured, "DO NOT PRINT OR CUT ANY PART YET: check the holes, the size of the power supply and its terminals on the real parts first, see measured");
 
 if (part == "assembly" || part == "inside") {
     fourParts();

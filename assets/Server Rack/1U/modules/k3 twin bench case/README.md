@@ -4,7 +4,7 @@
 
 A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%20study/README.md): four printed parts on one metal sheet, closed by a [lid of links](../k3%20twin%20bench%20lid/README.md). Model: [`k3 twin bench case.scad`](../k3%20twin%20bench%20case.scad).
 
-**A draft, not to print yet.** Nothing is measured on real parts and nothing was printed. The model only exports the parts after `measured` is set to `true`.
+**A draft, not to print yet.** Nothing is measured on real parts and nothing was printed. The model only exports the parts after `measured` and `mainsAtRear` are set to `true`.
 
 **This case carries mains voltage.** Read [Mains voltage](#mains-voltage) before you wire anything.
 
@@ -60,7 +60,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 ## Check on the real parts before printing
 
 - The holes of the DUTLink, of the Raspberry Pi, of the current sensors (from [the board file](https://github.com/adafruit/Adafruit-INA260-PCB)) and of the power supply (four M3 threads).
-- **On which side of the power supply L and N are.** The model has them beside the rear wall, from a photo. On the other side, they would be outside the mains cover, and no other size corrects this: do not print the case, set `mainsAtRear = false` and the model stops.
+- **On which side of the power supply L and N are.** The model has them beside the rear wall, from a photo. On the other side, they would be outside the mains cover, and no other size corrects this: do not print the case then. The model exports no part before you confirm the side with `mainsAtRear = true`.
 - For the mains cover: length, width and height of the power supply (`psu`), the edge of its metal lid (`lidEdge`, 16 mm from the terminal end), the top and the length of its terminal block (`terminalsTop`, 22 mm, a guess, and `terminalsLength`, 18 mm) and the middle of the gap between the terminals 3 and 4 (`terminalsGap`, 41.3 mm from the side of terminal 1). The front wall of the cover goes down in this gap. Correct them in the [study model](../k3%20twin%20bench%20study.scad).
 - The opening for the inlet, now upright, and its two screws.
 - The room for the plugs at the front, between the bars.
