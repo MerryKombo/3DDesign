@@ -64,10 +64,11 @@ meshRib = 10;  // of the floor
 meshRound = 3; // corners
 sheetBack = 0.5; // the edge of the sheet lies behind the edge of the floor, away from wires
 closedFrom = [coverAt.x - 15, coverAt.y - 15]; // nothing is open to the right of and behind this corner
+// Only within the outline of a board, never below the ways of the cables: a loose wire must not meet the edge of the sheet
 meshAreas = [
-    [[wall + 9, 18], [caseSeams[0] - rib - gusset[0] - 3, caseSeams[2] - 17]],
-    [[caseSeams[0] + rib + gusset[0] + 3, 18], [bodyWidth - wall - 9, caseSeams[2] - 17]],
-    [[wall + 9, caseSeams[2] + 17], [sensorsAt.x - 5, depth - wall - 9]]];
+    [dutlinksAt[0] + [4, 0, 0], [caseSeams[0] - rib - gusset[0] - 3, dutlinksAt[0].y + dutlink.y]],
+    [[caseSeams[0] + rib + gusset[0] + 3, dutlinksAt[1].y], [dutlinksAt[1].x + dutlink.x, dutlinksAt[1].y + dutlink.y]],
+    [piAt + [4, 0, 0], [piAt.x + piSize.x, piAt.y + piSize.y - 8]]];
 if (openBottom) echo("The open bottom does not stop flames or hot drips: above wood, put a metal plate below the case with an air gap, or set openBottom = false");
 for (a = meshAreas) assert(a[1].x <= closedFrom.x || a[1].y <= closedFrom.y, "The bottom is open below the mains or the power supply");
 // In the room of the mains, for the ring terminals of the earth wires. A stud pressed into the sheet, flush below: the
@@ -226,7 +227,7 @@ module caseBody() {
 
 module bottomOpenings() offset(r = meshRound) offset(r = - meshRound) difference() {
     intersection() {
-        union() for (a = meshAreas) translate(a[0]) square(a[1] - a[0]);
+        union() for (a = meshAreas) translate([a[0].x, a[0].y]) square([a[1].x - a[0].x, a[1].y - a[0].y]);
         meshTriangles();
     }
     // Room for the heads, the nuts and the feet of the boards

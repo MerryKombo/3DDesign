@@ -17,7 +17,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 | Front left, front right | 221 x 227 mm (with its keys) and 263 x 227 mm, 86 mm high |
 | Rear left, rear right | 153 x 134 mm and 287 x 134 mm, 78 mm high |
 | Mains cover | 94 x 67 mm, 74 mm high, printed upside down |
-| Metal sheet | 438 x 354 x 2 mm, aluminium, about 650 g with its openings |
+| Metal sheet | 438 x 354 x 2 mm, aluminium, about 700 g with its openings |
 
 - The longest part needs a plate of 300 mm. A wide brim does not fit beside it.
 - All parts stand on their floor. The upper edges of the openings are bridges, up to 54 mm long.
@@ -36,21 +36,21 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 
 ![The case from below](below.png)
 
-Triangular openings go through the sheet and the printed floor, below the two boards and the Raspberry Pi: about 350 cm2, a quarter of the bottom. **The bottom stays closed below the power supply, its terminals and the inlet**, with 15 mm more around them. The model stops with an error if an opening gets there. It is closed below the current sensors too, so that a loose 5 V or 12 V wire there does not meet the edge of the earthed sheet.
+Triangular openings go through the sheet and the printed floor, only within the outlines of the two DUTLinks and of the Raspberry Pi: about 260 cm2, a sixth of the bottom. **The bottom stays closed below the power supply, its terminals and the inlet**, with 15 mm more around them. The model stops with an error if an opening gets there. It is closed below the current sensors and below all ways of the cables too, so that a loose 5 V or 12 V wire does not meet the edge of the earthed sheet.
 
 - **Leave air below the case:** feet, or a gap to what is below. On a flat shelf the openings do nothing. How much cooler the boards get is not known.
 - **An open bottom does not stop flames or hot plastic that drips from a burning board or wire.** On or above wood, as in a LACK table, put a metal plate below the case with an air gap between them, or set `openBottom = false`.
-- The openings of the sheet are 0.5 mm larger on each side than those of the floor, so a wire touches plastic first. Take the burrs off the metal all the same, and tie the cables so that none hangs through.
+- The openings of the sheet are 0.5 mm larger on each side than those of the floor, so a wire touches plastic first. Take the burrs off the metal all the same, and tie the cables so that none gets below a board.
 - Let the shop that cuts the sheet make the openings too, from `part = "sheet drawing"`, exported as DXF. For a closed bottom, set `openBottom = false`.
 
 Bending of the sheet alone, calculated as a thin plate (aluminium, 70000 N/mm2) that is held at its edge, not measured. The printed floor comes on top of this, and is not counted because it is cut into four parts:
 
 | Load | Closed sheet | With openings |
 | --- | --- | --- |
-| 10 N (about 1 kg) in the middle | 0.33 mm | 0.57 mm |
-| 1 kg on each of the two boards | 0.26 mm | 0.45 mm |
+| 10 N (about 1 kg) in the middle | 0.33 mm | 0.54 mm |
+| 1 kg on each of the two boards | 0.26 mm | 0.42 mm |
 
-Metal rods are not needed for this. An M5 rod from front to rear in the middle would take the 0.57 mm down to 0.49 mm at best, a smooth steel rod of 8 mm to 0.16 mm.
+Metal rods are not needed for this. An M5 rod from front to rear in the middle would take the 0.54 mm down to 0.47 mm at best, a smooth steel rod of 8 mm to 0.16 mm.
 
 ## Order of assembly
 
