@@ -18,6 +18,8 @@ render() {
     if [ "$type" = PNG ]; then
         command=(xvfb-run -a openscad "--imgsize=1920,1080")
     fi
+    # Left by an interrupted run: it must not pass for the result of this one
+    rm -f "$partial"
     messages=$(timeout "$limit" "${command[@]}" -o "$partial" "$file" 2>&1) || code=$?
     if [ "$code" = 0 ] && [ ! -s "$partial" ]; then
         code=1 messages="ERROR: openscad wrote no file"
