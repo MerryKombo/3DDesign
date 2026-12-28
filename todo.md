@@ -23,7 +23,6 @@
 ##### Power Supply Module
 
 - Design an end side blocker pad for the threaded rod hosting the two nuts for the X rods and finishing the Y rod (sort of an ear for the rear, so a rearear? ;-) )
-- Reinforce the feet of the blower (triangles like the PCB adapters, or truss, or whatever)
 
 ##### Fan Module
 
@@ -55,6 +54,7 @@
 
 - Find a 43mm 10A+ power supply (Mean Well PD-150-12, 38 mm high)
 - Make a specific module for the power supply (`power-module/power-supply.scad`)
+- Reinforce the feet of the blower with triangles (`powerSupplyRearBlowerFootRibs`, not tested in print)
 - Add a rear wall to support the IEC plug
 - Get the threaded rod hole to get up to front
 - Add a side wall to support the PSU
