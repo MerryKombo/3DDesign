@@ -60,6 +60,7 @@ The inlet and three terminals of the power supply carry mains voltage. These poi
 | M2.5 spacers, 25 mm, with screws, K3 on the DUTLink | 4 |
 | M4 x 16 screws and nuts, seam of the two halves | 6 |
 | M5 threaded rod, 438 mm, and 2 nuts (inside the walls: a rack leaves 5 mm per side) | 1 |
+| [Lid](../k3%20bench%20lid/README.md), printed in two parts, with 7 M3 x 16 and 5 M3 x 8 countersunk screws and nuts | 1 |
 | Fuse T2.5A, 250 V, for the inlet (estimate, see above) | 1 |
 | Cable ties, 2.5 mm, for the 5 V and 12 V cables | 2 |
 
@@ -78,6 +79,7 @@ Without mains, of course: the cord stays out until the check above is done.
 7. Slide the three nuts into the cover and lower it. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. Do not force it, and do not file it. Fix its three screws.
 8. Tighten the two cable ties around the wires.
 9. Bolt the two halves together, mount the boards and connect them.
+10. Slide the seven nuts for the lid into the blocks at the walls, a drop of glue keeps them there. Lay the lid in and screw it on.
 
 ## To measure before printing
 

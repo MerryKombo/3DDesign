@@ -125,16 +125,31 @@ m3Nut = 5.8;
 seamWall = 4;
 seamFront = [0, 24];
 seamRear = [212, depth];
-seamBolts = [[14, 12, 24], [226, 12, 24], [240, 40, 40], [240, 78, 78]];
+seamBolts = [[14, 12, 24], [226, 12, 24], [240, 40, 40], [240, 70, 70]];
 rod = [8, caseHeight - 8];
 // The nuts are inside the walls: a rack leaves only 5 mm on each side
 rodNut = [13, 6];
+
+// The lid of "k3 bench lid.scad" lies between the walls, behind the blocks of the rod, and is as high as the front panel
+lidThickness = 8;
+lidBottom = caseHeight - lidThickness;
+lidGap = 0.3;
+lidFrom = [wall + lidGap, 16.4];
+lidScrewAt = 8.3; // from the inside of a wall
+bossWidth = 11;
+bossDepth = 12.5;
+// Where the wall is closed below the lid. [x, y, direction from the wall]. None at the rear right, the cover is there
+lidScrews = concat(
+    [for (y = [26, 130, 236]) [wall + lidScrewAt, y, - 90]],
+    [for (y = [26, 116]) [bodyWidth - wall - lidScrewAt, y, 90]],
+    [for (x = [112, 323.7]) [x, depth - wall - lidScrewAt, 180]]);
 
 assert(halfWidth + earWidth <= printerMaxSize && depth + panelThickness <= printerMaxSize, "A half does not fit on the printer");
 assert(coverTop + 2 < caseHeight, "The cover is too high");
 assert(inletAt.z + iec_width(inlet) / 2 < coverTop - coverWall, "The cover does not clear the inlet");
 assert(partitionRear + coverWall + 8 < depth - iec_spade_depth(inlet) - 5, "The partition is too close to the inlet");
 assert(coverAt.x + cover.x < bodyWidth - dutlinkAt.x - dutlink.x - 2, "The cover touches the DUTLink");
+assert(coverTop + 3 < lidBottom, "The cover touches the lid");
 assert(piAt.x >= wall + piPlugs, "No room for the plugs of the Raspberry Pi");
 assert(measured || part == "assembly" || part == "inside" || part == "none", "DO NOT PRINT OR CUT ANY PART YET: measure the real parts first, see measured");
 if (!measured) echo("Not measured: only pictures, no parts to print or cut");
@@ -169,7 +184,8 @@ module caseBody() {
             // Seam: both halves get a wall, only where no board is above the floor
             translate([halfWidth - seamWall, seamFront[0], 0]) cube([2 * seamWall, seamFront[1], 30]);
             translate([halfWidth - seamWall, seamRear[0], 0]) cube([2 * seamWall, 25, 30]);
-            translate([halfWidth - seamWall, depth - 20, 0]) cube([2 * seamWall, 20, caseHeight]);
+            translate([halfWidth - seamWall, depth - 20, 0]) cube([2 * seamWall, 20 - wall, lidBottom]);
+            for (s = lidScrews) lidBoss(s);
             // Around the rod
             for (x = [0, bodyWidth - 12]) translate([x, 0, rod[1] - 8]) cube([12, 16, caseHeight - rod[1] + 8]);
             translate([halfWidth - 12, 0, rod[1] - 8]) cube([24, 16, caseHeight - rod[1] + 8]);
@@ -191,6 +207,7 @@ module caseBody() {
         for (b = seamBolts, z = [b[1], b[2]]) translate([halfWidth, b[0], z]) rotate([0, 90, 0]) cylinder(d = m4, h = 40, center = true, $fn = 30);
         translate([- 1, rod[0], rod[1]]) rotate([0, 90, 0]) cylinder(d = m5, h = bodyWidth + 2, $fn = 40);
         for (x = [- 1, bodyWidth - rodNut[1]]) translate([x, rod[0], rod[1]]) rotate([0, 90, 0]) cylinder(d = rodNut[0], h = rodNut[1] + 1, $fn = 60);
+        for (s = lidScrews) lidBossHoles(s);
         // Screws from the top, nuts under the floor. Deep enough for the whole nut on an M3 x 10 and on an M2.5 x 8
         at([for (h = dutlinkHoles) dutlinkAt + h]) screwAndNut(m3, m3Nut, 3.6);
         at(piHoles) screwAndNut(m25, m25Nut, 3.6);
@@ -199,6 +216,32 @@ module caseBody() {
         for (x = [175 : 14 : 203], y = [80, 140]) translate([x, y, - 1]) cube([7, 45, floorThickness + 2]);
     }
 }
+
+// Under a screw of the lid, on the wall, with a slope below
+module lidBossPlace(s) translate([s.x, s.y, 0]) rotate(s.z) translate([0, - lidScrewAt, 0]) children();
+module lidBoss(s) lidBossPlace(s) hull() {
+    translate([- bossWidth / 2, - 0.1, lidBottom - 9]) cube([bossWidth, bossDepth + 0.1, 9]);
+    translate([- bossWidth / 2, - 0.1, lidBottom - 9 - bossDepth]) cube([bossWidth, 0.1, 9]);
+}
+// M3 x 16 from above, the nut slides in from the inside
+module lidBossHoles(s) lidBossPlace(s) {
+    translate([0, lidScrewAt, lidBottom - 9.5]) cylinder(d = m3, h = 20, $fn = 30);
+    translate([0, lidScrewAt, lidBottom - 6]) {
+        rotate(30) cylinder(d = m3Nut / cos(30), h = 2.8, $fn = 6); // a corner first, as the nut slides in
+        translate([- m3Nut / 2, 0, 0]) cube([m3Nut, 20, 2.8]);
+    }
+}
+
+// For the lid
+function lidPlace() = [lidFrom.x, lidFrom.y, lidBottom];
+function lidRoom() = [bodyWidth - 2 * lidFrom.x, depth - wall - lidGap - lidFrom.y, lidThickness];
+function lidScrewPlaces() = [for (s = lidScrews) [s.x, s.y] - lidFrom];
+// Middle of the fan: corner of the K3 plus the place of the fan in "bananapi bpi-sm10 mockup.scad"
+function lidFan() = [k3At.x, k3At.y] + [48.4, 58.7] - lidFrom;
+function lidAboveFan() = lidBottom - (k3At.z + size.z + height[0]);
+function lidAboveCover() = lidBottom - coverTop;
+// Corners of the cover of the mains
+function lidMains() = [[bodyWidth - coverAt.x - cover.x, coverAt.y] - lidFrom, [bodyWidth - coverAt.x, coverAt.y + cover.y] - lidFrom];
 
 module screwAndNut(hole, nut, nutHeight) {
     translate([0, 0, - 1]) cylinder(d = hole, h = 30, $fn = 40);
