@@ -2,7 +2,7 @@
 
 A two-part case for a 78 x 66 mm board with a WT32-ETH01 module on sockets. Model: [`hp48 bridge enclosure.scad`](hp48%20bridge%20enclosure.scad), choose what to show or export with `part`.
 
-**Nothing here is measured on a real board, and nothing is printed.** The model refuses to export the base and the lid until `measured = true`.
+**Nothing here is measured on a real board, and nothing is printed.** The model refuses to export the base or the lid as a part to print until `measured = true`. The default view shows the whole case with blocks for the board: do not print it.
 
 ![Open](open.png)
 ![From below](under.png)

@@ -92,6 +92,9 @@ assert(headRecess[1] - head[1] - capStem[1] >= 0.15, "The caps touch the screw h
 assert(screwSeat < - 2, "Too little plastic between the screw heads and the board");
 assert(jackOut >= gap + wall, "The jack ends inside the wall: a plug may not reach it");
 assert(moduleLift >= 0, "moduleLift cannot be negative");
+parts = ["assembly", "closed", "base", "lid", "cap", "check", "check screws", "none"];
+assert(len([for (p = parts) if (p == part) p]) == 1, str("Unknown part: ", part));
+// The assembly stays open to all: the gallery draws it, with the board in it. It is not for printing.
 assert(measured || (part != "base" && part != "lid"), "DO NOT PRINT YET: measure the module first, see measured");
 
 if (part == "base") translate([0, 0, - bottom]) base();
@@ -212,7 +215,8 @@ module boardBlocks(lift) {
         block([62.95, 67.5], [31.05, 36.95], [on, 7.6]);         // J6, 4.5 V [model]
     }
     color("firebrick") {
-        block([11.45, 36.85], [4.6, 55.5], [8.6 + lift, 13.7 + lift]); // module [model]
+        // Module [model]: 16.55 to 11.45 below the top of its jack, so it moves with jackTop
+        block([11.45, 36.85], [4.6, 55.5], [jackTop - 16.55 + lift, jackTop - 11.45 + lift]);
         block([48.9, 65.1], [44.5, 57.5], [on, 13.5]);           // T1 [sheet]
     }
     color("dimgray") {
