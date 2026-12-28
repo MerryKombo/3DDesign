@@ -233,6 +233,7 @@ module lidBossHoles(s) lidBossPlace(s) {
 }
 
 // For the lid
+function caseMeasured() = measured;
 function lidPlace() = [lidFrom.x, lidFrom.y, lidBottom];
 function lidRoom() = [bodyWidth - 2 * lidFrom.x, depth - wall - lidGap - lidFrom.y, lidThickness];
 function lidScrewPlaces() = [for (s = lidScrews) [s.x, s.y] - lidFrom];

@@ -70,16 +70,17 @@ The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch it
 
 Without mains, of course: the cord stays out until the check above is done.
 
-1. Lay the plate as it will lie in the case, and look at it from the front of the case: the hole of the earth bolt is at the rear right, and the terminals of the power supply will face the rear, away from you. **Left and right are always seen from there.** Draw two lines on the plate, where the inner walls of the cover come down: one 43 mm from the right edge, from the power supply to 45 mm before the rear edge, and one from there to the left edge, 45 mm from the rear edge. **No wire may lie across these lines.** The model prints both distances (`Lines on the metal plate`): use those if you changed a size. The mains wires stay on the right and behind them, the 5 V and 12 V wires on the other side.
-2. Fix the power supply and the earth bolt on the plate, then the plate in the right half.
-3. Mount the inlet with the fuse of the parts list, not the one it came with. Lead its live and neutral wires to the right wall, through the P-clip, then forward to the terminals 1 and 2.
-4. Earth: one wire from the earth pin of the inlet to the bolt, a second one from the bolt to terminal 3. Fit the second washer and nut, and tighten them while you hold the first nut.
-5. Tie the mains wires together just before the terminals, and measure the earth resistance (see "Check" above), now that everything can be reached.
-6. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, not to the boards. Put two cable ties in the slots of the cover, still open, and pass the free ends of the wires through its hole.
-7. Slide the three nuts into the cover and lower it. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. Do not force it, and do not file it. Fix its three screws.
-8. Tighten the two cable ties around the wires.
-9. Bolt the two halves together, mount the boards and connect them.
-10. Slide the seven nuts for the lid into the blocks at the walls, a drop of glue keeps them there. Lay the lid in and screw it on.
+1. Before anything else is in the case, push the seven nuts for the lid into the blocks at the walls, from the inside, each with a drop of glue. Let the glue dry, and pull at every nut: one that falls out later can land in the power supply.
+2. Lay the plate as it will lie in the case, and look at it from the front of the case: the hole of the earth bolt is at the rear right, and the terminals of the power supply will face the rear, away from you. **Left and right are always seen from there.** Draw two lines on the plate, where the inner walls of the cover come down: one 43 mm from the right edge, from the power supply to 45 mm before the rear edge, and one from there to the left edge, 45 mm from the rear edge. **No wire may lie across these lines.** The model prints both distances (`Lines on the metal plate`): use those if you changed a size. The mains wires stay on the right and behind them, the 5 V and 12 V wires on the other side.
+3. Fix the power supply and the earth bolt on the plate, then the plate in the right half, while the left half is still off. The blocks for the lid are in the way if you lower it straight: hold it 15 mm further to the left and 15 mm further to the front, lower it below the blocks to about 8 mm above the floor, move it to the rear, then to the right, and lay it down.
+4. Mount the inlet with the fuse of the parts list, not the one it came with. Lead its live and neutral wires to the right wall, through the P-clip, then forward to the terminals 1 and 2.
+5. Earth: one wire from the earth pin of the inlet to the bolt, a second one from the bolt to terminal 3. Fit the second washer and nut, and tighten them while you hold the first nut.
+6. Tie the mains wires together just before the terminals, and measure the earth resistance (see "Check" above), now that everything can be reached.
+7. Connect the 5 V and 12 V wires to the terminals 4 to 7 only, not to the boards. Put two cable ties in the slots of the cover, still open, and pass the free ends of the wires through its hole.
+8. Slide the three nuts into the cover and lower it. It must go down by its own weight: if it stops, look for a wire below its walls, then for a side of the power supply that it touches. Do not force it, and do not file it. Fix its three screws.
+9. Tighten the two cable ties around the wires.
+10. Bolt the two halves together, mount the boards and connect them.
+11. Lay the lid in and screw it on. The nuts must not turn or come loose.
 
 ## To measure before printing
 

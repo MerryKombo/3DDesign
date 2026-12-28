@@ -44,6 +44,8 @@ echo(EDGES = concat(border, links));
 echo(SPOKES = [spokes]);
 echo(JOINTS = linkLidJoints(benchLid));
 linkLidCheck(benchLid);
+// The ring, the screws and the size come from the case
+assert(caseMeasured() || (part != "left" && part != "right"), "DO NOT PRINT THE LID YET: measure the real parts first, see measured in k3 bench case.scad");
 
 if (part == "assembly") { assembly(); translate(lidPlace()) lid(); }
 else if (part == "apart") lid(20);
