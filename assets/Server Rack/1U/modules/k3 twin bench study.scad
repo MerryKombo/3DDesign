@@ -37,7 +37,7 @@ dutlinkStandoff = 6;
 stackSpacer = 25;
 frontCables = 30;
 rearCables = 35;
-// Between the two boards, and on the right of the second one: ways for cables from the front to the rear
+// Between the two boards (room for a seam of the printed case), and on the right of the second one: ways for cables from the front to the rear
 middleWay = 40;
 dutlinksAt = [for (i = [0, 1]) [wall + 5 + i * (dutlink.x + middleWay), frontCables + 5, floorThickness + dutlinkStandoff]];
 k3sAt = [for (d = dutlinksAt) [d.x + dutlinkK3Hole.x - holesOffset.x, d.y + dutlinkK3Hole.y - holesOffset.y, d.z + dutlink.z + stackSpacer]];
@@ -109,6 +109,12 @@ for (i = [0:len(parts) - 1]) {
     assert(inside(p), str(p[0], " is outside the bench"));
     for (j = [i + 1:1:len(parts) - 1]) assert(overlap(p, parts[j]) <= 0.001, str(p[0], " touches ", parts[j][0]));
 }
+// Air slots at the front right, 5 mm wide, as many as fit before the side wall
+frontSlotsFrom = dutlinksAt[1].x + dutlink.x + 8;
+frontSlotsAt = [for (x = [frontSlotsFrom:10:bodyWidth - wall - 10]) x];
+assert(len(frontSlotsAt) > 0 && max(frontSlotsAt) + 5 <= bodyWidth - wall - 5, "A front air slot is too close to the side wall");
+echo("Front air slots at", frontSlotsAt);
+
 assert(depth - inletDepth > mainsFrom + 3, "The contacts of the inlet are not in the room of the mains");
 assert(inletAt.x - inletSize.x / 2 > coverAt.x + 3 && inletAt.x + inletSize.x / 2 < psuAt.x - 20, "The inlet is not in front of the free room beside the terminals");
 assert(coverEnd - coverWall >= psuAt.x + terminalsLength, "The cover does not reach over the terminals");
@@ -151,7 +157,7 @@ module enclosure() {
         // Ports of the K3 and cables of the DUTLink
         for (d = dutlinksAt) translate([d.x + 5, - 10, floorThickness + 4]) cube([dutlink.x - 10, 20, panelHeight - floorThickness - 9]);
         // Air: front right, along the right wall beside the power supply, and behind it
-        for (i = [0:4]) translate([dutlinksAt[1].x + dutlink.x + 8 + i * 10, - 10, floorThickness + 5]) cube([5, 20, panelHeight - 13]);
+        for (x = frontSlotsAt) translate([x, - 10, floorThickness + 5]) cube([5, 20, panelHeight - 13]);
         for (i = [0:8]) translate([bodyWidth - 10, psuAt.y + 6 + i * 10, floorThickness + 8]) cube([20, 5, panelHeight - 20]);
         for (i = [0:15]) translate([rearSlotsFrom + i * 10, depth - 10, floorThickness + 8]) cube([5, 20, panelHeight - 20]);
         translate([inletAt.x - inletCutout.x / 2, depth - 10, inletAt.z - inletCutout.y / 2]) cube([inletCutout.x, 20, inletCutout.y]);

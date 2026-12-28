@@ -6,7 +6,7 @@ The case for [two K3 boards](../k3%20twin%20bench%20study/README.md) is too larg
 
 **Not printed and not tested yet.** The sizes are chosen for a first try.
 
-**Where this seam fits:** it is 38 mm wide and 20 mm high above the floor, so it can only run where no board lies. In the case, that is the seam from the front to the middle, between the two DUTLinks: they must be 40 mm apart, not 20 mm as in the study, and there is room for that. The seam between the front and the rear crosses the cables behind the DUTLinks and needs another shape, which this piece does not test.
+**Where this seam fits:** it is 38 mm wide and 20 mm high above the floor, so it can only run where no board lies. In the case, that is the seam from the front to the middle, between the two DUTLinks: the study leaves 40 mm there for it. The seam between the front and the rear crosses the cables behind the DUTLinks and needs another shape, which this piece does not test.
 
 ## Print
 

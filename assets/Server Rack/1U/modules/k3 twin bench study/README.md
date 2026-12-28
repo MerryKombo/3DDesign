@@ -12,7 +12,7 @@ Two K3 boards, each on its own [DUTLink](https://github.com/jumpstarter-dev/dutl
 | Depth | 250 mm | 350 mm |
 | Power supply | Mean Well RD-65A, 3 A at 12 V | Mean Well RD-125A, 7.7 A at 12 V |
 | Free height above the K3 fans | 22.6 mm | 22.6 mm |
-| Printed case | 2 parts | 4 parts, cut between the components, not drawn yet; the largest would be about 265 x 225 mm with its rack ear |
+| Printed case | 2 parts | 4 parts, cut between the components, not drawn yet; the largest, at the rear right, would be about 295 x 130 mm, or 280 mm long with a narrower mains cover |
 
 ![From above, without the cover](top.png)
 
