@@ -65,22 +65,24 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 
 Only after the check of the mains wiring, and with the mains cover closed. Pull the mains cord before you connect or disconnect anything.
 
-**Why in steps.** The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A. Only then does it promise 4.75 to 5.25 V and 11.2 to 12.8 V. The Raspberry Pi alone may take less, and nobody has measured it here. The 12 V can then be outside, although the supply is good.
+**Why in steps.** The datasheet recommends more than 15 % of the rated current on the 5 V output, about 1.2 A. Only then does it promise its tolerances. The Raspberry Pi alone may take less, and nobody has measured it here. The voltages can then be off, although the supply is good.
 
 **Where to measure.** Cut each 5 V and 12 V wire behind its fuse, and each return wire outside the mains cover, and join it with an insulated lever connector that has a hole for a probe, six in all. Fix them away from the boards and the metal. They are not drawn in the model. They stay in place, so you can measure under load without touching a plug, and no bare wire end lies in the case: a 12 V end that touches a board can destroy it.
 
-1. With the wires to the boards out of the connectors: 5 V and 12 V, roughly right and with the right polarity. The limits of the datasheet do not count without load.
-2. Is the 5 V between 4.75 and 5.25 V? The Raspberry Pi needs that, whatever the datasheet promises. If not, do not connect it yet: see below.
+**The limits for every step below: 5 V between 4.75 and 5.25 V, for the Raspberry Pi, and 12 V between 11.2 and 12.8 V,** the tolerance in the datasheet. Which range the K3 accepts was not checked.
+
+1. With the wires to the boards out of the connectors: 5 V and 12 V. The polarity must be right. The 12 V may still be outside its limits.
+2. Is the 5 V within its limits? If not, do not connect the Raspberry Pi yet: see below.
 3. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. The current sensors can read it, or an ammeter in the 5 V wire.
-4. Is the 12 V within its limits now? If not, do not connect a K3.
+4. Are both within their limits now? If not, do not connect a K3: see below.
 5. With the first K3, idle and then at full load: 12 V and 5 V. **The second one stays off.**
 6. With both, idle and then at full load: 12 V and 5 V.
 
-**If a voltage is outside its limits, pull the cord and connect nothing more.** Then, in this order:
+**If a voltage is outside these limits, except the 12 V in step 1, pull the cord and connect nothing more.** Then, in this order:
 
-- **First a fixed load on the 5 V output,** whichever voltage is wrong, also when nothing else is connected yet. Without enough load, a good supply can be outside. One that brings it to 1.2 A turns up to 6 W into heat, so it must not touch the plastic. It gets its own pair of wires from the terminals and its own 2 A fuse beside them, not the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
-- **Only if the 5 V is still wrong with this load:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. Leave the load connected. It may change the 12 V too.
-- **If the 12 V is still wrong with this load,** do not connect a K3. Two separate supplies would need another case.
+- **First a fixed load on the 5 V output,** whichever voltage is outside, also when nothing else is connected yet. Without enough load, that can happen to a good supply. One that brings it to 1.2 A turns up to 6 W into heat, so it must not touch the plastic. It gets its own pair of wires from the terminals and its own 2 A fuse beside them, not the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
+- **Only if the 5 V is still outside its limits with this load:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. Leave the load connected. It may change the 12 V too.
+- **If the 12 V is still outside its limits with this load,** do not connect a K3. Two separate supplies would need another case.
 
 Then start again at step 1, with the load connected. **Whenever the mains cover was off, have the mains wiring checked again before the cord goes in.**
 
