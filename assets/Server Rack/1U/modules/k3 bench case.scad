@@ -46,6 +46,11 @@ psuScrews = [for (v = [31, 31 + 33]) [psuAt.x + v, psuRear - 4.5 - 73.5]];
 terminalsSplit = psuAt.x + 38.5;
 // The screws of the terminals are within 17 mm of the rear edge of the supply
 terminalsLength = 17;
+// The metal lid of the supply ends here, from the same edge. Scaled from the side view of the drawing, no number there:
+// to be measured. The wall between the terminals must pass beside it
+lidEdge = 14.5;
+// Around the supply, in the front of the cover: its size varies by 1 mm. A foam strip closes this gap
+psuPlay = 1.2;
 // Top of the terminal block, from the bottom of the supply. NOT IN THE DATASHEET, to be measured: the wall between
 // the terminals 3 and 4 goes down to it
 terminalBlockHeight = 20;
@@ -87,7 +92,9 @@ k3At = [dutlinkAt.x + dutlinkK3Hole.x - holesOffset.x, dutlinkAt.y + dutlinkK3Ho
 // Turned: USB and Ethernet to the front
 piSize = [56, 85, 17.5];
 piStandoff = 5;
-piAt = [dutlinkAt.x + dutlink.x + 12, 45, floorThickness + piStandoff];
+// Its power, HDMI and audio sockets look at the DUTLink: room for the plugs
+piPlugs = 38;
+piAt = [dutlinkAt.x + dutlink.x + piPlugs, 45, floorThickness + piStandoff];
 piHoles = [for (x = [3.5, 52.5], y = [23.5, 81.5]) [piAt.x + x, piAt.y + y]];
 
 m25 = 2.9;
@@ -147,7 +154,11 @@ module caseBody() {
             for (x = [0, bodyWidth - 12]) translate([x, 0, rod[1] - 8]) cube([12, 16, caseHeight - rod[1] + 8]);
             translate([halfWidth - 12, 0, rod[1] - 8]) cube([24, 16, caseHeight - rod[1] + 8]);
             at([for (h = dutlinkHoles) dutlinkAt + h]) cylinder(d = 10, h = floorThickness + dutlinkStandoff, $fn = 60);
-            at(piHoles) cylinder(d = 6.2, h = floorThickness + piStandoff, $fn = 60);
+            // Wide around the nut, narrow under the board
+            at(piHoles) {
+                cylinder(d = 10, h = floorThickness + 2.5, $fn = 60);
+                translate([0, 0, floorThickness + 2.5]) cylinder(d1 = 10, d2 = 6.2, h = piStandoff - 2.5, $fn = 60);
+            }
         }
         rackHoles();
         frontOpenings();
@@ -159,7 +170,7 @@ module caseBody() {
         for (x = [- 1, bodyWidth - rodNut[1]]) translate([x, rod[0], rod[1]]) rotate([0, 90, 0]) cylinder(d = rodNut[0], h = rodNut[1] + 1, $fn = 60);
         // Screws from the top, nuts under the floor
         at([for (h = dutlinkHoles) dutlinkAt + h]) screwAndNut(m3, m3Nut, 2.6);
-        at(piHoles) screwAndNut(m25, m25Nut, 3.2);
+        at(piHoles) screwAndNut(m25, m25Nut, 3.6);
         // Air under the boards
         for (x = [132 : 14 : 204], y = [58, 128]) translate([x, y, - 1]) cube([7, 55, floorThickness + 2]);
         for (x = [230 : 14 : 262], y = [80, 140]) translate([x, y, - 1]) cube([7, 45, floorThickness + 2]);
@@ -198,7 +209,7 @@ module frontOpenings() {
 }
 
 module rearOpenings() {
-    // The room of the live terminals has no opening but the one of the inlet
+    // The only opening of the rear wall into the room of the live terminals
     translate([inletAt.x - iec_body_h(inlet) / 2 - 0.2, depth - 10, inletAt.z - iec_body_w(inlet) / 2 - 0.2])
         cube([iec_body_h(inlet) + 0.4, 20, iec_body_w(inlet) + 0.4]);
     for (side = [- 1, 1]) translate([inletAt.x, depth + 1, inletAt.z + side * iec_pitch(inlet) / 2]) rotate([90, 0, 0])
@@ -238,8 +249,8 @@ module coverHoles() {
 module terminalCover() {
     coverShell();
     // The wall goes on between the terminals 3 and 4, over the terminal block
-    translate([terminalsSplit - coverWall / 2, psuRear - terminalsLength + 0.6, psuAt.z + terminalBlockHeight + 0.5])
-        cube([coverWall, terminalsLength + 1, psu.z - terminalBlockHeight + 5]);
+    translate([terminalsSplit - coverWall / 2, psuRear - lidEdge + 1.5, psuAt.z + terminalBlockHeight + 0.5])
+        cube([coverWall, lidEdge, psu.z - terminalBlockHeight + 5]);
 }
 
 module coverShell() {
@@ -264,7 +275,7 @@ module coverShell() {
             }
         }
         // The power supply goes under the front
-        translate(psuAt - [0.6, 20, 1]) cube(psu + [1.2, 20.4, 1.6]);
+        translate(psuAt - [psuPlay, 20, 1]) cube(psu + [2 * psuPlay, 20.4, 1 + psuPlay]);
         coverHoles();
         for (s = coverRearScrews) translate([s[0], depth - wall - 0.2 - coverClamp, s[1]]) rotate([90, 0, 0])
             rotate(s[0] < inletAt.x ? 0 : 180) nutFromTheSide();
@@ -284,7 +295,7 @@ module nutFromTheSide() {
 module mockups() {
     color("#B8BCC2") translate(psuAt) difference() {
         cube(psu);
-        translate([- 1, psu.y - terminalsLength, terminalBlockHeight]) cube([psu.x + 2, 30, 40]);
+        translate([- 1, psu.y - lidEdge, terminalBlockHeight]) cube([psu.x + 2, 30, 40]);
     }
     translate([inletAt.x, inletAt.y, inletAt.z]) rotate([90, 0, 180]) rotate(90) iec(inlet);
     color("#2A5CAA") translate(dutlinkAt) cube(dutlink);
