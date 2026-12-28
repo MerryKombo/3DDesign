@@ -36,4 +36,11 @@ The outer walls have no bars: the ears close their windows. The lid only lies on
 
 ## Room for the boards
 
-The bars and the ends of the screws leave about 19 mm above the slides, 11 mm wide along each wall. In the model, the slides with their batteries pass below them, with about 3 mm to spare. **The board itself is not checked:** the rack model asks for `OrangePi_Zero_LTS.stl`, which is not in this repository. Measure the highest board first, with its spacers and plugs.
+The tracks in the walls come down over their first 20 mm, so a slide goes in 8 mm higher than it lies at the end, and tilts on its last centimetres. That is why the front bars are 47 mm behind the front edge.
+
+Calculated along the track, with the bars and the ends of the screws, 11 mm wide along each wall:
+
+- The battery passes with about 2.5 mm to spare.
+- The parts of the board may reach 14 mm above the slide there, with their spacers and plugs. Between the bars there is more room.
+
+**The board itself is not checked:** the rack model asks for `OrangePi_Zero_LTS.stl`, which is not in this repository. Measure the highest board first, with its spacers and plugs.

@@ -38,7 +38,9 @@ beamWidth = 2 * wallThickness;
 barSize = [32, 13, 8];
 grooveDepth = 1.5;
 groovePlay = 0.6;
-barAt = [22, 128]; // y of their middles
+// y of their middles. A slide goes in 8 mm higher than it lies at the end, because its track comes down over the first 20 mm
+// (see "beziers-path.scad"). Further to the front, the bars would stop its battery
+barAt = [47, 128];
 screwFromWall = 10;
 screwHole = 3.4;
 nutWidth = 5.7;
