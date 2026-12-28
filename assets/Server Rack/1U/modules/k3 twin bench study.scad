@@ -46,7 +46,10 @@ k3sAt = [for (d = dutlinksAt) [d.x + dutlinkK3Hole.x - holesOffset.x, d.y + dutl
 // the inlet, and the 5 V and 12 V beside the boards
 psu = [199, 98, 38];
 plateThickness = 2;
-psuAt = [bodyWidth - wall - 5 - psu.x, dutlinksAt[0].y + dutlink.y + rearCables + 3, floorThickness + plateThickness];
+// Between the cover and the power supply, whose sizes vary by 1 mm and are not measured
+psuGap = 2;
+coverWall = 2.4;
+psuAt = [bodyWidth - wall - 5 - psu.x, dutlinksAt[0].y + dutlink.y + rearCables + psuGap + coverWall, floorThickness + plateThickness];
 // Middle of the gap between the terminals 3 and 4, from the side of terminal 1. Scaled from the drawing
 terminalsGap = 41.3;
 mainsFrom = psuAt.y + psu.y - terminalsGap;
@@ -64,9 +67,8 @@ inletCutout = [iec_body_h(inlet), iec_body_w(inlet)];
 inletDepth = iec_spade_depth(inlet) + 5;
 // Room on the left of the terminals, closed by a cover: mains at the rear, 5 V and 12 V in front
 coverWidth = 85;
-coverAt = [psuAt.x - coverWidth, psuAt.y - 3, psuAt.z];
+coverAt = [psuAt.x - coverWidth, psuAt.y - psuGap - coverWall, psuAt.z];
 coverHeight = 71;
-coverWall = 2.4;
 // The cover goes on over the terminal block, up to here
 coverEnd = psuAt.x + terminalsLength + 1 + coverWall;
 // First air slot behind the power supply, away from the terminals
@@ -180,6 +182,6 @@ module cover() color("#D9822B", 0.6) difference() {
         translate([coverAt.x, mainsFrom - coverWall / 2, coverAt.z]) cube([coverEnd - coverAt.x, coverWall, coverHeight]);
     }
     // The power supply: low at the terminals, full height from its lid on
-    translate(psuAt - [0.5, 0.5, 1]) cube([psu.x + 1, psu.y + 1, terminalsTop + 1.5]);
-    translate(psuAt + [lidEdge - 1, - 0.5, - 1]) cube([psu.x, psu.y + 1, psu.z + 1.5]);
+    translate(psuAt - [psuGap, psuGap, 1]) cube([psu.x + 2 * psuGap, psu.y + 2 * psuGap, terminalsTop + psuGap + 1]);
+    translate(psuAt + [lidEdge - psuGap, - psuGap, - 1]) cube([psu.x, psu.y + 2 * psuGap, psu.z + psuGap + 1]);
 }

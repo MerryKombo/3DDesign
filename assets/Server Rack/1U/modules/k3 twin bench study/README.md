@@ -41,6 +41,8 @@ First estimates, to be confirmed by the person who checks the wiring:
 
 Order on each of the three lines: terminal of the supply, fuse, current sensor, then the board. The fuses belong in the 5 V and 12 V room of the cover, so that only a few centimetres of wire come before them. They are not drawn.
 
+**Pull the mains cord before you open the cover, also to change a 5 V or 12 V fuse:** L and N are under the same cover. In a case to build, split the cover in two, so that the mains side stays closed.
+
 ## Measuring the power without Wi-Fi
 
 | What | How | Read over |
@@ -67,7 +69,7 @@ The table is 550 x 550 mm ([IKEA](https://www.ikea.com/us/en/p/lack-side-table-b
 
 ## Mains voltage
 
-The rules of [the case for one board](../k3%20bench%20case/README.md#mains-voltage) apply here too: an earthed metal plate under the power supply and the inlet, a closed cover, and a check by somebody who knows mains wiring. The cover goes over the terminal block of the supply too, with a wall between its terminals 3 and 4, and no air slot opens into it. In this drawing it is only a shape: the openings for the wires and the way it is fixed are missing, and the height of the terminals is a guess. The inlet contacts are 20 mm in front of the wall between the mains and the 5 V and 12 V side.
+The rules of [the case for one board](../k3%20bench%20case/README.md#mains-voltage) apply here too: an earthed metal plate under the power supply and the inlet, a closed cover, and a check by somebody who knows mains wiring. The cover goes over the terminal block of the supply too, with a wall between its terminals 3 and 4, and no air slot opens into it. In this drawing it is only a shape: the openings for the wires and the way it is fixed are missing, and the height of the terminals is a guess. The cover leaves 2 mm around the supply, because its sizes are not measured. That is too much beside live terminals in a case to build. The inlet contacts are 19 mm in front of the wall between the mains and the 5 V and 12 V side.
 
 ## Main parts
 
@@ -87,4 +89,4 @@ The rules of [the case for one board](../k3%20bench%20case/README.md#mains-volta
 | M2.5 spacers, 5 mm, Raspberry Pi | 4 |
 | 5.5 x 2.5 mm DC cable, power supply to DUTLink to K3 | 4 |
 | Micro USB power cable, 5 V to the Raspberry Pi | 1 |
-| Earthed metal plate, about 290 x 105 x 2 mm | 1 |
+| Earthed metal plate, about 290 x 106 x 2 mm | 1 |
