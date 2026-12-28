@@ -1,0 +1,338 @@
+[
+ {
+  "path": "assets/Booth Display/128x32-oled-screen-harness.scad",
+  "bytes": 64484
+ },
+ {
+  "path": "assets/Booth Display/128x64-oled-to-board-adapter.scad",
+  "bytes": 293884
+ },
+ {
+  "path": "assets/Booth Display/board-to-128x64-oled-adapter.scad",
+  "bytes": 332484
+ },
+ {
+  "path": "assets/Booth Display/board-to-oled-adapter.scad",
+  "bytes": 320984
+ },
+ {
+  "path": "assets/Booth Display/boards adapter.scad",
+  "bytes": 250684
+ },
+ {
+  "path": "assets/Booth Display/fake top board.scad",
+  "bytes": 516484
+ },
+ {
+  "path": "assets/Booth Display/inserts.scad",
+  "bytes": 16284
+ },
+ {
+  "path": "assets/Booth Display/legs.scad",
+  "bytes": 2612284
+ },
+ {
+  "path": "assets/Booth Display/oled-to-board-adapter.scad",
+  "bytes": 330484
+ },
+ {
+  "path": "assets/Booth Display/round-booth-display.scad",
+  "bytes": 15333784
+ },
+ {
+  "path": "assets/FOSDEM/2025/roundernetes-logo.scad",
+  "bytes": 174084
+ },
+ {
+  "path": "assets/HP48 enclosure/hp48 bridge enclosure.scad",
+  "bytes": 1985584
+ },
+ {
+  "path": "assets/Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad",
+  "bytes": 7284
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/3V buckdown converter.scad",
+  "bytes": 3390784
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/PWM to V.scad",
+  "bytes": 3891784
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/VIM3_V11_Top.scad",
+  "bytes": 81284
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/bananapi bpi-sm10 mockup.scad",
+  "bytes": 54984
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/bananapi bpi-sm10.scad",
+  "bytes": 872584
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/battery charger.scad",
+  "bytes": 4462084
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/friendlyelec R5s.scad",
+  "bytes": 724684
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/friendlyelec nanopi duo2.scad",
+  "bytes": 922984
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/khadas vim3L.scad",
+  "bytes": 743884
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/mangopi mq-pro.scad",
+  "bytes": 745084
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/mangopi mq-quad.scad",
+  "bytes": 884884
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/orangepi one.scad",
+  "bytes": 752584
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/orangepi zero.scad",
+  "bytes": 745584
+ },
+ {
+  "path": "assets/Server Rack/1U/boards/starfive visionfive 2.scad",
+  "bytes": 811484
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/1U lid.scad",
+  "bytes": 5772884
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/1U.scad",
+  "bytes": 1242184
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/1URack.scad",
+  "bytes": 35207384
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/bananapi bpi-sm10 frame.scad",
+  "bytes": 798284
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/ears.scad",
+  "bytes": 332784
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/fans/sunon-pf40281bx-d060-s99.scad",
+  "bytes": 467784
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/k3 bench case.scad",
+  "bytes": 1587884
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/k3 bench lid.scad",
+  "bytes": 2035484
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/k3 bench study.scad",
+  "bytes": 1182984
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/k3 twin bench case.scad",
+  "bytes": 6190884
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/k3 twin bench lid.scad",
+  "bytes": 2587984
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/k3 twin bench seam test.scad",
+  "bytes": 60784
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/k3 twin bench study.scad",
+  "bytes": 1541184
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/module.scad",
+  "bytes": 332784
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/power-module/power-supply.scad",
+  "bytes": 17156984
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/power-module/rod-end-pad.scad",
+  "bytes": 53284
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/sliced-modules.scad",
+  "bytes": 184084
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/switch-module/8-ports-fast-ethernet-switch.scad",
+  "bytes": 1328784
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/switch-module/8-ports-gigabit-switch.scad",
+  "bytes": 1079184
+ },
+ {
+  "path": "assets/Server Rack/1U/modules/switch-module/switch-plate.scad",
+  "bytes": 3284
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/board variants.scad",
+  "bytes": 664484
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/boards adapter.scad",
+  "bytes": 752884
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/bracket.scad",
+  "bytes": 304884
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/dimensions verifier.scad",
+  "bytes": 122384
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/drilling templates.scad",
+  "bytes": 278284
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/feet.scad",
+  "bytes": 160084
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/generic bracket.scad",
+  "bytes": 955284
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/generic drilling templates.scad",
+  "bytes": 278284
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/left-handed nut.scad",
+  "bytes": 42084
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/link lid.scad",
+  "bytes": 398984
+ },
+ {
+  "path": "assets/Server Rack/1U/parts/protective-board.scad",
+  "bytes": 527284
+ },
+ {
+  "path": "assets/Server Rack/1U/utils/customizable_fan_cover.scad",
+  "bytes": 93884
+ },
+ {
+  "path": "assets/Server Rack/1U/utils/dovetails.scad",
+  "bytes": 10884
+ },
+ {
+  "path": "assets/Server Rack/1U/utils/fillet.scad",
+  "bytes": 50484
+ },
+ {
+  "path": "assets/Server Rack/1U/utils/intersection.scad",
+  "bytes": 11884
+ },
+ {
+  "path": "assets/bike/Alves/plot-cadre-velo-1990-bosl2.scad",
+  "bytes": 812384
+ },
+ {
+  "path": "assets/bike/Alves/plot-cadre-velo-1990.scad",
+  "bytes": 671984
+ },
+ {
+  "path": "assets/bike/shimano/SL-7200-6810800-clamp-hole-surround.scad",
+  "bytes": 263384
+ },
+ {
+  "path": "assets/bike/velo-orange/cubic-spline.scad",
+  "bytes": 66684
+ },
+ {
+  "path": "assets/bike/velo-orange/fender-adapter.scad",
+  "bytes": 110084
+ },
+ {
+  "path": "assets/bike/velo-orange/fender-press.scad",
+  "bytes": 327284
+ },
+ {
+  "path": "assets/bike/velo-orange/fender.scad",
+  "bytes": 30184
+ },
+ {
+  "path": "assets/bike/velo-orange/fork-boss-b\u00e9zier.scad",
+  "bytes": 11084
+ },
+ {
+  "path": "assets/bike/velo-orange/fork-boss.scad",
+  "bytes": 37084
+ },
+ {
+  "path": "assets/garage-wheel.scad",
+  "bytes": 621684
+ },
+ {
+  "path": "assets/kluster/center-support.scad",
+  "bytes": 4146584
+ },
+ {
+  "path": "assets/kluster/generic-bracket.scad",
+  "bytes": 146584
+ },
+ {
+  "path": "assets/kluster/kluster.scad",
+  "bytes": 27366584
+ },
+ {
+  "path": "assets/kluster/psu-stand.scad",
+  "bytes": 730084
+ },
+ {
+  "path": "assets/kluster/theas-pillar.scad",
+  "bytes": 19884
+ },
+ {
+  "path": "assets/kluster/torus.scad",
+  "bytes": 2555284
+ },
+ {
+  "path": "assets/kluster/utils/Ultimate_Cable_Label_V6.scad",
+  "bytes": 226184
+ },
+ {
+  "path": "assets/laundry-room/angle-connector.scad",
+  "bytes": 246084
+ },
+ {
+  "path": "assets/printed-roller-bearing.scad",
+  "bytes": 466484
+ },
+ {
+  "path": "assets/printers/Eryone/Thinker SE/BL-Touch-adapter.scad",
+  "bytes": 90484
+ },
+ {
+  "path": "assets/smooth_prim.scad",
+  "bytes": 1980084
+ },
+ {
+  "path": "assets/square.scad",
+  "bytes": 246084
+ }
+]
