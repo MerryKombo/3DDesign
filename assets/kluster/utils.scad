@@ -21,8 +21,6 @@ earSize = 10;
 // Returns: The diagonal distance between the fan holes.
 function getDistanceBetweenFanHoles() = sqrt(2) * distanceBetweenFanHoles;
 
-function getHoleSize() = holes[0][2];
-function getHole(holeNumber = 0) = holes[holeNumber];
 function getFanHeight() = 25;
 function getDiagonalDistance() = sqrt(2) * distanceBetweenFanHoles;
 function getFinThickness() = 5;

@@ -18,6 +18,8 @@ pcbcorner_radius = sbc_board[pcb_index + 9][0];
 sbc_topmax_component_z = sbc_board[pcb_index + 9][5];
 // x, y and diameter of each hole
 holes = [for (i = sbc_parts("pcbhole")) [sbc_board[i + 3], sbc_board[i + 4], sbc_board[i + 8][0]]];
+function getHoleSize() = holes[0][2];
+function getHole(holeNumber = 0) = holes[holeNumber];
 echo("pcbsize_x: ", pcbsize_x);
 echo("pcbsize_y: ", pcbsize_y);
 echo("pcbsize_z: ", pcbsize_z);
