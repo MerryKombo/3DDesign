@@ -33,7 +33,7 @@ union() {
     /*translate([- insertRadius(realHoleSize = 3) / 2, - topHeight / 2, insertBlockHeight])
         assembly();*/
     difference() {
-        bracket_bracket(newFeet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
+        bracket_bracket(newFeet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
         cylinder(r = insertRadius, h = insertBlockHeight + .1, $fn = 100);
         translate([distanceBetweenScreenHoles, 0, 0])
             cylinder(r = insertRadius, h = insertBlockHeight + .1, $fn = 100);

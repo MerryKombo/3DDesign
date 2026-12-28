@@ -1,5 +1,3 @@
-include <BOSL2/std.scad>
-
 module drawLabel(label, labelHeight, labelLength, plateHeight, textExtrusionHeight, feet, fontColor = "white",
 plateColor = "yellow") {
     // Fit text into an area
@@ -13,8 +11,8 @@ plateColor = "yellow") {
         // cube([length, w, plateHeight]);
         color(plateColor)
             linear_extrude(plateHeight)
-                translate([labelLength / 2, w / 2, 0])
-                    rect([labelLength, w], rounding = w / 4, $fn = 100);
+                // Rounded corners without BOSL2: with it, every file that uses a label had to include BOSL2 too
+                translate([w / 4, w / 4]) offset(r = w / 4, $fn = 100) square([labelLength - w / 2, w / 2]);
         color(fontColor)
             translate([0, w / 2, 0.4])
                 linear_extrude(textExtrusionHeight, convexity = 4)

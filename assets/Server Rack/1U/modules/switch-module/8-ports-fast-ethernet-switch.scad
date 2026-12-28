@@ -95,7 +95,7 @@ module threeByThree() {
             echo("Treating indice ", indices[j], ", which is ", new_feet[indices[j]]);
             resultingVector = [new_feet[i], new_feet[indices[j]]];
             echo("Resulting vector is ", resultingVector);
-            new_mesh_link([new_feet[i], new_feet[indices[j]]], linkThickness, linkHeight, 10/*i + 1*/);
+            mesh_link([new_feet[i], new_feet[indices[j]]], linkThickness, linkHeight, holeSize);
             echo([new_feet[i], new_feet[j]]);
         }
         //new_mesh_link(resultingVector, thickness, height, i);

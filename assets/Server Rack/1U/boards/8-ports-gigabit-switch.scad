@@ -1,6 +1,7 @@
 include <8-ports-gigabit-switch-dimensions.scad>
 use <../parts/feet.scad>
 use <../parts/generic bracket.scad>
+use <../parts/rod mount.scad>
 use <../parts/generic drilling templates.scad>
 use <../parts/dimensions verifier.scad>
 use <../../../Mobile Studio/hot shoe/files/hotshoe_adapter_v2.scad>
@@ -18,11 +19,11 @@ translate([- size.x, - size.y, - size.z]) eight_ports_gigabit_switch_feet_rod_mo
 */
 
 module eight_ports_gigabit_switch_feet_feet() {
-    feet_feet(feet, holeSize, baseSize, baseHeight, totalHeight) ;
+    feet_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
 }
 
 module eight_ports_gigabit_switch_feet_bracket() {
-    bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
+    bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
 }
 
 module eight_ports_gigabit_switch_feet_drilling_template() {
@@ -62,32 +63,17 @@ module eight_ports_gigabit_switch_feet_hotShoe_adapter_main() {
 }
 
 module eight_ports_gigabit_switch_feet_hotShoe_adapter_vertical() {
-    union() {
-        eight_ports_gigabit_switch_feet_hotShoe_adapter_base();
-        middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-
-        xMiddle = max(feet[0][0], feet[1][0], feet[2][0], feet[3][0]) / 2;
-        // How much of the board will go past the X holes?
-        xOverHang = abs(size.x - (xMiddle * 2));
-
-        translate([17, 24, hotShoeHeightClearance * 2 + xOverHang * 2 + 1])
-            eight_ports_gigabit_switch_feet_vertical_bracket
-            ();
-    }
+    eight_ports_gigabit_switch_feet_hotShoe_adapter_base();
+    // Half a millimetre into the shoe: one part
+    translate([0, 0, hotShoeHeightClearance - 0.5])
+        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
 }
 
 module eight_ports_gigabit_switch_feet_hotShoe_adapter_vertical_90_degrees() {
-    union() {
-        eight_ports_gigabit_switch_feet_hotShoe_adapter_base();
-        middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-
-        xMiddle = max(feet[0][0], feet[1][0], feet[2][0], feet[3][0]) / 2;
-        // How much of the board will go past the X holes?
-        xOverHang = abs(size.x - (xMiddle * 2));
-
-        translate([- 24, 17, hotShoeHeightClearance * 2 + xOverHang * 2 + 1]) rotate([0, 0, 90])
-            eight_ports_gigabit_switch_feet_vertical_bracket();
-    }
+    eight_ports_gigabit_switch_feet_hotShoe_adapter_base();
+    // Half a millimetre into the shoe: one part
+    translate([0, 0, hotShoeHeightClearance - 0.5]) rotate([0, 0, 90])
+        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
 }
 
 module eight_ports_gigabit_switch_feet_vertical_bracket() {
@@ -96,7 +82,7 @@ module eight_ports_gigabit_switch_feet_vertical_bracket() {
         //    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
         //baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
         translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint) vertical_bracket(feet, holeSize,
-        baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true);
+        baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true, size, footSize);
     }
 }
 

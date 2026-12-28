@@ -1,71 +1,69 @@
-//include <../boards/khadas vim3L dimensions.scad>
-include <../boards/orangepi zero dimensions.scad>
+// Brackets that hold a board by its holes. Every value comes from the caller: nothing here belongs to one board.
+// footSize: diameter of the feet at the top. holeSize: diameter of the holes. size: the board, [x, y, z].
 use <../utils/intersection.scad>
-include <rod mount.scad>
-include <BOSL2/std.scad>
 
-bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
-translate([- size.x, - size.y, - size.z]) vertical_bracket(feet, holeSize, baseSize, baseHeight, totalHeight,
-linkThickness, linkHeight, true);
+// Example, drawn when this file is opened: the Orange Pi Zero. "use" does not draw it
+exampleFeet = [[0, 0, 0], [42.11, 0, 0], [0, 40.11, 0], [42.11, 40.11, 0]];
+exampleSize = [48, 46, 2];
+bracket_bracket(exampleFeet, 3, 9, 3, 7, 3, 2);
+translate(- exampleSize) vertical_bracket(exampleFeet, 3, 9, 3, 7, 3, 2, true, exampleSize);
 
-module vertical_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, center) {
+module vertical_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, center, size, footSize = 5) {
+    assert(is_list(size), "vertical_bracket needs the size of the board");
     rotate(a = [- 90, - 90, 0]) union() {
-        bracket_feet(feet, holeSize, baseSize, baseHeight, totalHeight);
-        bracket_link(feet, linkThickness, linkHeight);
-        bracket_square_link(feet, linkThickness, linkHeight);
-        bracket_middle_reinforcement(feet, linkThickness, linkHeight, center);
+        bracket_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
+        bracket_link(feet, linkThickness, linkHeight, holeSize);
+        link_everyone(feet, linkThickness, linkHeight, holeSize);
+        bracket_middle_reinforcement(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, center, size, footSize);
     }
 }
 
-module bracket_middle_reinforcement(feet, linkThickness, linkHeight, center) {
-    union() {
-        echo("Center is", center);
-        middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-        yMiddle = max(feet[0][1], feet[1][1], feet[2][1], feet[3][1]) / 2;
-        xMiddle = max(feet[0][0], feet[1][0], feet[2][0], feet[3][0]) / 2;
-        // How much of the board will go past the X holes?
-        xOverHang = abs((size.x - (xMiddle * 2)) / 2);
-        echo("The overhang is ", xOverHang);
-        topPoint = [max(feet[0][0], feet[1][0], feet[2][0], feet[3][0]) + xOverHang, center? yMiddle:middlePoint.y, 0];
-        // We need to extend the link down to the board size and then add the feet width, so that it doesn't interfere with the existing feet
-        bottomPoint = [min(feet[0][0], feet[1][0], feet[2][0], feet[3][0]) - (xOverHang + baseSize), center? yMiddle:
-                middlePoint.y, 0];
-        if (center) {
-            // find the center instead of finding the intersection point
-            // todo!
-            mesh_link([topPoint, bottomPoint], linkThickness, linkHeight, 1);
-        } else {
-            mesh_link([topPoint, bottomPoint], linkThickness, linkHeight, 1);
-        }
-        //points = flatten([[topPoint, bottomPoint], feet]);
-        //points = [topPoint, bottomPoint, feet[0], feet[2]];
-        points = [topPoint, feet[1], feet[3]];
-        echo("Points is ", points);
-        link_harness_to_bracket(points, linkThickness, linkHeight);
-        bottomPoints = [bottomPoint, feet[0], feet[2]];
-        echo("Points is ", bottomPoints);
-        link_harness_to_bracket(bottomPoints, linkThickness, linkHeight);
-        topAndBottom_reinforcement(topPoint, bottomPoint, linkThickness, linkHeight);
-    }
+// The same bracket, standing with the middle of its lowest foot on the origin, for instance on a hot shoe
+module standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize = 5) {
+    bottom = bracketBottom(feet, baseSize, size);
+    translate([- bottom.y, baseHeight - totalHeight, footOffset - bottom.x])
+        vertical_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true, size, footSize);
 }
 
-module topAndBottom_reinforcement(topPoint, bottomPoint, linkThickness, linkHeight) {
-    translate([2, 0, 0])translate([topPoint[0], topPoint[1], totalHeight - baseHeight]) rotate([0, 180, 0]) rotate([90,
+// How far the board goes past the holes, on both sides
+function overHang(feet, size) = max(0, (size.x - getMaxPoint(feet).x + getMinPoint(feet).x) / 2);
+// Places of the lowest and the highest foot. The lowest one is further out, so that the board does not touch what is below
+function bracketBottom(feet, baseSize, size) =
+    [getMinPoint(feet).x - overHang(feet, size) - baseSize, (getMinPoint(feet).y + getMaxPoint(feet).y) / 2, 0];
+function bracketTop(feet, size) = [getMaxPoint(feet).x + overHang(feet, size), bracketBottom(feet, 0, size).y, 0];
+// These two feet go out by this much more
+footOffset = 2;
+
+module bracket_middle_reinforcement(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, center, size, footSize = 5) {
+    // Not in the centre: at the height where the diagonals cross
+    crossing = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
+    bottom = bracketBottom(feet, baseSize, size);
+    top = bracketTop(feet, size);
+    topPoint = center ? top : [top.x, crossing.y, 0];
+    bottomPoint = center ? bottom : [bottom.x, crossing.y, 0];
+    // No link from top to bottom: it would lie on the axis of these two feet and fill their holes
+    link_everyone([topPoint, feet[1], feet[3]], linkThickness, linkHeight, holeSize);
+    link_everyone([bottomPoint, feet[0], feet[2]], linkThickness, linkHeight, holeSize);
+    topAndBottom_reinforcement(topPoint, bottomPoint, holeSize, baseSize, baseHeight, totalHeight, footSize);
+}
+
+module topAndBottom_reinforcement(topPoint, bottomPoint, holeSize, baseSize, baseHeight, totalHeight, footSize = 5) {
+    translate([footOffset, 0, 0]) translate([topPoint[0], topPoint[1], totalHeight - baseHeight]) rotate([0, 180, 0]) rotate([90,
         0, 90]) bracket_foot([0, 0, 0], holeSize, baseSize, baseHeight,
-    totalHeight);
-    translate([- 2, 0, 0]) translate([bottomPoint[0], bottomPoint[1], totalHeight - baseHeight]) rotate([90, 0, 90])
+    totalHeight, footSize);
+    translate([- footOffset, 0, 0]) translate([bottomPoint[0], bottomPoint[1], totalHeight - baseHeight]) rotate([90, 0, 90])
         bracket_foot([0, 0, 0],
-        holeSize, baseSize, baseHeight, totalHeight);
+        holeSize, baseSize, baseHeight, totalHeight, footSize);
 }
 
-module bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight) {
+module bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize = 5) {
     union() {
-        bracket_feet(feet, holeSize, baseSize, baseHeight, totalHeight);
-        bracket_link(feet, linkThickness, linkHeight);
+        bracket_feet(feet, holeSize, baseSize, baseHeight, totalHeight, footSize);
+        bracket_link(feet, linkThickness, linkHeight, holeSize);
     }
 }
 
-module bracket_foot(point, holeSize, baseSize, baseHeight, totalHeight) {
+module bracket_foot(point, holeSize, baseSize, baseHeight, totalHeight, footSize = 5) {
     difference() {
         union() {
             hull() {
@@ -84,9 +82,9 @@ module empty_bracket_foot(point, holeSize, baseSize, baseHeight, totalHeight) {
     color("red") translate([0, 0, - 0.5]) cylinder(r = holeSize / 2, h = totalHeight + 1, $fn = 100);
 }
 
-module bracket_feet(points, holeSize, baseSize, baseHeight, totalHeight) {
+module bracket_feet(points, holeSize, baseSize, baseHeight, totalHeight, footSize = 5) {
     for (point = points) {
-        translate(point) bracket_foot(point, holeSize, baseSize, baseHeight, totalHeight);
+        translate(point) bracket_foot(point, holeSize, baseSize, baseHeight, totalHeight, footSize);
     }
 }
 
@@ -96,8 +94,6 @@ module empty_bracket_feet(points, holeSize, baseSize, baseHeight, totalHeight) {
     }
 }
 
-/*function getFirstPoint(points, minX, minY) = [for (currentPoint = points) currentPoint.x == minX && currentPoint.y ==
-minY ? currentPoint];*/
 // find the maximum value in a vector
 function maxInVector(v, m = - 999999999999, i = 0, maxX = true, maxY = false) =
     (i == len(v))
@@ -125,15 +121,6 @@ function quicksortVectorByX(vec) = !(len(vec) > 0) ? [] : let(
 quicksortVectorByX(lesser), equal, quicksortVectorByX(greater)
 );
 
-function removeDuplicates(vector) = !(len(vector) > 0)?[] : let(
-    pivot = vector[floor(len(vector) / 2)],
-    lesser = [for (y = vector) if (y.x < pivot.x) y],
-    equal = [for (y = vector) if ((y.x == pivot.x) && (y.y == pivot.y) && (y.z == pivot.z)) y],
-    cleanedEqual = [len(equal) > 0? equal[0]:undef],
-    greater = [for (y = vector) if (y.x > pivot.x) y]) concat(removeDuplicates(lesser), cleanedEqual, removeDuplicates(
-greater)
-);
-
 // input : list of points
 // output : sorted by x vector of points
 function quicksortVectorByY(vec) = !(len(vec) > 0) ? [] : let(
@@ -145,364 +132,45 @@ function quicksortVectorByY(vec) = !(len(vec) > 0) ? [] : let(
 quicksortVectorByY(lesser), equal, quicksortVectorByY(greater)
 );
 
-function getFirstPoint(points, minX, minY) = len(points) > 0? (points[0].x == minX && points[0].y == minY? points[0] :
-        getFirstPoint(select(points, [1:len(points) - 1]))):echo("nothing");
-
-function getTopLineIndex(minY, index, unsortedBottomPoints) = len(unsortedBottomPoints) <= 0? 0
-    : //else
-            unsortedBottomPoints[0].y > minY?index:getTopLineIndex(minY, index + 1, select(unsortedBottomPoints, [index:
-        1:len(unsortedBottomPoints) - 1]));
-
-module new_bracket_link(points, thickness, height) {
-    // modified
-    // This gives us two "points", one containing all the minimums, and one containing all the maximums
-    pt_pair = pointlist_bounds(points);
-    minX = pt_pair[0].x;
-    minY = pt_pair[0].y;
-    maxX = pt_pair[1].x;
-    maxY = pt_pair[1].y;
-    echo("Points bounds are ", pt_pair);
-    /*echo("First point is", getFirstPoint(points, minX, minY));*/
-    unsortedBottomPoints = quicksortVectorByY(points);
-    topLineIndex = getTopLineIndex(minY, 0, unsortedBottomPoints);
-    echo("topLineIndex is ", topLineIndex);
-    echo("quick sort of the points by Y ", unsortedBottomPoints);
-    bottomPoints = quicksortVectorByX(select(unsortedBottomPoints, [0, 1]));
-    echo("bottom points are ", bottomPoints);
-    topPoints = quicksortVectorByX(select(unsortedBottomPoints, [2, 3]));
-    echo("top points are ", topPoints);
-    echo("max", maxInVector(points, maxX = false, maxY = true));   // ECHO: "max", 9
-    horizontalSide = topPoints[1][0] - bottomPoints[0][0];//points[3][0] - points[0][0];
-    verticalSide = topPoints[1][1] - bottomPoints[0][1];//points[3][1] - points[0][1];
-    gap = topPoints[0][0] - topPoints[1][0];//points[1][0] - points[3][0];
-    echo("Horizontal side is ", horizontalSide);
-    echo("Vertical side is ", verticalSide);
-    echo("Gap is ", gap);
-    // modified
-    length = sqrt(pow(horizontalSide, 2) + pow(verticalSide, 2)) - holeSize;
-    // original
-    atan = atan(horizontalSide / verticalSide);
-    union() {
-        color("blue") translate([0, 0, height * 2]) rotate([270, 0, - atan]) translate([0, 0, holeSize / 2]) cylinder(h
-        = length, r = thickness / 2, center = false, $fn = 100);
-        color("green") translate([bottomPoints[1][0], 0, height * 2])
-            /*translate([horizontalSide + gap, 0, height * 2])*/ rotate([270, 0, atan]) translate([0, 0, holeSize
-                / 2]
-            ) cylinder(h = length, r = thickness / 2, center = false, $fn = 100);
-    }
-}
-//[[26.5401, 30.0688, 0], [38.9207, 0, 0], [12.3807, 30.0688, 0], [0, 0, 0]]
-module bracket_link(points, thickness, height) {
-    // modified
-    // This gives us two "points", one containing all the minimums, and one containing all the maximums
-    pt_pair = pointlist_bounds(points);
-    minX = pt_pair[0].x;
-    minY = pt_pair[0].y;
-    maxX = pt_pair[1].x;
-    maxY = pt_pair[1].y;
-    echo("Points bounds are ", pt_pair);
-    echo("First point is", getFirstPoint(points, minX, minY));
-    unsortedBottomPoints = quicksortVectorByY(points);
-    echo("quick sort of the points by Y ", unsortedBottomPoints);
-    bottomPoints = quicksortVectorByX(select(unsortedBottomPoints, [0, 1]));
-    echo("bottom points are ", bottomPoints);
-    topPoints = quicksortVectorByX(select(unsortedBottomPoints, [2, 3]));
-    echo("top points are ", topPoints);
-    echo("max", maxInVector(points, maxX = false, maxY = true));   // ECHO: "max", 9
-    horizontalSide = topPoints[1][0] - bottomPoints[0][0];//points[3][0] - points[0][0];
-    verticalSide = topPoints[1][1] - bottomPoints[0][1];//points[3][1] - points[0][1];
-    gap = topPoints[0][0] - topPoints[1][0];//points[1][0] - points[3][0];
-    echo("Horizontal side is ", horizontalSide);
-    echo("Vertical side is ", verticalSide);
-    echo("Gap is ", gap);
-    // modified
-    length = sqrt(pow(horizontalSide, 2) + pow(verticalSide, 2)) - holeSize;
-    // original
-    atan = atan(horizontalSide / verticalSide);
-    union() {
-        color("blue") translate([bottomPoints[0].x, bottomPoints[0].y, height * 2]) rotate([270, 0, - atan]) translate([
-            0, 0, holeSize /
-                2]) cylinder(h
-        = length, r = thickness / 2, center = false, $fn = 100);
-        color("green") translate([bottomPoints[1][0], bottomPoints[0].y, height * 2])
-            /*translate([horizontalSide + gap, 0, height * 2])*/ rotate([270, 0, atan]) translate([0, 0, holeSize
-                / 2]
-            ) cylinder(h = length, r = thickness / 2, center = false, $fn = 100);
-    }
+// The two diagonals between the four feet, in any order
+module bracket_link(points, thickness, height, holeSize = 3) {
+    byY = quicksortVectorByY(points);
+    bottom = quicksortVectorByX([byY[0], byY[1]]);
+    top = quicksortVectorByX([byY[2], byY[3]]);
+    mesh_link([bottom[0], top[1]], thickness, height, holeSize);
+    mesh_link([bottom[1], top[0]], thickness, height, holeSize);
 }
 
-/* this is the legacy one, that works almost for all cases... Almost. */
-module bracket_link_backup(points, thickness, height) {
-    // modified
-    firstSide = points[3][0] - points[0][0];
-    secondSide = points[3][1] - points[0][1];
-    gap = points[1][0] - points[3][0];
-    // modified
-    length = sqrt(pow(firstSide, 2) + pow(secondSide, 2)) - holeSize;
-    // original
-    atan = atan(firstSide / secondSide);
-    union() {
-        color("blue") translate([0, 0, height * 2]) rotate([270, 0, - atan]) translate([0, 0, holeSize / 2]) cylinder(h
-        = length, r = thickness / 2, center = false, $fn = 100);
-        color("green") translate([firstSide + gap, 0, height * 2]) rotate([270, 0, atan]) translate([0, 0, holeSize / 2]
-        ) cylinder(h = length, r = thickness / 2, center = false, $fn = 100);
-    }
+// A round link from one point to the other. It leaves the holes at both ends free
+module mesh_link(points, thickness, height, holeSize = 3) {
+    way = points[1] - points[0];
+    translate([points[0].x, points[0].y, height * 2]) rotate([0, 90, atan2(way.y, way.x)])
+        translate([0, 0, holeSize / 2]) cylinder(d = thickness, h = norm([way.x, way.y]) - holeSize, $fn = 100);
 }
 
-
-module new_mesh_link(points, thickness, height, number) {
-    echo("In new_mesh_link, points are ", points);
-    firstPoint = points[0];
-    secondPoint = points[1];
-    firstXPoint = points[0][0];
-    secondXPoint = points[1][0];
-    firstYPoint = points[0][1];
-    secondYPoint = points[1][1];
-    // Biggest first
-    sortedByXPoints = firstXPoint > secondXPoint ? [firstPoint, secondPoint]:[secondPoint, firstPoint];
-    sortedByYPoints = firstYPoint > secondYPoint ? [firstPoint, secondPoint]:[secondPoint, firstPoint];
-    echo("Sorted by X Points is ", sortedByXPoints);
-    echo("Sorted by Y Points is ", sortedByYPoints);
-
-    pt_pair = pointlist_bounds(points);
-    minX = pt_pair[0].x;
-    minY = pt_pair[0].y;
-    maxX = pt_pair[1].x;
-    maxY = pt_pair[1].y;
-    unsortedBottomPoints = quicksortVectorByY(points);
-    topLineIndex = getTopLineIndex(minY, 0, unsortedBottomPoints);
-    echo("top Line Index is ", topLineIndex);
-
-    horizontalSize = sortedByXPoints[0][0] - sortedByXPoints[1][0];
-    verticalSide = sortedByYPoints[0][1] - sortedByYPoints[1][1];
-    echo("horizontalSize is ", horizontalSize);
-    echo("verticalSide is ", verticalSide);
-    linkLength = sqrt(pow(horizontalSize, 2) + pow(verticalSide, 2)) - holeSize;
-    // We sorted them earlier, so of course it's the second one
-    minX = sortedByXPoints[1][0];
-    echo("minX is ", minX);
-    minY = sortedByYPoints[1][1];
-    maxY = sortedByYPoints[0][1];
-    echo("minY is ", minY, "and maxY is ", maxY);
-    tempAtan = atan(horizontalSize / verticalSide);
-    xIsNegative = sortedByYPoints[0][0] + sortedByYPoints[1][0] < 0;
-    yIsNegative = sortedByYPoints[0][1] + sortedByYPoints[1][1] < 0;
-    echo("xIsNegative ", xIsNegative);
-    echo("yIsNegative ", yIsNegative);
-    // {\displaystyle m={y_{b}-y_{a} \over x_{b}-x_{a}}} ;
-    atanTest = (secondYPoint - firstYPoint) / (secondXPoint - firstXPoint) < 0;//yIsNegative && !xIsNegative;
-    atan = atanTest? 180 - tempAtan:tempAtan;
-    echo("atan is ", atan, ", atantTest (negative slope) is ", atanTest);
-    biggestXIsZero = sortedByXPoints[0][0] == 0;
-    biggestYIsZero = sortedByYPoints[0][1] == 0;
-    xMove = biggestXIsZero? minX:minX;
-    // yMove = biggestYIsZero? minY:0;
-    yPointsAreAtTheSameHeight = minY == maxY;
-    yMove = atanTest? maxY: (yIsNegative && xIsNegative) || yPointsAreAtTheSameHeight || minY < 0 || maxY - minY > 0?
-        minY:0;
-    //yMove = biggestYIsZero? minY: minY;
-    //******************************************************************************************************************
-    // Clean that up, please
-    meshColor = xMove == 0 && yMove == 0 ? "white": "WhiteSmoke";
-    echo("mesh_link treating", sortedByXPoints);
-    echo("moving X : ", xMove);
-    echo("moving Y : ", yMove);
-    union() {
-        //debugColor = linkLength < 46? [10 * number / 255, 10 * number / 255, 10 * number / 255]: meshColor;
-        //"purple"
-        echo("I will move ", xMove, " and ", yMove, " with height ", height * 2);
-        echo("I will rotate ", 270, 0, - atan);
-        color(meshColor) translate([xMove, yMove, height * 2]) rotate([270, 0, - atan])
-            translate([0, 0, holeSize / 2]) cylinder(h = linkLength, r = thickness / 2, center = false, $fn = 100)
-                ;
-        echo("Finished treating mesh_link ", sortedByXPoints, " with length ", linkLength);
-
-    }
-    // *****************************************************************************************************************
-    // end of the mess to clean up
+// A link between any two of the points
+module link_everyone(points, thickness, height, holeSize = 3) {
+    for (pair = superCombinations(points, 2)) mesh_link(pair, thickness, height, holeSize);
 }
 
-module mesh_link(points, thickness, height, number) {
-    // modified
-    signedFirstSide = points[1][0] - points[0][0];
-    firstSide = abs(signedFirstSide);
-    signedSecondSide = points[1][1] - points[0][1];
-    secondSide = abs(signedSecondSide);
-    echo("Signed First side is ", signedFirstSide);
-    echo("First side is ", firstSide);
-    echo("Second side is ", secondSide);
-    gap = abs(points[1][0] - points[0][0]);
-    // modified
-    mesh_link_length = sqrt(pow(firstSide, 2) + pow(secondSide, 2)) - holeSize;
-    // original
-    atan = atan(firstSide / secondSide);
-    minX = min(points[1][0], points[0][0]);
-    echo("minX is ", minX);
-    minY = min(points[1][1], points[0][1]);
-    echo("minY is ", minY);
-    // xMove = firstSide < 0? abs(firstSide) + minX:0;
-    //xMove = firstSide < 0? abs(firstSide) + minX:points[0][0] > 0? points[0][0]:0;
-    echo("Signed First side is", signedFirstSide);
-    echo("Signed Second side is", signedSecondSide);
-    echo("minX is ", minX);
-    echo("minY is ", minY);
-    echo("points[0][0] is", points[0][0]);
-    echo("points[0][1] is", points[0][1]);
-    echo("abs(firstSide) + minX", abs(firstSide) + minX);
-    echo("abs(secondSide) + minY", abs(secondSide) + minY);
-    // le problème est là
-    //xMove = signedFirstSide < 0 ? abs(firstSide) + minX:points[0][0] > 0? points[0][0]:0;
-    xMove = signedFirstSide < 0 && points[1][0] != 0? abs(firstSide) + minX:points[0][0] > 0 && points[1][0] != 0 > 0?
-        points[0][0]:minX;
-    //yMove = secondSide < 0? abs(secondSide) + minY:0;
-    //yMove = secondSide < 0? abs(secondSide) + minY:points[0][1] > 0? points[0][1]:0;
-    yMove = signedSecondSide < 0? abs(secondSide) + minY:points[0][1] > 0? points[0][1]:minY;
-    meshColor = xMove == 0 && yMove == 0 ? "white": "WhiteSmoke";
-    echo("mesh_link treating", points);
-    echo("moving X : ", xMove);
-    echo("moving Y : ", yMove);
-    union() {
-        debugColor = mesh_link_length < 46? [10 * number / 255, 10 * number / 255, 10 * number / 255]: meshColor;
-        //"purple"
-        echo("I will move ", xMove, " and ", yMove, " with height ", height * 2);
-        echo("I will rotate ", 270, 0, - atan);
-        color(meshColor) translate([xMove, yMove, height * 2]) rotate([270, 0, - atan])
-            translate([0, 0, holeSize / 2]) cylinder(h = mesh_link_length, r = thickness / 2, center = false, $fn = 100)
-                ;
-        echo("Finished treating mesh_link ", points, " with length ", mesh_link_length);
-
-    }
-}
-
-module harness_mesh_link(points, thickness, height, number) {
-    // modified
-    firstSide = points[1][0] - points[0][0];
-    secondSide = points[1][1] - points[0][1];
-    echo("First side is ", firstSide);
-    echo("Second side is ", secondSide);
-    gap = points[1][0] - points[0][0];
-    // modified
-    mesh_link_length = sqrt(pow(firstSide, 2) + pow(secondSide, 2)) - holeSize;
-    // original
-    atan = atan(firstSide / secondSide);
-    minX = min(points[1][0], points[0][0]);
-    minY = min(points[1][1], points[0][1]);
-    echo("min X: ", minX);
-    echo("min Y: ", minY);
-    // xMove = firstSide < 0? abs(firstSide) + minX:0;
-    //xMove = firstSide < 0? abs(firstSide) + minX:firstSide + minX;
-    xMove = firstSide < 0? abs(firstSide) + minX:atan < 0? firstSide + minX:minX;
-    //yMove = secondSide < 0? abs(secondSide) + minY:0;
-    yMove = secondSide < 0? minY:minY;
-    meshColor = xMove == 0 && yMove == 0 ? "Khaki": "LightSeaGreen";
-    echo("harness mesh_link treating", points);
-    echo("harness moving X : ", xMove);
-    echo("harness moving Y : ", yMove);
-    union() {
-        debugColor = mesh_link_length < 46? [10 * number / 255, 10 * number / 255, 10 * number / 255]: meshColor;
-        //"purple"
-        echo("harness I will move ", xMove, " and ", yMove, " with height ", height * 2);
-        echo("harness I will rotate ", 270, 0, - atan);
-        color(meshColor) translate([xMove, yMove, height * 2]) rotate([270, 0, - atan])
-            translate([0, 0, holeSize / 2]) cylinder(h = mesh_link_length, r = thickness / 2, center = false, $fn = 100)
-                ;
-        echo("harness Finished treating mesh_link ", points, " with length ", mesh_link_length);
-
-    }
-}
-
-module bracket_square_link(points, thickness, height) {
-    echo("Bracket square link");
-    firstSide = points[3][0] - points[0][0];
-    secondSide = points[3][1] - points[0][1];
-    gap = points[1][0] - points[3][0];
-    // modified
-    horizontalLength = firstSide - holeSize * 2;
-    verticalLength = secondSide - holeSize / 2 ;
-    // original
-    atan = atan(firstSide / secondSide);
-    union() {
-        echo("UNION");
-        /*  horizontalLink(height, thickness, horizontalLength);
-          translate([verticalLength + holeSize, 0, 0])horizontalLink(height, thickness, horizontalLength);
-          verticalLink(height, thickness, verticalLength);
-          translate([0, horizontalLength + holeSize, 0])verticalLink(height, thickness, verticalLength);
-        */
-        link_everyone(points, thickness, height);
-    }
-}
-
-module link_everyone(points, thickness, height) {
-    echo("Link everyone");
-    allLinks = superCombinations(points, 2);
-    echo("All links are: ", allLinks);
-    for (idx = [0 : len(allLinks) - 1]) {
-        //for (p = allLinks) {
-        //   stroke(p, endcap2 = "arrow2");
-        //p = sort(allLinks[idx]);
-        p = allLinks[idx];
-        echo("P is now: ", p);
-        mesh_link(p, thickness, height, idx);
-    }
-}
-
-module new_link_everyone(points, thickness, height) {
-    echo("Link everyone");
-    allLinks = superCombinations(points, 2);
-    echo("All links are: ", allLinks);
-    for (idx = [0 : len(allLinks) - 1]) {
-        //for (p = allLinks) {
-        //   stroke(p, endcap2 = "arrow2");
-        //p = sort(allLinks[idx]);
-        p = allLinks[idx];
-        echo("P is now: ", p);
-        new_mesh_link(p, thickness, height, idx);
-    }
-}
-
-module link_harness_to_bracket(points, thickness, height) {
-    echo("Link everyone");
-    allLinks = superCombinations(points, 2);
-    echo("All links are: ", allLinks);
-    for (idx = [0 : len(allLinks) - 1]) {
-        //for (p = allLinks) {
-        //   stroke(p, endcap2 = "arrow2");
-        p = sort(allLinks[idx]);
-        //p = allLinks[idx];
-        echo("P is now: ", p);
-        harness_mesh_link(p, thickness, height, idx);
-    }
-}
-
-module horizontalLink(height, thickness, horizontalLength) {
-    color("black")  translate([0, holeSize / 2, height * 2]) rotate([270, 0, 0]) cylinder(h = horizontalLength, r =
-        thickness / 2, center = false, $fn = 100);
-}
-
-module  verticalLink(height, thickness, verticalLength) {
-    color("white") translate([holeSize / 2, - 0, height * 2]) rotate([0, 90, 0]) cylinder(h = verticalLength, r =
-        thickness / 2, center = false, $fn = 100);
-}
-
-module earsForScrewingIntoAPlank(points, thickness, height, baseSize, baseHeight, totalHeight) {
-    //new_mesh_link(points, thickness, height, number);
+// lengthToEars: from the outer holes to the screws in the plank, earsHoleDiameter: for these screws
+module earsForScrewingIntoAPlank(points, thickness, height, baseSize, baseHeight, totalHeight, holeSize = 3, lengthToEars = 20, earsHoleDiameter = 4, footSize = 5) {
     maxYPoint = maxInVector(points, maxX = false, maxY = true);
     minYPoint = minInVector(points, minX = false, minY = true);
     maxXPoint = maxInVector(points, maxX = true, maxY = false);
     minXPoint = minInVector(points, minX = true, minY = false);
-    leftScrewPoint = [minXPoint - lengthFromBoardHarnessToEars, (maxYPoint - minYPoint) / 2, 0];
-    rightScrewPoint = [maxXPoint + lengthFromBoardHarnessToEars, (maxYPoint - minYPoint) / 2, 0];
+    leftScrewPoint = [minXPoint - lengthToEars, (maxYPoint - minYPoint) / 2, 0];
+    rightScrewPoint = [maxXPoint + lengthToEars, (maxYPoint - minYPoint) / 2, 0];
     pointsWithEars = concat(points, [leftScrewPoint], [rightScrewPoint]);
     echo("Points with ears ", pointsWithEars);
     difference() {
         union() {
-            new_link_everyone(pointsWithEars, thickness, height);
-            translate(leftScrewPoint) bracket_foot(leftScrewPoint, earsHoleDiameter, baseSize, baseHeight, totalHeight);
-            translate(rightScrewPoint) bracket_foot(rightScrewPoint, earsHoleDiameter, baseSize, baseHeight, totalHeight
-            );
+            link_everyone(pointsWithEars, thickness, height, holeSize);
+            translate(leftScrewPoint) bracket_foot(leftScrewPoint, earsHoleDiameter, baseSize, baseHeight, totalHeight, footSize);
+            translate(rightScrewPoint) bracket_foot(rightScrewPoint, earsHoleDiameter, baseSize, baseHeight, totalHeight, footSize);
         }
-        translate(rightScrewPoint) cylinder(d = earsHoleDiameter, h = lengthFromBoardHarnessToEars, $fn = 100);
-        translate(leftScrewPoint) cylinder(d = earsHoleDiameter, h = lengthFromBoardHarnessToEars, $fn = 100);
+        translate(rightScrewPoint) cylinder(d = earsHoleDiameter, h = lengthToEars, $fn = 100);
+        translate(leftScrewPoint) cylinder(d = earsHoleDiameter, h = lengthToEars, $fn = 100);
     }
 }
 
@@ -525,43 +193,11 @@ module earsForScrewingIntoAPlank(points, thickness, height, baseSize, baseHeight
 // Example(2D):
 //   for (p=combinations(regular_ngon(n=7,d=100))) stroke(p);
 function superCombinations(l, n = 2, _s = 0) =
-assert(is_finite(n) && n >= 1 && n <= len(l), "Invalid number `n`.")
+assert(is_num(n) && n >= 1 && n <= len(l), "Invalid number `n`.")
     n == 1
     ? [for (i = [_s:1:len(l) - 1]) [l[i]]]
     : [for (i = [_s:1:len(l) - n], p = superCombinations(l, n = n - 1, _s = i + 1)) concat([l[i]], p)];
 
-// Function: pair()
-// Usage:
-//   p = pair(list, [wrap]);
-//   for (p = pair(list, [wrap])) ...  // On each iteration, p contains a list of two adjacent items.
-// Topics: List Handling, Iteration
-// See Also: idx(), enumerate(), triplet(), combinations(), permutations()
-// Description:
-//   Takes a list, and returns a list of adjacent pairs from it, optionally wrapping back to the front.
-// Arguments:
-//   list = The list to iterate.
-//   wrap = If true, wrap back to the start from the end.  ie: return the last and first items as the last pair.  Default: false
-// Example(2D): Does NOT wrap from end to start,
-//   for (p = pair(circle(d=40, $fn=12)))
-//       stroke(p, endcap2="arrow2");
-// Example(2D): Wraps around from end to start.
-//   for (p = pair(circle(d=40, $fn=12), wrap=true))
-//       stroke(p, endcap2="arrow2");
-// Example:
-//   l = ["A","B","C","D"];
-//   echo([for (p=pair(l)) str(p.y,p.x)]);  // Outputs: ["BA", "CB", "DC"]
-function megaPair(list, wrap = false) =
-assert(is_list(list) || is_string(list), "Invalid input." )
-assert(is_bool(wrap))
-let(
-    ll = len(list)
-) wrap
-    ? [for (i = [0:1:ll - 1]) [list[i], list[(i + 1) % ll]]]
-    : [for (i = [0:1:ll - 2]) [list[i], list[i + 1]]];
+function getMinPoint(points) = [min([for (p = points) p.x]), min([for (p = points) p.y])];
 
-
-function getMinPoint(points) =
-    [min(subindex(points, 0)), min(subindex(points, 1))];
-
-function getMaxPoint(points) =
-    [max(subindex(points, 0)), max(subindex(points, 1))];
+function getMaxPoint(points) = [max([for (p = points) p.x]), max([for (p = points) p.y])];

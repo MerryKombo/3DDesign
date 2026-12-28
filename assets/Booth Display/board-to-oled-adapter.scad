@@ -38,7 +38,7 @@ module adapter() {
         assembly();*/
         difference() {
             // The main bracket
-            bracket_bracket(newFeet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
+            bracket_bracket(newFeet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
             // from which we subtract the insert block equivalent as a cylinder
             cylinder(r = insertRadius, h = insertBlockHeight + .1, $fn = 100);
             translate([distanceBetweenScreenHoles, 0, 0])

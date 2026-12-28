@@ -1,4 +1,3 @@
-include <BOSL2/std.scad>
 include <PWM to V dimensions.scad>
 use <../parts/feet.scad>
 use <../parts/generic bracket.scad>
@@ -17,11 +16,11 @@ translate([- size.x, size.y, size.z]) translate(size) translate(size) translate(
 translate([- size.x, size.y, size.z]) PWM_to_V_vertical_bracket();
 
 module PWM_to_V_feet() {
-    feet_feet(feet,holeSize, baseSize, baseHeight, totalHeight) ;
+    feet_feet(feet,holeSize, baseSize, baseHeight, totalHeight, footSize);
 }
 
 module PWM_to_V_bracket() {
-    bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
+    bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, footSize);
     // Next to the first half of a link, between the foot and the centre. It reaches the middle of the link:
     // the link is round, and at this height a label beside it would not touch it
     diagonal = norm(feet[3]);
@@ -62,24 +61,16 @@ module PWM_to_V_hotShoe_adapter_main() {
 
 module PWM_to_V_hotShoe_adapter_vertical() {
     PWM_to_V_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-
-    xMiddle = max(feet[0][0], feet[1][0], feet[2][0], feet[3][0]) / 2;
-    // How much of the board will go past the X holes?
-    xOverHang = abs(size.x - (xMiddle * 2));
-
-    translate([0, 10,hotShoeHeightClearance*2+7]) PWM_to_V_vertical_bracket();
+    // Half a millimetre into the shoe: one part
+    translate([0, 0, hotShoeHeightClearance - 0.5])
+        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
 }
 
 module PWM_to_V_hotShoe_adapter_vertical_90_degrees() {
     PWM_to_V_hotShoe_adapter_base();
-    middlePoint = IntersectionOfLines(feet[0], feet[3], feet[2], feet[1]);
-
-    xMiddle = max(feet[0][0], feet[1][0], feet[2][0], feet[3][0]) / 2;
-    // How much of the board will go past the X holes?
-    xOverHang = abs(size.x - (xMiddle * 2));
-
-    translate([-10, 0,hotShoeHeightClearance*2+7]) rotate([0,0,90])PWM_to_V_vertical_bracket();
+    // Half a millimetre into the shoe: one part
+    translate([0, 0, hotShoeHeightClearance - 0.5]) rotate([0, 0, 90])
+        standing_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight, size, footSize);
 }
 
 module PWM_to_V_vertical_bracket() {
@@ -87,7 +78,7 @@ module PWM_to_V_vertical_bracket() {
     //    translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
     //baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
     translate([0, 0, hotShoeHeightClearance - baseHeight]) translate(- middlePoint)vertical_bracket(feet, holeSize,
-    baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true);
+    baseSize, baseHeight, totalHeight, linkThickness, linkHeight, true, size, footSize);
 }
 
 module PWM_to_V_hotShoe_adapter_base() {
