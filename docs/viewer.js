@@ -7,6 +7,7 @@ const RENDERED = 'rendered-models';
 const dialog = document.getElementById('viewer');
 const stage = dialog.querySelector('.viewer-stage');
 const status = dialog.querySelector('.viewer-status');
+const wires = dialog.querySelector('.viewer-wires');
 const save = dialog.querySelector('.viewer-download');
 const encode = path => path.split('/').map(encodeURIComponent).join('/');
 const fileUrl = (branch, path) => `${RAW}${branch}/${encode(path)}`;
@@ -14,8 +15,10 @@ const fileUrl = (branch, path) => `${RAW}${branch}/${encode(path)}`;
 let scene3d; // made at the first model: three.js is not needed before
 let loading; // stops the download when another model is opened or the viewer is closed
 
+let attempts = 0;
 async function makeScene() {
-    const three = await import('./vendor/three.min.js');
+    // Browsers remember that a module failed to load: a new try needs a new address
+    const three = await import(`./vendor/three.min.js${attempts++ ? `?retry=${attempts}` : ''}`);
     const renderer = new three.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     stage.append(renderer.domElement);
@@ -110,6 +113,7 @@ async function open(branch, path) {
         const scene = await scene3d;
         const bytes = await data.arrayBuffer();
         if (signal.aborted) return;
+        scene.material.wireframe = wires.checked;
         status.textContent = `${scene.show(bytes).join(' × ')} mm`;
     } catch (error) {
         if (signal.aborted) return;
@@ -152,9 +156,9 @@ document.addEventListener('click', event => {
     if (button) open(button.dataset.branch, button.dataset.model);
 });
 dialog.querySelector('.viewer-close').addEventListener('click', () => dialog.close());
-dialog.querySelector('.viewer-wires').addEventListener('change', event => {
+wires.addEventListener('change', () => {
     scene3d?.then(scene => {
-        scene.material.wireframe = event.target.checked;
+        scene.material.wireframe = wires.checked;
         scene.draw();
     }, () => {});
 });

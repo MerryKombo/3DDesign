@@ -135,7 +135,7 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--all', action='store_true', help='render also what did not change')
     parser.add_argument('--jobs', type=int, default=os.cpu_count())
-    parser.add_argument('--minutes', type=float, default=90, help='after this time, leave the others for the next run')
+    parser.add_argument('--minutes', type=float, default=75, help='after this time, leave the others for the next run')
     options = parser.parse_args()
     output = options.output.resolve()
     output.mkdir(parents=True, exist_ok=True)

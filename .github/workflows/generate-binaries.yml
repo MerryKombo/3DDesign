@@ -25,6 +25,7 @@ jobs:
     # The page shows master: a run started by hand on another branch must not replace its models
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    # render-models.py starts no new model after 75 minutes, and the last one can take 25 more
     timeout-minutes: 120
     container:
       image: gounthar/openscad:master
