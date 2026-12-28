@@ -71,20 +71,27 @@ RUN echo "PATH=${PATH}" >> /etc/environment \
 # Switch to the openscad user
 USER ${user}
 
-# Install various OpenSCAD libraries
-# Using --depth 1 --single-branch for minimal clone (only default branch, latest commit)
-RUN cd "${OPENSCAD_AGENT_HOME}"/.local/share/OpenSCAD/libraries/ \
-    && git clone --depth 1 --single-branch https://github.com/revarbat/BOSL2.git \
-    && git clone --depth 1 --single-branch https://github.com/nophead/NopSCADlib.git \
-    && curl -L https://github.com/boltsparts/BOLTS_archive/releases/download/v0.4.1/boltsfc_0.4.1.tar.gz | tar xz \
-    && git clone --depth 1 --single-branch https://github.com/rcolyer/threads-scad.git \
-    && git clone --depth 1 --single-branch https://github.com/thehans/funcutils.git \
-    && git clone --depth 1 --single-branch https://github.com/tallakt/bladegen.git && mv bladegen/libraries/bladegen/* bladegen \
-    && git clone --depth 1 --single-branch https://github.com/JustinSDK/dotSCAD.git && cd dotSCAD && for dir in *; do [ "$dir" = "src" ] \
-    && continue; rm -rf "$dir"; done; mv src/* . && rm -rf src \
-    && cd .. && git clone --depth 1 --single-branch https://github.com/chrisspen/openscad-extra.git && cd openscad-extra && for dir in *; do [ "$dir" = "src" ] \
-    && continue; rm -rf "$dir"; done; mv src/* . && rm -rf src \
-    && cd .. && git clone --depth 1 --single-branch https://github.com/hominoids/SBC_Model_Framework.git
+# Install the OpenSCAD libraries, each one at a known commit. Their default branches change the shape of the
+# models or break them, so an update is a change of this list, checked by rendering the models.
+# dotSCAD, openscad-extra and bladegen keep their files in a subdirectory: only this one is kept, with the licence.
+RUN set -eu; cd "${OPENSCAD_AGENT_HOME}"/.local/share/OpenSCAD/libraries/; \
+    library() { \
+        git init -q "$2"; \
+        git -C "$2" fetch -q --depth 1 "https://github.com/$1/$2.git" "$3"; \
+        git -C "$2" -c advice.detachedHead=false checkout -q FETCH_HEAD; \
+        if [ -n "${4:-}" ]; then \
+            cp "$2"/LICENSE* "$2/$4/"; mv "$2/$4" "$2.tmp"; rm -rf "$2"; mv "$2.tmp" "$2"; \
+        fi; \
+    }; \
+    library BelfrySCAD BOSL2 e3d33174a6c971cccd78fd3d7913c18387b89a43; \
+    library nophead NopSCADlib 7db2734fb6e4298f5840863b628861991e7d6c84; \
+    library rcolyer threads-scad 7ff8eb1a1b09b4a602e12ee1e61f4dec6c8b9f13; \
+    library hominoids SBC_Model_Framework 64d1d48bb469f93eed2c2c59d5366614d7167796; \
+    library thehans funcutils fac6ac1269d3578b839ece088c03f404a76fb43b; \
+    library tallakt bladegen 927d8748541cc025507075907def9bc59cd40aaf libraries/bladegen; \
+    library JustinSDK dotSCAD bb33edfd75cba0edbb7971606a077b9c69d0b7d2 src; \
+    library chrisspen openscad-extra d1f45684f92bd08495d26872476461851d5848f4 src; \
+    curl -fsSL https://github.com/boltsparts/BOLTS_archive/releases/download/v0.4.1/boltsfc_0.4.1.tar.gz | tar xz
 
 # Verify OpenSCAD version
 RUN openscad --version
