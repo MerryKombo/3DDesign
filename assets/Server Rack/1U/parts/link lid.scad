@@ -1,0 +1,175 @@
+// Lids made of links: a border, straight links, and rings around the openings that have to stay free, like a space frame.
+// Large lids are cut into parts. Where a link crosses a cut, both parts are half as thick and one M3 screw with a nut
+// holds them together. No part needs supports: every second one is printed upside down.
+//
+//     use <../parts/link lid.scad>
+//     lid = [["size", [200, 100]], ["nodes", [[7, 7], [193, 7], [193, 93], [7, 93]]],
+//            ["border", [[0, 1], [1, 2], [2, 3], [3, 0]]], ["links", [[0, 2]]], ["cutsX", [100]], ["screws", [[7, 7], [193, 93]]]];
+//     linkLidCheck(lid);
+//     linkLid(lid);
+//
+// Values, all in mm. Only the first three are needed:
+//   size         [x, y] of the lid, its corner is at the origin
+//   nodes        points where links meet
+//   border       pairs of nodes, along the middle of the border
+//   links        pairs of nodes
+//   rings        [[middle, diameter of the opening, nodes with a link to the ring], ...]
+//   cutsX, cutsY places of the cuts, from low to high
+//   screws       holes for countersunk M3 screws to the case
+//   keepFree     [[name, from, to], ...] rectangles where no such screw may be: seams or parts of the case below the lid
+//   thickness, linkWidth, borderWidth, rounding, lap, lapPlay, padDiameter, screwHole, headDiameter, nutWidth, nutDepth, plate
+defaults = [
+    ["rings", []], ["links", []], ["cutsX", []], ["cutsY", []], ["screws", []], ["keepFree", []],
+    ["thickness", 8], ["linkWidth", 8], ["borderWidth", 13], ["rounding", 12],
+    ["lap", 9],          // on each side of a cut
+    ["lapPlay", 0.2],    // between the ends of two parts
+    ["padDiameter", 17], // around the screw of a joint
+    // Countersunk screws, M3 x 8 in the joints of a lid of 8 mm. Heads and nuts are sunk: nothing sticks out of the lid
+    ["screwHole", 3.4], ["headDiameter", 6.6], ["nutWidth", 5.7], ["nutDepth", 2.6],
+    ["plate", 290]];     // largest side of a part
+
+// Example, drawn when this file is opened: two parts, one opening. "use" does not draw it
+example = [
+    ["size", [300, 200]],
+    ["nodes", [[7, 7], [160, 7], [293, 7], [293, 193], [160, 193], [7, 193], [232, 100]]],
+    ["border", [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]]],
+    ["links", [[1, 6], [6, 4], [2, 6], [6, 3]]],
+    ["rings", [[[83, 100], 88, [0, 1, 4, 5]]]],
+    ["cutsX", [190]],
+    ["screws", [[7, 7], [160, 7], [293, 7], [293, 193], [160, 193], [7, 193]]]];
+linkLidCheck(example);
+linkLid(example);
+
+names = concat(["size", "nodes", "border"], [for (d = defaults) d[0]]);
+function find(list, key) = [for (e = list) if (e[0] == key) e[1]];
+function linkLidValue(lid, key) = let (own = find(lid, key)) len(own) > 0 ? own[0] : find(defaults, key)[0];
+
+function ringRadius(lid, ring) = ring[1] / 2 + linkLidValue(lid, "linkWidth") / 2;
+// [from, to] of every straight piece. The links to a ring end in the middle of its width
+function linkLidSegments(lid) = let (nodes = linkLidValue(lid, "nodes")) concat(
+    [for (e = concat(linkLidValue(lid, "border"), linkLidValue(lid, "links"))) [nodes[e[0]], nodes[e[1]]]],
+    [for (r = linkLidValue(lid, "rings"), n = r[2]) [r[0] + ringRadius(lid, r) * (nodes[n] - r[0]) / norm(nodes[n] - r[0]), nodes[n]]]);
+function crossing(s, axis, cut) = (s[0][axis] - cut) * (s[1][axis] - cut) < 0
+    ? [s[0] + (s[1] - s[0]) * (cut - s[0][axis]) / (s[1][axis] - s[0][axis])] : [];
+function cutLists(lid) = [linkLidValue(lid, "cutsX"), linkLidValue(lid, "cutsY")];
+// Screws that hold the parts together
+function linkLidJoints(lid) = let (segments = linkLidSegments(lid), cuts = cutLists(lid))
+    [for (axis = [0, 1], c = cuts[axis], s = segments) each crossing(s, axis, c)];
+// How many parts, in x and in y
+function linkLidParts(lid) = [for (c = cutLists(lid)) len(c) + 1];
+// From and to of a part along one axis, with its laps
+function side(lid, axis, i, more) = let (c = cutLists(lid)[axis], size = linkLidValue(lid, "size"))
+    [i == 0 ? 0 : c[i - 1] - more, i == len(c) ? size[axis] : c[i] + more];
+function linkLidPartSize(lid, i, j) = let (lap = linkLidValue(lid, "lap"), x = side(lid, 0, i, lap), y = side(lid, 1, j, lap)) [x[1] - x[0], y[1] - y[0]];
+
+// Stops with an error if the lid cannot be built
+module linkLidCheck(lid) {
+    for (e = lid) assert(len(find([for (n = names) [n, 1]], e[0])) > 0, str("The lid has no value with this name: ", e[0]));
+    for (n = ["size", "nodes", "border"]) assert(len(find(lid, n)) == 1, str("The lid needs this value once: ", n));
+    size = linkLidValue(lid, "size");
+    thickness = linkLidValue(lid, "thickness");
+    lap = linkLidValue(lid, "lap");
+    pad = linkLidValue(lid, "padDiameter");
+    head = linkLidValue(lid, "headDiameter");
+    hole = linkLidValue(lid, "screwHole");
+    caseScrews = linkLidValue(lid, "screws");
+    rings = linkLidValue(lid, "rings");
+    cuts = cutLists(lid);
+    joints = linkLidJoints(lid);
+    screws = concat(joints, caseScrews);
+    assert(len(joints) == 0 || thickness / 2 - linkLidValue(lid, "nutDepth") >= 1.2 && thickness / 2 >= (head - hole) / 2 + 1.5, "A joint is too thin for the nut or for the head");
+    for (n = linkLidValue(lid, "nodes")) assert(n.x >= 0 && n.y >= 0 && n.x <= size.x && n.y <= size.y, str("A node is outside the lid: ", n));
+    for (i = [0:1:len(screws) - 1], j = [i + 1:1:len(screws) - 1])
+        assert(norm(screws[i] - screws[j]) >= 11, str("Two screws are too close: ", screws[i], screws[j]));
+    for (axis = [0, 1], i = [0:1:len(cuts[axis]) - 1]) {
+        c = cuts[axis][i];
+        assert(c - (i == 0 ? 0 : cuts[axis][i - 1] + lap) > lap && c < size[axis] - lap, str("A cut is too close to an edge or to another cut: ", c));
+        for (r = rings) assert(abs(r[0][axis] - c) > r[1] / 2 + linkLidValue(lid, "linkWidth") + lap, str("A ring is cut: ", r[0]));
+        for (s = caseScrews) assert(abs(s[axis] - c) > lap + 4, str("A screw to the case is in a joint: ", s));
+        for (j = joints) assert(abs(j[axis] - c) < 0.001 || abs(j[axis] - c) > lap + pad / 2, str("A joint is on two cuts: ", j));
+    }
+    for (j = joints, r = rings) assert(norm(j - r[0]) >= r[1] / 2 + 7, str("A screw is in a ring: ", j));
+    for (s = caseScrews) {
+        assert(min(s.x, s.y, size.x - s.x, size.y - s.y) >= head / 2 + 1.5, str("A screw to the case is too close to the edge: ", s));
+        for (k = linkLidValue(lid, "keepFree")) assert(s.x <= k[1].x || s.x >= k[2].x || s.y <= k[1].y || s.y >= k[2].y,
+            str("A screw to the case is ", k[0], ": ", s));
+        for (r = rings) assert(norm(s - r[0]) >= r[1] / 2 + head / 2 + 1.5, str("A screw to the case is in a ring: ", s));
+    }
+    // A link that ends on a cut would not be joined to the other part
+    for (s = linkLidSegments(lid), p = s, axis = [0, 1], c = cuts[axis])
+        assert(abs(p[axis] - c) > 0.01, str("A link ends on a cut: ", p));
+    parts = linkLidParts(lid);
+    for (axis = [0, 1], c = cuts[axis], k = [0:1:parts[1 - axis] - 1]) {
+        along = side(lid, 1 - axis, k, 0);
+        assert(len([for (j = joints) if (abs(j[axis] - c) < 0.001 && j[1 - axis] > along[0] && j[1 - axis] < along[1]) j]) >= 2,
+            str("Two parts are held together by less than two screws, at the cut ", c));
+    }
+    for (i = [0:parts.x - 1], j = [0:parts.y - 1]) assert(max(linkLidPartSize(lid, i, j)) <= linkLidValue(lid, "plate"),
+        str("A part is too large for the printer: ", linkLidPartSize(lid, i, j)));
+}
+
+// All parts in their places, or moved apart
+module linkLid(lid, gap = 0, colors = ["#D9822B", "#E8B04A"]) {
+    parts = linkLidParts(lid);
+    for (i = [0:parts.x - 1], j = [0:parts.y - 1]) color(colors[(i + j) % 2]) translate([i * gap, j * gap, 0]) linkLidPart(lid, i, j);
+}
+
+// One part as it is printed
+module linkLidPrint(lid, i, j) {
+    if ((i + j) % 2 == 0) linkLidPart(lid, i, j);
+    else translate([0, linkLidValue(lid, "size").y, linkLidValue(lid, "thickness")]) rotate([180, 0, 0]) linkLidPart(lid, i, j);
+}
+
+// Part i from the left, j from the front, in its place. Every second part has the lower half of its joints
+module linkLidPart(lid, i, j) {
+    thickness = linkLidValue(lid, "thickness");
+    half = thickness / 2;
+    lap = linkLidValue(lid, "lap");
+    hole = linkLidValue(lid, "screwHole");
+    head = linkLidValue(lid, "headDiameter");
+    sink = (head - hole) / 2;
+    nutDepth = linkLidValue(lid, "nutDepth");
+    joints = linkLidJoints(lid);
+    difference() {
+        union() {
+            linear_extrude(thickness) intersection() { outline(lid); area(lid, i, j, - lap - linkLidValue(lid, "lapPlay")); }
+            translate([0, 0, (i + j) % 2 == 0 ? 0 : half]) linear_extrude(half) intersection() { outline(lid); area(lid, i, j, lap); }
+        }
+        for (s = concat(joints, linkLidValue(lid, "screws"))) translate([s.x, s.y, 0]) {
+            translate([0, 0, - 1]) cylinder(d = hole, h = thickness + 2, $fn = 30);
+            translate([0, 0, thickness - sink]) cylinder(d1 = hole, d2 = head + 0.02, h = sink + 0.01, $fn = 40);
+        }
+        for (s = joints) translate([s.x, s.y, - 1]) cylinder(d = linkLidValue(lid, "nutWidth") / cos(30), h = nutDepth + 1, $fn = 6);
+    }
+}
+
+// The area of a part, larger by this much at the cuts
+module area(lid, i, j, more) {
+    x = side(lid, 0, i, more);
+    y = side(lid, 1, j, more);
+    translate([x[0], y[0]]) square([x[1] - x[0], y[1] - y[0]]);
+}
+
+// The whole lid in 2D. The corners between links are filled with arcs
+module outline(lid) {
+    size = linkLidValue(lid, "size");
+    border = linkLidValue(lid, "borderWidth");
+    linkWidth = linkLidValue(lid, "linkWidth");
+    rounding = linkLidValue(lid, "rounding");
+    rings = linkLidValue(lid, "rings");
+    intersection() {
+        square(size);
+        difference() {
+            offset(r = - rounding, $fn = 60) offset(r = rounding, $fn = 60) {
+                difference() {
+                    square(size);
+                    translate([border, border]) square(size - 2 * [border, border]);
+                }
+                for (s = linkLidSegments(lid)) hull() for (p = s) translate(p) circle(d = linkWidth, $fn = 24);
+                for (p = linkLidJoints(lid)) translate(p) circle(d = linkLidValue(lid, "padDiameter"), $fn = 48);
+                for (r = rings) translate(r[0]) circle(d = r[1] + 2 * linkWidth, $fn = 90);
+            }
+            for (r = rings) translate(r[0]) circle(d = r[1], $fn = 90);
+        }
+    }
+}
