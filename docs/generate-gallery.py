@@ -11,8 +11,7 @@ from urllib.parse import quote
 
 # GitHub Pages only publishes docs/, so a relative link to ../assets/ is a 404 there
 ASSETS_URL = 'https://raw.githubusercontent.com/MerryKombo/3DDesign/master/assets/'
-# For STL files: the GitHub page shows them in 3D and has a download button. The raw URL of a text STL
-# opens as code in the browser
+# The GitHub page of an STL file, with its history. viewer.js shows the models in the gallery page itself
 VIEWER_URL = 'https://github.com/MerryKombo/3DDesign/blob/master/assets/'
 
 THUMBNAILS_DIR = Path(__file__).parent / 'thumbnails'
@@ -221,6 +220,72 @@ def generate_html(categories):
             display: inline-block;
             font-size: 0.85em;
             transition: background 0.3s ease;
+            border: 0;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .source-link {
+            margin-left: 10px;
+            font-size: 0.85em;
+            color: #667eea;
+            text-decoration: underline;
+        }
+
+        .viewer {
+            width: min(1100px, 94vw);
+            height: 86vh;
+            margin: auto;
+            padding: 0;
+            border: 0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .viewer[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viewer::backdrop {
+            background: rgba(20, 20, 50, 0.7);
+        }
+
+        .viewer-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 14px;
+            padding: 10px 16px;
+        }
+
+        .viewer-bar .download-btn {
+            margin-top: 0;
+        }
+
+        .viewer-bar [hidden] {
+            display: none;
+        }
+
+        .viewer-name {
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .viewer-status {
+            flex: 1;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .viewer-stage {
+            flex: 1;
+            min-height: 0;
+            touch-action: none;
+        }
+
+        .viewer-stage canvas {
+            display: block;
         }
 
         .download-btn:hover {
@@ -257,6 +322,15 @@ def generate_html(categories):
         </div>
 '''
 
+    # Filled by viewer.js from the branch of the workflow, so this page needs no update after a render
+    html += '''
+        <div class="category" id="rendered" hidden>
+            <h2 class="category-title">Rendered from the OpenSCAD files</h2>
+            <h3 class="section-title">3D Models <span class="badge"></span></h3>
+            <div class="gallery"></div>
+        </div>
+'''
+
     # Generate categories
     for category, files in sorted(categories.items()):
         if not files['stl'] and not files['images']:
@@ -279,7 +353,8 @@ def generate_html(categories):
                 <div class="item">
                     {stl_picture(stl)}
                     <div class="item-name">{filename}</div>
-                    <a href="{asset_url(stl, VIEWER_URL)}" class="download-btn">View in 3D / Download</a>
+                    <button class="download-btn" data-branch="master" data-model="{escape('assets/' + stl)}">Open in 3D</button>
+                    <a href="{asset_url(stl, VIEWER_URL)}" class="source-link">GitHub</a>
                 </div>
 '''
             html += '''
@@ -311,6 +386,18 @@ def generate_html(categories):
 
     html += '''
     </div>
+
+    <dialog class="viewer" id="viewer" aria-label="3D viewer">
+        <div class="viewer-bar">
+            <span class="viewer-name"></span>
+            <span class="viewer-status" role="status"></span>
+            <label><input type="checkbox" class="viewer-wires"> Wires</label>
+            <a class="download-btn viewer-download">Download</a>
+            <button class="download-btn viewer-close">Close</button>
+        </div>
+        <div class="viewer-stage"></div>
+    </dialog>
+    <script type="module" src="viewer.js"></script>
 </body>
 </html>
 '''
