@@ -67,7 +67,7 @@ The two M3 x 5 screws go 3 mm into the power supply. A longer screw can touch it
 
 Without mains, of course: the cord stays out until the check above is done.
 
-1. Draw two lines on the plate, where the inner walls of the cover come down: one 43 mm from the left edge, from the power supply to 45 mm before the rear edge, and one from there to the right edge, 45 mm from the rear edge. **No wire may lie across these lines.** The mains wires stay on the left and behind them, the 5 V and 12 V wires on the other side.
+1. Lay the plate as it will lie in the case, and look at it from the front of the case: the hole of the earth bolt is at the rear left, and the terminals of the power supply will face the rear, away from you. **Left and right are always seen from there.** Draw two lines on the plate, where the inner walls of the cover come down: one 43 mm from the left edge, from the power supply to 45 mm before the rear edge, and one from there to the right edge, 45 mm from the rear edge. **No wire may lie across these lines.** The model prints both distances (`Lines on the metal plate`): use those if you changed a size. The mains wires stay on the left and behind them, the 5 V and 12 V wires on the other side.
 2. Fix the power supply and the earth bolt on the plate, then the plate in the left half.
 3. Mount the inlet with the fuse of the parts list, not the one it came with. Lead its live and neutral wires to the left wall, through the P-clip, then forward to the terminals 1 and 2.
 4. Earth: one wire from the earth pin of the inlet to the bolt, a second one from the bolt to terminal 3. Fit the second washer and nut, and tighten them while you hold the first nut.
@@ -79,7 +79,7 @@ Without mains, of course: the cord stays out until the check above is done.
 
 ## To measure before printing
 
-- Power supply, for `measured = true`: length, width and height, and the two M3 threads in the bottom (33 mm apart, 78 mm from the terminal end). The datasheet allows 1 mm. Also the edge of the metal lid (14.5 mm from the terminal end, scaled from the drawing), the height of the terminal block (20 mm is a guess) and the gap between the terminals 3 and 4: the wall of the cover goes down there.
+- Power supply, for `measured = true`: length, width and height (`psu`), and the two M3 threads in the bottom (`psuScrews`, 33 mm apart, 78 mm from the terminal end). The datasheet allows 1 mm. Also the edge of the metal lid (`lidEdge`, 14.5 mm from the terminal end, scaled from the drawing), the height of the terminal block (`terminalBlockHeight`, 20 mm is a guess) and the middle of the gap between the terminals 3 and 4 (`terminalsGap`, 38.5 mm from the left side of the supply): the wall of the cover goes down there. Correct all of them before you set `measured`.
 - Inlet: cut-out 47 x 27 mm, screws 40 mm apart, depth behind the panel.
 - DUTLink: its four holes, and the height of its parts (the 25 mm spacers keep 16 mm free).
 - Raspberry Pi: 38 mm beside it for the plugs of its power and HDMI.

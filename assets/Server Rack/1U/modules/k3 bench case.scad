@@ -43,14 +43,17 @@ psuRear = psuAt.y + psu.y;
 // Two M3 threads in the bottom of the supply
 psuScrews = [for (v = [31, 31 + 33]) [psuAt.x + v, psuRear - 4.5 - 73.5]];
 // The terminals 1 to 3 (mains and earth) are on the left of this line, 4 to 7 (5 V and 12 V) on its right
-terminalsSplit = psuAt.x + 38.5;
+// Middle of the gap between the terminals 3 and 4, from the left side of the supply seen from the front of the case
+terminalsGap = 38.5;
+terminalsSplit = psuAt.x + terminalsGap;
 // The screws of the terminals are within 17 mm of the rear edge of the supply
 terminalsLength = 17;
 // The metal lid of the supply ends here, from the same edge. Scaled from the side view of the drawing, no number there:
 // to be measured. The wall between the terminals must pass beside it
 lidEdge = 14.5;
 // The size of the supply varies by 1 mm, so the cover leaves 2 mm around it. That is too much beside live terminals.
-// BEFORE PRINTING: measure the supply, correct psu, psuScrews, lidEdge and terminalBlockHeight, and set this to true
+// BEFORE PRINTING: measure the supply, correct psu, psuScrews, terminalsGap, lidEdge and terminalBlockHeight, and set
+// this to true
 measured = false;
 psuGap = measured ? 0.6 : 2;
 psuSideGap = min(psuGap, 1.5);
@@ -124,6 +127,7 @@ assert(inletAt.z + iec_width(inlet) / 2 < coverTop - coverWall, "The cover does 
 assert(partitionRear + coverWall + 8 < depth - iec_spade_depth(inlet) - 5, "The partition is too close to the inlet");
 assert(coverAt.x + cover.x < dutlinkAt.x - 2, "The cover touches the DUTLink");
 if (!measured) echo("DO NOT PRINT THE COVER YET: the power supply is not measured");
+echo("Lines on the metal plate, from its left and rear edges", terminalsSplit - plateAt.x, plateAt.y + plate.y - partitionRear + coverWall / 2);
 echo("Printed half", halfWidth + earWidth, depth + panelThickness, caseHeight);
 echo("Metal plate", plate, "cover", cover);
 
