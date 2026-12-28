@@ -3,6 +3,9 @@
 # with set +x / set -x guards to prevent exposure in logs.
 # See issue #50 for details.
 
+# The workflow starts this file with "bash", which ignores the options of the first line
+set -ex
+
 echo "Starting the generate-binaries.sh script"
 
 # Get the directory where this script is located
