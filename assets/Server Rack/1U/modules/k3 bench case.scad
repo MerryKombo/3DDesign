@@ -126,7 +126,7 @@ assert(coverTop + 2 < caseHeight, "The cover is too high");
 assert(inletAt.z + iec_width(inlet) / 2 < coverTop - coverWall, "The cover does not clear the inlet");
 assert(partitionRear + coverWall + 8 < depth - iec_spade_depth(inlet) - 5, "The partition is too close to the inlet");
 assert(coverAt.x + cover.x < dutlinkAt.x - 2, "The cover touches the DUTLink");
-if (!measured) echo("DO NOT PRINT THE COVER YET: the power supply is not measured");
+if (!measured) echo("DO NOT PRINT OR CUT ANY PART YET: the power supply is not measured");
 echo("Lines on the metal plate, from its left and rear edges", terminalsSplit - plateAt.x, plateAt.y + plate.y - partitionRear + coverWall / 2);
 echo("Printed half", halfWidth + earWidth, depth + panelThickness, caseHeight);
 echo("Metal plate", plate, "cover", cover);
