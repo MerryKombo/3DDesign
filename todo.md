@@ -20,10 +20,6 @@
 - Use [thin-wall](https://github.com/revarbat/BOSL2/wiki/walls.scad#module-thinning_wall) to render the walls
 - Use [cuboid](https://github.com/revarbat/BOSL2/wiki/shapes3d.scad) to render the walls
 
-##### Power Supply Module
-
-- Design an end side blocker pad for the threaded rod hosting the two nuts for the X rods and finishing the Y rod (sort of an ear for the rear, so a rearear? ;-) )
-
 ##### Fan Module
 
 - Add a nut to the reinforcement
@@ -54,6 +50,7 @@
 
 - Find a 43mm 10A+ power supply (Mean Well PD-150-12, 38 mm high)
 - Make a specific module for the power supply (`power-module/power-supply.scad`)
+- Design an end pad for the threaded rods, an ear for the rear (`power-module/rod-end-pad.scad`, not tested in print)
 - Reinforce the feet of the blower with triangles (`powerSupplyRearBlowerFootRibs`, not tested in print)
 - Add a rear wall to support the IEC plug
 - Get the threaded rod hole to get up to front
