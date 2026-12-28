@@ -93,7 +93,7 @@ Only after the check of the mains wiring, and with the mains cover closed. Pull 
 
 ### The supply alone
 
-The datasheet recommends more than 10 % load, about 0.6 A if that means the rated 6 A, on the 5 V output, and only says how much the voltages change with the load from 20 % load on. With less, a good supply can look faulty. So put a resistor on each output for this test, with all boards disconnected:
+The datasheet recommends more than 10 % load, about 0.6 A if that means the rated 6 A, on the 5 V output, to meet its tolerances. With less, a good supply can look faulty. It measures the change with the load from 20 % on, so the 12 V output gets that much here. The 5 V output gets a little more than the recommended minimum, because the boards of this case are a small load too. So put a resistor on each output for this test, with all boards disconnected:
 
 | Output | Resistor | Heat, up to | Rated for | Good |
 | --- | --- | --- | --- | --- |
@@ -103,15 +103,16 @@ The datasheet recommends more than 10 % load, about 0.6 A if that means the rate
 **The resistors get hot enough to burn skin and melt the case.** Lay them outside the case, on something that does not burn, and only switch on for a minute or two.
 
 - **Only the 5 V is outside:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. It may change the 12 V too.
-- **The 12 V is outside:** do not use this supply.
+- **The 12 V is outside:** do not use this supply for this case. It may still be good with a larger load on 5 V.
 
 ### With the boards
 
-Pull the cord and take both resistors off. The Raspberry Pi alone may be too small a load on 5 V, and nobody has measured it here. In every step, the 5 V must be between 4.75 and 5.25 V, for the Raspberry Pi, and the 12 V between 11.3 and 14 V. The upper limit is wider here because little or no load on 12 V can raise it. The 14 V are a margin chosen here. The makers name 5 to 25 V for the [DUTLink](https://github.com/jumpstarter-dev/dutlink-board) and 12 V or 19 V for the [K3](https://docs.banana-pi.org/en/BPI-SM10/BananaPi_BPI-SM10).
+Pull the cord and take both resistors off. The Raspberry Pi alone may be too small a load on 5 V, and nobody has measured it here. With a board connected, the 5 V must be between 4.75 and 5.25 V, for the Raspberry Pi, and the 12 V between 11.3 and 14 V. The upper limit is wider here because little or no load on 12 V can raise it. The 14 V are a margin chosen here. With no board connected, only the upper limits count: a lower voltage is normal without load. The makers name 5 to 25 V for the [DUTLink](https://github.com/jumpstarter-dev/dutlink-board) and 12 V or 19 V for the [K3](https://docs.banana-pi.org/en/BPI-SM10/BananaPi_BPI-SM10).
 
-1. With all wires joined and no board connected: voltage and polarity **at the plug of every line**, for the Raspberry Pi and the DUTLink. The test above did not check them all, and swapped wires destroy a board. Keep the plugs apart, and do not let the probe bridge two contacts. The same goes for the plug from a DUTLink to its K3, before the K3 is connected.
+1. With all wires joined and no board connected: voltage and polarity **at the plug of every line**, for the Raspberry Pi and the DUTLink. The test above did not check them all, and swapped wires destroy a board. Keep the plugs apart, and do not let the probe bridge two contacts.
 2. With only the Raspberry Pi, idle: 5 V, 12 V, and the current on the 5 V side. An ammeter goes into the 5 V wire, in place of the connector.
-3. With the K3, idle and then at full load: 5 V and 12 V.
+3. With the DUTLink, and no K3: switch on its output, then voltage and polarity at the plug for the K3. Swapped wires here destroy the K3.
+4. With the K3, idle and then at full load: 5 V and 12 V.
 
 **If a voltage is outside, pull the cord and connect nothing more.** Connect the 6.8 ohm resistor to the 5 V output for good, and start again at step 1 of this list. It stays on the spare pair, not on the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse. It needs a place with air, away from the plastic: that place is not drawn. If a voltage is still outside with it, stop. This supply is then not the right one.
 
