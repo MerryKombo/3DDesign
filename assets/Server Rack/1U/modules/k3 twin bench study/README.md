@@ -38,7 +38,7 @@ First estimates, to be confirmed by the person who checks the wiring:
 | Mains inlet | T3.15A, slow | The datasheet gives 2 A at 230 V with full load, and 50 A for a moment when it is switched on. The T2.5A of the case for one board leaves little room. Inlets are often sold with 10 A: replace it |
 | 12 V, one for each board | 4 A | The supply can give 7.7 A and more, too much for the wires and the DUTLink of one board (about 4.6 A at best) |
 | 5 V to the Raspberry Pi | 3 A | The supply can give up to 12 A on 5 V, too much for a thin cable. Its overload protection only looks at the total power |
-| Fixed load on 5 V, only if it is [needed](../k3%20twin%20bench%20case/README.md#first-switch-on) | 2 A | Its own wire from the terminal, for about 1.2 A |
+| Fixed load on 5 V, only if it is [needed](../k3%20twin%20bench%20case/README.md#first-switch-on) | 2 A | Its own wire from the terminal, for about 1.3 A |
 
 Order on each of the three lines to the boards: terminal of the supply, fuse, current sensor, then the board. The fuses belong beside the 5 V and 12 V terminals, in front of the mains cover, so that only a few centimetres of wire come before them. They are not drawn.
 
@@ -51,7 +51,7 @@ Order on each of the three lines to the boards: terminal of the supply, fuse, cu
 | Each K3 | The current sensor of its DUTLink. Its [firmware](https://github.com/jumpstarter-dev/dutlink-firmware) lists "power consumption measurement and logging in watts" | USB |
 | The 12 V of each board, and the 5 V | Three [INA260 boards](https://www.adafruit.com/product/4226), one behind each fuse, 15 A and 36 V at most, with different addresses | I2C of the Raspberry Pi |
 
-The sum of the three sensors is everything that the supply gives, except a fixed load on 5 V if there is one: it has its own wire, up to 6 W. The Raspberry Pi can then send the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
+The sum of the three sensors is everything that the supply gives, except a fixed load on 5 V if there is one: it has its own wire, up to 8 W. The Raspberry Pi can then send the values over Ethernet. Nothing of this is tested. Compare it once with a plug that measures power.
 
 What is lost, compared with a plug that measures and switches:
 

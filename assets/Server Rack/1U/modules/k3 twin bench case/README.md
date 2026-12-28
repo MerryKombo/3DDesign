@@ -80,7 +80,7 @@ Only after the check of the mains wiring, and with the mains cover closed. Pull 
 
 **If a voltage is outside these limits, except the 12 V in step 1, pull the cord and connect nothing more.** Then, in this order:
 
-- **First a fixed load on the 5 V output,** whichever voltage is outside, also when nothing else is connected yet. Without enough load, that can happen to a good supply. One that brings it to 1.2 A turns up to 6 W into heat, so it must not touch the plastic. It gets its own pair of wires from the terminals and its own 2 A fuse beside them, not the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
+- **First a fixed load on the 5 V output,** whichever voltage is outside, also when nothing else is connected yet. Without enough load, that can happen to a good supply. The load has to be enough by itself, without counting the Raspberry Pi: a resistor of 3.9 ohm takes about 1.3 A. It turns up to 8 W into heat, so take one for 15 W or more, and keep it away from the plastic. It gets its own pair of wires from the terminals and its own 2 A fuse beside them, not the wire of the Raspberry Pi: together they can take more than the 3 A of that fuse.
 - **Only if the 5 V is still outside its limits with this load:** the supply has a screw to adjust it, from 4.75 to 5.5 V, and a used one can be set wrong. It is probably near the mains terminals, so this is for the person who checked the mains wiring: cord out, turn a little, cover closed, cord in, measure. Leave the load connected. It may change the 12 V too.
 - **If the 12 V is still outside its limits with this load,** do not connect a K3. Two separate supplies would need another case.
 
