@@ -37,7 +37,7 @@ The `right` part alone was loaded in a simulation with 20 N, about 2 kg: PETG, t
 | Rear edge, between the bars | 0.4 mm | 0.2 mm |
 | Rear right corner | 1.6 mm | 0.9 mm |
 
-The short link at the last screws makes the rear right corner about 7 % stiffer, and changes nothing at the edges. **Do not leave anything on the four corners:** they stick out beyond the last bars. With 2 kg on the rear right one for a year, the estimate leaves too little margin (a safety factor of 1.7 to 1.8, where 2 was the target). The other three were not simulated. The rear left one has the same overhang, and the front ones are farther from their bars: 41 mm instead of 15.
+The short link at the last screws makes the rear right corner about 7 % stiffer, and changes nothing at the edges. **The table is for a short push. Do not leave anything lying on the lid.** Plastic keeps bending under a load that stays. With 2 kg for a year, on a lid with 40 % infill, the estimated safety factor falls to 1.7 at the rear right corner and to about 2 in the middle of the front edge, where 2 was the target. The front edge was only simulated for a year without the short link. The other three corners were not simulated at all, and the front ones are farther from their bars: 41 mm instead of 15.
 
 ## Mounting
 
