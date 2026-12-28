@@ -39,7 +39,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 1. Slide the 20 nuts for the lid into the walls.
 2. Bolt the four parts together. Once the boards and the cover are in place, a tool no longer reaches the bolts of the front and rear ribs.
 3. Screw the sheet on from below.
-4. Then the boards, and the power supply with its metal screws. Fix the inlet with nylon screws and nylon nuts, a drop of glue on each nut. Replace the fuse that came with it: often it is 10 A. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
+4. Set the voltage switch of the power supply to 230 V, it may not be reachable later. **On 115 V, the mains here can destroy it.** Then fix the boards, and the power supply with its metal M3 x 5 screws, no longer ones. Fix the inlet with nylon screws and nylon nuts, a drop of glue on each nut. Replace the fuse that came with it: often it is 10 A. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
 5. Draw two lines on the sheet, where the walls of the mains cover come down: the front one 53 to 55 mm from the rear edge of the sheet, the left one 159 to 161 mm from its left edge, seen from the front. The model prints both (`Lines on the sheet`): use those if you changed a size. **No wire may lie across these lines.**
 6. Connect the mains and earth wires, with insulated spade terminals on the inlet and fork or ring terminals on the power supply, so that no loose strand sticks out. Lead the live and neutral wires through a nylon P-clip, on the M3 stud between the inlet and the terminals, and tie them together just before the terminals. The nut of the clip is nylon.
 7. Have the earth measured now, while everything can be reached.
@@ -56,6 +56,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 - **Gaps.** In the model, the widest way in is about 2.3 mm once the power supply is measured, at the terminals, and 3.3 mm before. The height of the terminal block is a guess: compare it with the real one, the cover has to end just above it.
 - **Earth.** One wire from the inlet and one from terminal 3 of the power supply, with ring terminals on the stud of the sheet, a toothed washer and a nut.
 - **The clip of the mains wires** sits on a second pressed stud, M3, flush below, with a nylon nut. A normal screw could be undone from below, and its nut would fall between the live terminals. The model has both stud holes as a guess: take them from the data sheet of the studs.
+- **Voltage switch.** The RD-125A has one for 115 V and 230 V. Look at it once more before the cover goes on.
 - **Wires, fuse and filament:** see [the case for one board](../k3%20bench%20case/README.md#mains-voltage), but with the T3.15A fuse of [the study](../k3%20twin%20bench%20study/README.md#is-the-rd-125a-strong-enough). PLA gets soft near a warm power supply.
 - **Somebody who knows mains wiring must check it before the first use:** earth resistance from the inlet to the sheet and to the power supply, then insulation.
 
