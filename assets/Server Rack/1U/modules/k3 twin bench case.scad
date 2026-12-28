@@ -1,8 +1,8 @@
 // 2U case for two K3 boards, in four printed parts on one metal sheet. Layout, sizes and seams come from
 // "k3 twin bench study.scad", the lid is "k3 twin bench lid.scad".
 //
-// MAINS VOLTAGE. The metal sheet must be connected to the earth pin of the inlet. The closed cover over the live
-// terminals is NOT DRAWN YET, only its shape in the study: do not wire anything without it.
+// MAINS VOLTAGE. The metal sheet must be connected to the earth pin of the inlet, and the cover closes the room of the
+// live terminals. Read "Mains voltage" in the README before you wire anything.
 //
 // NOTHING IS MEASURED on the real parts, and nothing was printed.
 include <k3 twin bench study.scad>
@@ -11,7 +11,7 @@ use <k3 twin bench seam test.scad>
 drawBench = false;
 
 // "sheet drawing" is 2D, for a DXF file
-part = "assembly"; // ["assembly", "inside", "apart", "front left", "front right", "rear left", "rear right", "sheet", "sheet drawing", "none"]
+part = "assembly"; // ["assembly", "inside", "apart", "front left", "front right", "rear left", "rear right", "mains cover", "sheet", "sheet drawing", "none"]
 // BEFORE PRINTING: check the holes of the DUTLinks and of the power supply on the real parts, then set this to true
 measured = false;
 
@@ -70,6 +70,20 @@ sensorScrews = [for (p = inaAt, y = [2.54, 20.32]) [p.x + 20.32, p.y + y]];
 sensorRests = [for (p = inaAt) [p.x + 8, p.y + ina / 2]];
 
 // Read once: each call evaluates the whole file of the lid
+// Cover of the mains side, open to the bottom (closed by the sheet) and to the rear (closed by the wall). It goes in from
+// above. The size of the supply varies by 1 mm: with a measured one, 1 mm of gap is enough, 2 mm is much beside mains
+coverGap = measured ? 1 : 2;
+coverFront = mainsFrom - coverWall / 2;
+coverClearance = 0.2;
+coverSize = [coverEnd - coverAt.x, depth - wall - coverClearance - coverFront, coverHeight];
+// Two feet in front, on the 5 V and 12 V side: screws from below, nuts from above
+coverFoot = [13, 14.5, 5];
+coverFeet = [for (x = [172, 222]) [x, coverFront - 8.5]];
+// Nylon, through the rear wall: nothing earths it. Its nut slides in from the side
+coverRearScrew = [222, 67];
+coverBoss = [18, 12, 15];
+coverClamp = 5;
+
 lidScrews = benchLidScrews();
 lidScrewAt = lidBorder(); // from the outside of a wall
 bossWidth = 12;
@@ -100,6 +114,9 @@ for (s = sheetScrews) {
 }
 assert(earthBolt.y - 7 > mainsFrom + coverWall && earthBolt.y + 7 < depth - wall, "The earth bolt is not in the room of the mains");
 assert(earthBolt.x - 7 > inletAt.x + inletCutout.x / 2 && earthBolt.x + 7 < psuAt.x, "The earth bolt touches the inlet or the power supply");
+for (f = coverFeet) assert(f.x - coverFoot.x / 2 > coverAt.x && f.x + coverFoot.x / 2 < psuAt.x - coverGap, "A foot of the cover touches the power supply or the seam");
+assert(coverRearScrew[0] - 4 > inletAt.x + inletSize.x / 2 && coverRearScrew[0] + 4 < rearSlotsFrom, "The screw of the cover touches the inlet or an air slot");
+assert(coverRearScrew[0] - coverBoss.x / 2 > inletAt.x + inletCutout.x / 2 + 3 && coverRearScrew[0] + coverBoss.x / 2 < coverEnd - coverWall, "The boss of the cover touches the inlet");
 for (s = stripScrews) assert(s.y - 2.9 > psuAt.y + psu.y + 1 && s.y + 3.2 < depth - wall && s.x - 4 > stripFrom.x && s.x + 4 < bodyWidth - wall, str("No room for the nut of a screw behind the power supply: ", s));
 assert(min(rearBolts) >= rearRibFrom + 7 && max(rearBolts) <= depth - postDepth - 5, "A bolt is at the end of the rear rib");
 for (b = concat(frontBolts, frontKeys), g = frontGussets) assert(b < g ? g - b >= 9 : b - g - gusset[1] >= 8, str("A gusset is too close to a nut or a key: ", b, " ", g));
@@ -118,6 +135,7 @@ else if (part == "front left") casePart(0, 0);
 else if (part == "front right") casePart(1, 0);
 else if (part == "rear left") casePart(0, 1);
 else if (part == "rear right") casePart(1, 1);
+else if (part == "mains cover") rotate([180, 0, 0]) mainsCover();
 else if (part == "sheet") metalSheet();
 else if (part == "sheet drawing") sheetDrawing();
 
@@ -135,7 +153,7 @@ module contents(showCover) {
     translate(inletAt) rotate([90, 0, 180]) iec(inlet);
     translate(piAt + [piSize.x / 2, piSize.y / 2, 0]) rotate(90) pcb(RPI3);
     color("#7A3E9D") for (p = inaAt) translate([p.x, p.y, sensorsAt.z]) cube([ina, ina, 1.6]);
-    if (showCover) cover();
+    if (showCover) color("#D9822B") mainsCover();
 }
 
 // i: left or right, j: front or rear
@@ -173,6 +191,7 @@ module caseBody() {
         at(concat(sheetScrews, stripScrews, dutlinkScrews)) cylinder(d = m3, h = 30, $fn = 30);
         at(concat(piScrews, sensorScrews)) cylinder(d = m25, h = 30, $fn = 30);
         for (s = lidScrews) bossHoles(s);
+        translate([coverRearScrew[0], depth + 1, coverRearScrew[1]]) rotate([90, 0, 0]) cylinder(d = m3, h = wall + 2, $fn = 30);
     }
 }
 
@@ -250,10 +269,42 @@ module bossHoles(s) bossPlace(s) {
     }
 }
 
+module mainsCover() difference() {
+    union() {
+        translate([coverAt.x, coverFront, coverAt.z]) difference() {
+            cube(coverSize);
+            translate([coverWall, coverWall, - 1]) cube([coverSize.x - 2 * coverWall, coverSize.y, coverSize.z - coverWall + 1]);
+        }
+        translate([coverRearScrew[0] - coverBoss.x / 2, depth - wall - coverClearance - coverBoss.y, coverAt.z + coverHeight - coverBoss.z]) cube(coverBoss);
+        // The narrow leg behind the power supply is thicker than the walls
+        translate([coverEnd - 6, psuAt.y + psu.y, coverAt.z]) cube([6, depth - wall - coverClearance - psuAt.y - psu.y, coverHeight]);
+        // Slopes above the feet, because the cover is printed upside down
+        for (f = coverFeet) translate([f.x - coverFoot.x / 2, coverFront - coverFoot.y, coverAt.z]) hull() {
+            cube([coverFoot.x, coverFoot.y + 1, coverFoot.z]);
+            translate([0, coverFoot.y, 0]) cube([coverFoot.x, 1, coverFoot.z + coverFoot.y]);
+        }
+    }
+    // The power supply: low at the terminals, full height from its metal lid on
+    translate(psuAt - [coverGap, coverGap, 1]) cube([psu.x, psu.y + 2 * coverGap, terminalsTop + coverGap + 1]);
+    translate(psuAt + [lidEdge - coverGap, - coverGap, - 1]) cube([psu.x, psu.y + 2 * coverGap, psu.z + coverGap + 1]);
+    for (f = coverFeet) translate([f.x, f.y, 0]) {
+        cylinder(d = m3, h = 20, $fn = 30);
+        translate([0, 0, coverAt.z + coverFoot.z]) cylinder(d = 9, h = 40, $fn = 40);
+    }
+    translate([coverRearScrew[0], depth - wall, coverRearScrew[1]]) rotate([90, 0, 0]) {
+        cylinder(d = m3, h = coverBoss.y - 1.5, $fn = 30);
+        // A corner first, towards the inlet
+        translate([0, 0, coverClamp + coverClearance]) rotate(180) {
+            cylinder(d = m3Nut / cos(30), h = 2.8, $fn = 6);
+            translate([0, - m3Nut / 2, 0]) cube([20, m3Nut, 2.8]);
+        }
+    }
+}
+
 module metalSheet() translate([0, 0, 0]) linear_extrude(sheetThickness) sheetDrawing();
 module sheetDrawing() difference() {
     translate([1, 1]) square([bodyWidth - 2, depth - 2]);
-    for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews)) translate(p) circle(d = m3, $fn = 30);
+    for (p = concat(sheetScrews, stripScrews, dutlinkScrews, psuScrews, coverFeet)) translate(p) circle(d = m3, $fn = 30);
     for (p = concat(piScrews, sensorScrews)) translate(p) circle(d = m25, $fn = 30);
     translate(earthBolt) circle(d = earthStudHole, $fn = 30);
 }

@@ -6,7 +6,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 
 **A draft, not to print yet.** Nothing is measured on real parts and nothing was printed. The model only exports the parts after `measured` is set to `true`.
 
-**The closed cover over the mains terminals is missing.** The picture of the study shows only its shape. Do not wire anything without it, and read [the rules for the mains](../k3%20twin%20bench%20study/README.md#mains-voltage) first.
+**This case carries mains voltage.** Read [Mains voltage](#mains-voltage) before you wire anything.
 
 ## The parts
 
@@ -16,6 +16,7 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 | --- | --- |
 | Front left, front right | 221 x 227 mm (with its keys) and 263 x 227 mm, 86 mm high |
 | Rear left, rear right | 153 x 134 mm and 287 x 134 mm, 78 mm high |
+| Mains cover | 94 x 67 mm, 74 mm high, printed upside down |
 | Metal sheet | 438 x 354 x 2 mm, aluminium, about 835 g |
 
 - The longest part needs a plate of 300 mm. A wide brim does not fit beside it.
@@ -36,10 +37,23 @@ A 19 inch case for the [bench with two Banana Pi BPI-SM10](../k3%20twin%20bench%
 1. Slide the 20 nuts for the lid into the walls.
 2. Bolt the four parts together. Once the boards and the cover are in place, a tool no longer reaches the bolts of the front and rear ribs.
 3. Screw the sheet on from below.
-4. Then the boards, the power supply and the inlet. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
+4. Then the boards, the power supply and the inlet, then the wires of the mains, and the mains cover over them. The current sensors have two M2.5 screws each, on the side of their terminals; the other side lies on a rest.
+
+## Mains voltage
+
+![With the mains cover](cover.png)
+
+- **The cover closes the mains side only:** the contacts of the inlet and the terminals L, N and earth. Its front goes down between the terminals 3 and 4 of the power supply. The 5 V and 12 V side stays open, so the fuses there can be changed without opening the mains side. Pull the mains cord anyway.
+- **It opens only with a tool.** Two countersunk M3 x 10 screws come from below through the sheet, their nuts sit on the feet in front of the cover. One M3 x 12 screw goes through the rear wall into a nut in the cover. Slide this nut in first, a drop of glue keeps it there.
+- **Nylon screws** for the rear wall and for the inlet: they can be touched from outside, end in the room of the live terminals, and nothing earths them.
+- **Gaps.** In the model, the widest way in is about 2.3 mm once the power supply is measured, at the terminals, and 3.3 mm before. The height of the terminal block is a guess: compare it with the real one, the cover has to end just above it.
+- **Earth.** One wire from the inlet and one from terminal 3 of the power supply, with ring terminals on the stud of the sheet, a toothed washer and a nut.
+- **Wires, fuse and filament:** see [the case for one board](../k3%20bench%20case/README.md#mains-voltage), but with the T3.15A fuse of [the study](../k3%20twin%20bench%20study/README.md#is-the-rd-125a-strong-enough). PLA gets soft near a warm power supply.
+- **Somebody who knows mains wiring must check it before the first use:** earth resistance from the inlet to the sheet and to the power supply, then insulation.
 
 ## Check on the real parts before printing
 
 - The holes of the DUTLink, of the Raspberry Pi, of the current sensors (from [the board file](https://github.com/adafruit/Adafruit-INA260-PCB)) and of the power supply (four M3 threads).
+- The size of the power supply and the height of its terminals, for the mains cover.
 - The opening for the inlet, now upright, and its two screws.
 - The room for the plugs at the front, between the bars.

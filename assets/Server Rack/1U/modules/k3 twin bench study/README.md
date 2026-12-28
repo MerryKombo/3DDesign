@@ -39,9 +39,9 @@ First estimates, to be confirmed by the person who checks the wiring:
 | 12 V, one for each board | 4 A | The supply can give 7.7 A and more, too much for the wires and the DUTLink of one board (about 4.6 A at best) |
 | 5 V to the Raspberry Pi | 3 A | The supply can give up to 12 A on 5 V, too much for a thin cable. Its overload protection only looks at the total power |
 
-Order on each of the three lines: terminal of the supply, fuse, current sensor, then the board. The fuses belong in the 5 V and 12 V room of the cover, so that only a few centimetres of wire come before them. They are not drawn.
+Order on each of the three lines: terminal of the supply, fuse, current sensor, then the board. The fuses belong beside the 5 V and 12 V terminals, in front of the mains cover, so that only a few centimetres of wire come before them. They are not drawn.
 
-**Pull the mains cord before you open the cover, also to change a 5 V or 12 V fuse:** L and N are under the same cover. In a case to build, split the cover in two, so that the mains side stays closed.
+**Pull the mains cord before you change a fuse or open the cover.** The cover closes the mains side only, so it stays on for a 5 V or 12 V fuse.
 
 ## Measuring the power without Wi-Fi
 
@@ -69,7 +69,7 @@ The table is 550 x 550 mm ([IKEA](https://www.ikea.com/us/en/p/lack-side-table-b
 
 ## Mains voltage
 
-The rules of [the case for one board](../k3%20bench%20case/README.md#mains-voltage) apply here too: earthed metal under the power supply and the inlet, here a sheet under the whole case, a closed cover, and a check by somebody who knows mains wiring. The cover goes over the terminal block of the supply too, with a wall between its terminals 3 and 4, and no air slot opens into it. In this drawing it is only a shape: the openings for the wires and the way it is fixed are missing, and the height of the terminals is a guess. The cover leaves 2 mm around the supply, because its sizes are not measured. That is too much beside live terminals in a case to build. The inlet contacts are 19 mm in front of the wall between the mains and the 5 V and 12 V side.
+The rules of [the case for one board](../k3%20bench%20case/README.md#mains-voltage) apply here too: earthed metal under the power supply and the inlet, here a sheet under the whole case, a closed cover, and a check by somebody who knows mains wiring. The cover goes over the terminal block of the supply too, with a wall between its terminals 3 and 4, and no air slot opens into it. In this drawing it is only a shape, and the height of the terminals is a guess. [The case](../k3%20twin%20bench%20case/README.md#mains-voltage) has the real one. The cover leaves 2 mm around the supply, because its sizes are not measured. That is too much beside live terminals in a case to build. The inlet contacts are 19 mm in front of the wall between the mains and the 5 V and 12 V side.
 
 ## Main parts
 
