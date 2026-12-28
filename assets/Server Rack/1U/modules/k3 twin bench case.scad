@@ -245,7 +245,7 @@ module boss(s) intersection() {
 module bossHoles(s) bossPlace(s) {
     translate([0, lidScrewAt, wallTop - 9.5]) cylinder(d = m3, h = 20, $fn = 30);
     translate([0, lidScrewAt, wallTop - 6]) {
-        cylinder(d = m3Nut / cos(30), h = 2.8, $fn = 6);
+        rotate(30) cylinder(d = m3Nut / cos(30), h = 2.8, $fn = 6); // a corner first, as the nut slides in
         translate([- m3Nut / 2, 0, 0]) cube([m3Nut, 20, 2.8]);
     }
 }
