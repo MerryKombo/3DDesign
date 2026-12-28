@@ -86,6 +86,8 @@ Without mains, of course: the cord stays out until the check above is done.
 
 Only after the check of the mains wiring, and with the cover closed. Measure at the ends of the 5 V and 12 V wires, never inside the cover. Pull the mains cord before you connect or disconnect anything.
 
+**No bare wire end may lie loose in the case.** Before the cord goes in, put every free 5 V and 12 V end into its own terminal block, and fix the blocks away from the boards and the metal. A 12 V end that touches a board can destroy it.
+
 The datasheet recommends more than 10 % load on the 5 V output to keep both voltages within their limits: about 0.6 A, if that means the rated 6 A. The Raspberry Pi alone may take less, and nobody has measured it here. So measure in this order:
 
 1. With nothing connected: 5 V and 12 V.
@@ -102,7 +104,8 @@ Do the whole list before you set `measured = true`.
 - Inlet: cut-out 47 x 27 mm, screws 40 mm apart, depth behind the panel.
 - DUTLink: its four holes, and the height of its parts (the 25 mm spacers keep 16 mm free).
 - Raspberry Pi: 38 mm on its left for the plugs of its power and HDMI (the model leaves more).
-- K3: holes 86 x 58 mm, with the flat `bananapi_bpi_sm10_dimensions_verifier()` plate.
+- K3: holes 86 x 58 mm, with the flat `bananapi_bpi_sm10_dimensions_verifier()` plate, and the hole of the DUTLink where its first spacer stands (`dutlinkK3Hole`).
+- For the lid: the middle of the fan, 48.4 mm from the edge beside the DC jack and 58.7 mm from the edge with the ports (`lidFan()`). The ring follows it.
 - Printer: a half of the case needs a bed of 241 x 255 mm, and the larger part of the lid one of 283 x 231 mm.
 
 ![Inside, without the cover](inside.png)
