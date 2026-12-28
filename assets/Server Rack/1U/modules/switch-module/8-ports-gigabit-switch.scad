@@ -1,5 +1,7 @@
 include <../module-dimensions.scad>
-include <../module.scad>
+include <BOSL2/std.scad>
+// "use": module.scad draws a slot of its own when it is included
+use <../module.scad>
 include <../switch-module/8-ports-gigabit-switch-dimensions.scad>
 include <../../boards/8-ports-gigabit-switch.scad>
 
