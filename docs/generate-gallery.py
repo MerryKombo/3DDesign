@@ -15,6 +15,15 @@ ASSETS_URL = 'https://raw.githubusercontent.com/MerryKombo/3DDesign/master/asset
 # opens as code in the browser
 VIEWER_URL = 'https://github.com/MerryKombo/3DDesign/blob/master/assets/'
 
+THUMBNAILS_DIR = Path(__file__).parent / 'thumbnails'
+
+def stl_picture(rel_path):
+    """Picture made by generate-thumbnails.py, or an icon when there is none"""
+    picture = f'assets/{rel_path}.png'
+    if (THUMBNAILS_DIR / picture).exists():
+        return f'<img src="thumbnails/{quote(picture)}" alt="{escape(os.path.basename(rel_path))}" loading="lazy">'
+    return '<div class="stl-icon">📦</div>'
+
 def asset_url(rel_path, base=ASSETS_URL):
     """URL of a file of assets/, spaces and other special characters encoded"""
     return base + quote(rel_path)
@@ -268,7 +277,7 @@ def generate_html(categories):
                 filename = escape(os.path.basename(stl))
                 html += f'''
                 <div class="item">
-                    <div class="stl-icon">📦</div>
+                    {stl_picture(stl)}
                     <div class="item-name">{filename}</div>
                     <a href="{asset_url(stl, VIEWER_URL)}" class="download-btn">View in 3D / Download</a>
                 </div>
