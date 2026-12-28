@@ -25,7 +25,7 @@ A lid for the six slots of the [1U rack](../1URack.scad), made of links, mostly 
 
 The rack has no screw holes on top, and it stays as it is. The walls of the slots have long windows. A bar goes through the windows of two walls that stand side by side, so that it lies below their top edge. Two screws, one on each side of the walls, pull it up against them. A groove on the bar keeps it straight.
 
-The outer walls have no bars: the ears close their windows. The lid only lies on them.
+The outer walls have no bars, although their windows are open too: these bars would stick out 11 mm beside the ears, where the rack is, and their outer screw would be beside the lid. The lid only lies on these two walls. A shorter bar with one screw is not drawn.
 
 ## Mounting
 
