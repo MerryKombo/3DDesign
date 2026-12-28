@@ -96,7 +96,8 @@ module board_vertical_bracket(board) {
 
 // All four side by side, to look at them
 module board_hotShoe_adapters(board) {
-    x = boardValue(board, "size").x;
+    // Not closer than the shoes are wide, they are wider than the smallest board
+    x = max(boardValue(board, "size").x, 30);
     board_hotShoe_adapter_main(board);
     translate([- x * 2, 0, 0]) board_hotShoe_adapter_reverted(board);
     translate([- x * 3, 0, 0]) board_hotShoe_adapter_vertical(board);

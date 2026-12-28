@@ -1,13 +1,18 @@
 // For the files in boards/: include this one after the dimension file and the label file.
 // boardFromVariables() makes the list for "board variants.scad" from their variables, so that no value is written twice.
+// A variable that is missing or misspelled in the dimension file stops the render: a default would give a wrong part.
 // more: values that are not in these files, or that have to replace theirs
 function boardFromVariables(more = []) = concat(more, [for (e = [
-    ["feet", feet], ["size", size],
-    ["holeSize", holeSize], ["baseSize", baseSize], ["footSize", footSize], ["baseHeight", baseHeight], ["totalHeight", totalHeight],
-    ["linkThickness", linkThickness], ["linkHeight", linkHeight],
-    ["verifierPlateThickness", verifierPlateThickness],
-    ["drillTemplateThickness", drillTemplateThickness], ["drillTemplateGuideHeight", drillTemplateGuideHeight],
-    ["hotShoeHeightClearance", hotShoeHeightClearance],
+    ["feet", is_undef(feet) ? undef : feet], ["size", is_undef(size) ? undef : size],
+    ["holeSize", is_undef(holeSize) ? undef : holeSize], ["baseSize", is_undef(baseSize) ? undef : baseSize],
+    ["footSize", is_undef(footSize) ? undef : footSize],
+    ["baseHeight", is_undef(baseHeight) ? undef : baseHeight], ["totalHeight", is_undef(totalHeight) ? undef : totalHeight],
+    ["linkThickness", is_undef(linkThickness) ? undef : linkThickness], ["linkHeight", is_undef(linkHeight) ? undef : linkHeight],
+    ["verifierPlateThickness", is_undef(verifierPlateThickness) ? undef : verifierPlateThickness],
+    ["drillTemplateThickness", is_undef(drillTemplateThickness) ? undef : drillTemplateThickness],
+    ["drillTemplateGuideHeight", is_undef(drillTemplateGuideHeight) ? undef : drillTemplateGuideHeight],
+    ["hotShoeHeightClearance", is_undef(hotShoeHeightClearance) ? undef : hotShoeHeightClearance]
+]) assert(!is_undef(e[1]), str("The dimension file has no ", e[0])) e], [for (e = [
     // Not every board has these
     ["lengthFromBoardHarnessToEars", is_undef(lengthFromBoardHarnessToEars) ? undef : lengthFromBoardHarnessToEars],
     ["earsHoleDiameter", is_undef(earsHoleDiameter) ? undef : earsHoleDiameter],
