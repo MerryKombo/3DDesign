@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 use <../module.scad>
 include <../module-dimensions.scad>
 include <./sunon-pf40281bx-d060-s99-dimensions.scad>

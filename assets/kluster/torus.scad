@@ -4,7 +4,6 @@ include <NopSCADlib/vitamins/screws.scad>
 include <NopSCADlib/utils/sector.scad>
 include <utils.scad>;
 include <round-lcd.scad>;
-include <base-fan.scad>;
 use <../Booth Display/inserts.scad>;
 include <../Booth Display/fake top board dimensions.scad>
 
@@ -192,12 +191,6 @@ false) {
     }
 }
 
-// Function to calculate the angle for the base of the torus.
-// This function calculates the angle based on the ear translation and the outer radius of the torus.
-// The angle is calculated using the atan function, which returns the arctangent of the quotient of its arguments.
-// Returns: The calculated angle.
-function calculateAngle(outerRadius) = atan(((getTorusSize() - getFanDiameter()) / 2 - (getBoardSize().z)) / (
-    outerRadius / 2));
 
 module buildEarForExteriorBracket(size = [6, 20, 6], zPosition, holeSize = 3) {
     echo("buildEarForExteriorBracket: zPosition = ", zPosition);

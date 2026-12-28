@@ -1,7 +1,7 @@
 use <../module.scad>
 include <../module-dimensions.scad>
-include <../fan/noctua-dimensions.scad>
-include <../fan/noctua.scad>
+include <../fans/noctua-dimensions.scad>
+include <../fans/noctua.scad>
 include <../dovetails/dovetails.scad>
 /*include <NopSCADlib/core.scad>
 include <NopSCADlib/vitamins/fans.scad>

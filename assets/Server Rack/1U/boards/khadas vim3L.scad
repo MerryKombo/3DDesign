@@ -24,11 +24,13 @@ module khadas_vim3L_feet() {
 module khadas_vim3L_bracket() {
     union() {
     bracket_bracket(feet, holeSize, baseSize, baseHeight, totalHeight, linkThickness, linkHeight);
-    echo("Tan is", tanOppositeAngle);
-    oppositeAngle=90 - atan(tanOppositeAngle);
+    // The four holes are not a rectangle: follow the link from the first hole to the last one
+    oppositeAngle=atan2(feet[3].y-feet[0].y, feet[3].x-feet[0].x);
     echo("Angle is", oppositeAngle);
-    rotate([0,0,oppositeAngle]) translate([0,0,baseHeight-plateHeight])
-        drawLabel(label, baseSize, plateHeight, linkHeight, feet); 
+        diagonal = sqrt(feet[3].x^2+feet[3].y^2);
+        labelLength = (diagonal / 2) - baseSize / 2 - linkThickness / 2;
+    rotate([0,0,oppositeAngle]) translate([baseSize/2,-baseSize,baseHeight-plateHeight])
+        drawLabel(label, baseSize, labelLength, plateHeight, linkHeight, feet); 
 
     }
 }

@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 // Positionner le butler à cheval sur les pieds du tore des MangoPi, avec une
 // extension qui vient se visser sur les pieds d'une mangue
 // On pourrait aussi retrancher le tore construit, ce serait plus simple

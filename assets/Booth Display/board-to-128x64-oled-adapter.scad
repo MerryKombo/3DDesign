@@ -1,3 +1,4 @@
+include <BOSL2/std.scad>
 // include <../Server Rack/1U/boards/friendlyelec nanopi duo2 dimensions.scad>
 // include <../Server Rack/1U/boards/mangopi mq-pro dimensions.scad>
 include <../Server Rack/1U/boards/friendlyelec R5s dimensions.scad>
@@ -39,7 +40,7 @@ echo("[board-to-128x64-oled-adapter] New feet are", newFeet);
 // But I'm not so sure the screw part of the hexagonal adapter will be long enough to screw the screen harness to the
 // SBC.
 // We should maybe find a double screw of some sort, or a screw with a long shaft and an inside.
-hexagonal head.
+// hexagonal head.
 module 128x64_bracket() {
     union() {
         insertRadius = insertRadius(realHoleSize = screenHoleSize);
