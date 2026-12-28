@@ -9,10 +9,10 @@ Two K3 boards, each on its own [DUTLink](https://github.com/jumpstarter-dev/dutl
 | | One board | Two boards |
 |---|---|---|
 | Height | 2U | 2U |
-| Depth | 250 mm | 350 mm |
+| Depth | 250 mm | 356 mm |
 | Power supply | Mean Well RD-65A, 3 A at 12 V | Mean Well RD-125A, 7.7 A at 12 V |
-| Free height above the K3 fans | 22.6 mm | 22.6 mm, or 14.6 mm below [the lid](../k3%20twin%20bench%20lid/README.md) |
-| Printed case | 2 parts | 4 parts, cut between the components, not drawn yet; the longest, at the rear right, would be about 295 x 130 mm, or 280 mm long with a narrower mains cover, and the one with the largest area, at the front right, about 265 x 225 mm with its rack ear |
+| Free height above the K3 fans | 22.6 mm | 20.6 mm, or 12.6 mm below [the lid](../k3%20twin%20bench%20lid/README.md) |
+| Printed case | 2 parts | [4 parts](../k3%20twin%20bench%20case/README.md) on one metal sheet, cut between the components; the longest is 287 x 134 mm, the one with the largest area 263 x 227 mm |
 
 ![From above, without the cover](top.png)
 
@@ -64,12 +64,12 @@ What is lost, compared with a plug that measures and switches:
 The table is 550 x 550 mm ([IKEA](https://www.ikea.com/us/en/p/lack-side-table-black-brown-80104268/)), so 200 mm stay free behind the case for the mains plug and the cables. The legs are usually 50 mm wide with 450 mm between them: 5 mm on each side of the case. Measure them.
 
 - **The legs do not carry the case.** They are [hollow, only the top 5 cm is solid](https://wiki.eth0.nl/index.php/LackRack#Note), so wood screws hold badly. Best: a shelf that stands on the floor on its own feet. Strips from the front legs to the rear legs need cavity plugs or bolts right through the legs. Test them with more weight than the case before any mains wiring. The rack ears only keep the case in place.
-- **It burns.** The table is made of particleboard, fibreboard and paper. The metal plate, the cover and a flame-retardant filament matter more here than in a steel rack. Leave the space above the case free.
+- **It burns.** The table is made of particleboard, fibreboard and paper. The metal sheet, the cover and a flame-retardant filament matter more here than in a steel rack. Leave the space above the case free.
 - The case keeps the 19 inch holes, so it can move to a real rack later.
 
 ## Mains voltage
 
-The rules of [the case for one board](../k3%20bench%20case/README.md#mains-voltage) apply here too: an earthed metal plate under the power supply and the inlet, a closed cover, and a check by somebody who knows mains wiring. The cover goes over the terminal block of the supply too, with a wall between its terminals 3 and 4, and no air slot opens into it. In this drawing it is only a shape: the openings for the wires and the way it is fixed are missing, and the height of the terminals is a guess. The cover leaves 2 mm around the supply, because its sizes are not measured. That is too much beside live terminals in a case to build. The inlet contacts are 19 mm in front of the wall between the mains and the 5 V and 12 V side.
+The rules of [the case for one board](../k3%20bench%20case/README.md#mains-voltage) apply here too: earthed metal under the power supply and the inlet, here a sheet under the whole case, a closed cover, and a check by somebody who knows mains wiring. The cover goes over the terminal block of the supply too, with a wall between its terminals 3 and 4, and no air slot opens into it. In this drawing it is only a shape: the openings for the wires and the way it is fixed are missing, and the height of the terminals is a guess. The cover leaves 2 mm around the supply, because its sizes are not measured. That is too much beside live terminals in a case to build. The inlet contacts are 19 mm in front of the wall between the mains and the 5 V and 12 V side.
 
 ## Main parts
 
@@ -89,4 +89,4 @@ The rules of [the case for one board](../k3%20bench%20case/README.md#mains-volta
 | M2.5 spacers, 5 mm, Raspberry Pi | 4 |
 | 5.5 x 2.5 mm DC cable, power supply to DUTLink to K3 | 4 |
 | Micro USB power cable, 5 V to the Raspberry Pi | 1 |
-| Earthed metal plate, about 290 x 106 x 2 mm | 1 |
+| Earthed aluminium sheet, 438 x 354 x 2 mm, about 835 g | 1 |

@@ -8,6 +8,8 @@ The case for [two K3 boards](../k3%20twin%20bench%20study/README.md) is too larg
 
 **Where this seam fits:** it is 38 mm wide and 20 mm high above the floor, so it can only run where no board lies. In the case, that is the seam from the front to the middle, between the two DUTLinks: the study leaves 40 mm there for it. A long M5 rod from wall to wall cannot go through the hole in the middle there: 14 mm above the bottom, it would hit the DUTLinks and their cables. The hole only takes a short piece of rod, as a third, stronger bolt. The M4 screws have to go in before the boards, which leave 15 mm beside the ribs. The seam between the front and the rear crosses the cables behind the DUTLinks and needs another shape, which this piece does not test.
 
+In [the case](../k3%20twin%20bench%20case/README.md), the floor has no slope at the seam, because a metal sheet lies below it. The ribs, the keys and the bolts are the ones of this piece.
+
 ## Print
 
 ![Both parts as they are printed](both.png)
