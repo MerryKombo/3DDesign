@@ -90,6 +90,13 @@ module linkLidCheck(lid) {
     borderWidth = linkLidValue(lid, "borderWidth");
     lapPlay = linkLidValue(lid, "lapPlay");
     screwPad = linkLidValue(lid, "screwPad");
+    for (n = ["thickness", "linkWidth", "borderWidth", "screwHole", "nutDepth", "plate"]) assert(linkLidValue(lid, n) > 0, str("This value has to be larger than 0: ", n));
+    for (n = ["rounding", "lapPlay", "screwPad"]) assert(linkLidValue(lid, n) >= 0, str("This value cannot be negative: ", n));
+    nut = linkLidValue(lid, "nutWidth");
+    assert(head > hole && nut > hole + 1, "The heads or the nuts fall through the holes");
+    aroundScrew = max(head, nut / cos(30)) / 2 + 1.5;
+    assert(len(joints) == 0 || min(lap, pad / 2) >= aroundScrew, "A joint is too small for its screw: lap or padDiameter");
+    assert(borderWidth >= 2 * aroundScrew, "The border is too narrow for the screws");
     assert(screwPad == 0 || screwPad >= head + 3, "The pads around the screws to the case are too small for the heads");
     assert(len(joints) == 0 || thickness / 2 - linkLidValue(lid, "nutDepth") >= 1.2 && thickness / 2 >= (head - hole) / 2 + 1.5, "A joint is too thin for the nut or for the head");
     assert(len(caseScrews) == 0 || thickness >= (head - hole) / 2 + 1.5, "The lid is too thin for the heads of the screws to the case");
