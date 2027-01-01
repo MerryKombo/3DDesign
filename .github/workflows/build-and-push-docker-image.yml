@@ -79,7 +79,7 @@ jobs:
           echo "✓ Docker Hub README found"
       -
         name: Update Docker Hub description
-        uses: peter-evans/dockerhub-description@v5.0.0
+        uses: peter-evans/dockerhub-description@v5.0.1
         if: steps.extract_branch.outputs.branch == 'master'
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
